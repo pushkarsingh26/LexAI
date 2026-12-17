@@ -1,15 +1,13 @@
 # Changelog
 
-## Unreleased
+## 0.1.0 (2026-12-17)
 
 - Collected and verified four core legal documents and 15 related Gazette, amendment, and historical sources.
 - Added a checksum-pinned corpus registry, a repeatable downloader, and verification tests.
 - Added deterministic PDF and HTML parsing with legal provision boundaries, physical citations, structured schedules, and corpus validation.
 - Added transactional SQLite corpus ingestion, exact provision lookups, and document and citation models.
 - Added cited research with bounded statutory retrieval, provider fallback, exact quote verification, and a research form that opens the original provisions.
-
-## 0.1.0 (2026-12-17)
-
+- Verified Gemini 4 Hydrogen against the live legal corpus and retained the verified NVIDIA fallback. Added explicit Gemini credential-source selection and suppressed repeated authentication failures within a backend process.
 - Added the FastAPI foundation with SQLite readiness, foreign-key enforcement, structured logs, and restricted development CORS.
 - Added the React landing page with live health checks and loading, unavailable, and connected states.
 - Added pinned dependencies, five passing backend test cases, Windows setup instructions, and phase handoff documentation.

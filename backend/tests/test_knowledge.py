@@ -230,3 +230,33 @@ def test_gemini_rate_limit_uses_only_configured_free_fallback():
         result = TextModel(configured, client).generate("system", "evidence")
     assert result.provider == "openrouter"
     assert hosts == ["generativelanguage.googleapis.com", "openrouter.ai"]
+
+
+def test_explicit_gemini_dotenv_source_overrides_process_key(tmp_path, monkeypatch):
+    config = tmp_path / ".env"
+    config.write_text("GEMINI_API_KEY=fixture-file\n", encoding="utf-8")
+    monkeypatch.setenv("GEMINI_API_KEY", "fixture-process")
+    assert Settings(_env_file=config).gemini_api_key.get_secret_value() == "fixture-process"
+    settings = Settings(_env_file=config, gemini_key_source="dotenv")
+    assert settings.gemini_api_key.get_secret_value() == "fixture-file"
+
+
+def test_authentication_failure_is_not_retried_by_the_same_client():
+    hosts = []
+
+    def respond(request):
+        hosts.append(request.url.host)
+        if request.url.host == "generativelanguage.googleapis.com":
+            return httpx2.Response(401)
+        return httpx2.Response(200, json={"choices": [{"message": {"content": model_output()}}]})
+
+    settings = Settings(
+        _env_file=None, GEMINI_API_KEY="test-gemini", NVIDIA_API_KEY="test-nvidia",
+        llm_provider="gemini", llm_model="gemini-4-hydrogen", llm_base_url="",
+        llm_fallback_providers="nvidia", llm_free_quota_providers="nvidia", nvidia_model="test-nvidia",
+    )
+    with httpx2.Client(transport=httpx2.MockTransport(respond)) as client:
+        model = TextModel(settings, client)
+        for _ in range(2):
+            assert model.generate("system", "evidence").provider == "nvidia"
+    assert hosts == ["generativelanguage.googleapis.com", "integrate.api.nvidia.com", "integrate.api.nvidia.com"]

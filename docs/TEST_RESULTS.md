@@ -67,3 +67,16 @@ To repeat the browser check manually, start the frontend using the README, open 
 | From `backend`, `.venv/Scripts/python.exe -m pytest -q` | 33 passed. Covered fallback routing, fabricated citations, altered excerpts, missing citations, one repair, provider failure, blank input, and persistence. |
 | From the root, `backend/.venv/Scripts/python.exe -m pytest -q scripts/test_download_corpus.py` and `npm --prefix frontend run build` | Six downloader tests passed. Frontend type check and production build passed. |
 | `git check-ignore .env` | The configured credentials file remains ignored. |
+
+## Phase 6 final audit on 2026-12-17
+
+| Command or check | Observed result |
+| --- | --- |
+| Two official Gemini `GET /v1beta/models/gemini-4-hydrogen` probes with `x-goog-api-key` | The inherited process credential took precedence and returned 401 with `UNAUTHENTICATED` and `ACCESS_TOKEN_TYPE_UNSUPPORTED`. The differing root-file credential returned 200 and advertised `generateContent`. No credential values changed. |
+| Live Edge smoke test against Vite preview and Uvicorn | With normal local startup settings, Gemini `gemini-4-hydrogen` answered the identity-theft question in **7,350 ms**. The UI opened the cited Section 66C provision and had no horizontal overflow at 390 px. The NVIDIA fallback was previously verified on the same question in 2,996 ms. |
+| SQLite answer and independent raw PDF check | Answer ID 4 was stored with its Section 66C citation and exact excerpt. The quoted text matched both stored chunk text and the raw PDF on physical page 26. The PDF's SHA-256 matched the citation. |
+| From `backend`, `.venv/Scripts/python.exe -m pytest -q` | **35 passed**, including credential precedence, authentication suppression, evidence refusal and validation, persistence, parsing, ingestion, and lookup. |
+| `backend/.venv/Scripts/python.exe -m pytest -q scripts/test_download_corpus.py` | **6 passed**. |
+| `npm --prefix frontend run typecheck` and `npm --prefix frontend run build` | Both passed. |
+| Corpus SHA-256 audit and SQLite PRAGMAs | All 19 local PDFs matched the registry. Four core documents, 229 provisions, and 1,471 chunks matched their inputs. `integrity_check` returned `ok` and `foreign_key_check` returned zero rows. |
+| Git ignore, tracked source, and browser bundle checks | Root `.env` ignored, with no tracked history in the repository refs. Checked tracked files for credential patterns and the production JavaScript for the actual configured key values. No matches. |

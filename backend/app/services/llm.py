@@ -6,7 +6,8 @@ import httpx2
 
 from app.core.config import Settings
 
-DEFAULT_GEMINI = "gemini-3.5-flash-lite"
+DEFAULT_GEMINI = "gemini-4-hydrogen"
+FREE_GEMINI_MODELS = {DEFAULT_GEMINI, "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"}
 logger = logging.getLogger("lexai.llm")
 ENDPOINTS = {
     "gemini": "https://generativelanguage.googleapis.com/v1beta",
@@ -52,7 +53,7 @@ def configured_providers(settings: Settings) -> list[Provider]:
         model = (override or alternatives[name]).strip().removeprefix("models/")
         if not key or not model:
             continue
-        if name == "gemini" and model not in {DEFAULT_GEMINI, "gemini-3.1-flash-lite"}:
+        if name == "gemini" and model not in FREE_GEMINI_MODELS:
             continue
         if name == "openrouter" and not (model == "openrouter/free" or model.endswith(":free")):
             continue
@@ -71,6 +72,7 @@ def configured_providers(settings: Settings) -> list[Provider]:
 class TextModel:
     def __init__(self, settings: Settings, client: httpx2.Client | None = None) -> None:
         self.providers = configured_providers(settings)
+        self.authentication_failed: set[str] = set()
         self.client = client if client is not None else httpx2.Client(
             timeout=httpx2.Timeout(settings.llm_timeout_seconds, connect=5),
             follow_redirects=False,
@@ -81,10 +83,14 @@ class TextModel:
 
     def generate(self, instructions: str, evidence: str) -> Generation:
         for provider in self.providers:
+            if provider.name in self.authentication_failed:
+                continue
             try:
                 response = self._request(provider, instructions, evidence)
                 if not response.is_success:
                     logger.warning("Text provider %s returned HTTP %s", provider.name, response.status_code)
+                    if response.status_code in {401, 403}:
+                        self.authentication_failed.add(provider.name)
                     if response.status_code in {400, 401, 403, 404, 408, 409, 410, 429} or response.status_code >= 500:
                         continue
                     break

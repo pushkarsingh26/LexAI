@@ -30,3 +30,9 @@
 - Rank verified provisions with document scope, explicit section and rule IDs, and corpus-weighted keyword matches. Select at most one bounded chunk per provision and deduplicate excerpts. Return a local refusal when retrieval lacks credible evidence.
 - Send statutory text as untrusted data. Validate the structured response against retrieved IDs and literal chunk excerpts, reject links and uncited numbered provisions in generated prose, and allow one repair. Provider failures and invalid responses use separate HTTP errors.
 - Create a thread and answer for each completed question. Save validated excerpts with citations in the same transaction and add the nullable excerpt column to existing SQLite databases at startup.
+
+## Day 1 provider audit
+
+- Keep process-environment precedence by default. Allow an explicit root `.env` credential source for Gemini only. The audited workspace opts in because the inherited process credential fails authentication and the file credential succeeds, with both values preserved.
+- Use Gemini 4 Hydrogen as the default Gemini model after verifying free-tier eligibility, project model access, and live generation. Keep the already-verified NVIDIA endpoint as fallback and retain the optional Groq and OpenRouter adapters. [Google pricing](https://aistudio.google.com/docs/pricing#gemini-4-hydrogen)
+- Skip a provider for the remainder of the backend process after HTTP 401 or 403. Temporary errors remain eligible for fallback and for a later request. Restart the backend after fixing credentials.

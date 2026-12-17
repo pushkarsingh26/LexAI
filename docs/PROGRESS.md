@@ -31,8 +31,10 @@
 - Added statutory keyword retrieval, exact section and rule matching, verified quoted citations, and local refusal when there is insufficient evidence.
 - Added the research form, provider errors, refusal state, timing, official PDF links, and clickable full provisions.
 - Verified the identity-theft question in Edge with the hosted NVIDIA fallback. The answer cited IT Act section 66C on physical PDF page 26 and persisted with the verbatim excerpt. A separate browser request confirmed the unsupported-question state.
-- Gemini remains the configured primary. Its configured credential returned HTTP 401. The local fallback is NVIDIA's free hosted Nemotron 3.5 Lightning endpoint.
+- Phase 5 verified NVIDIA's free hosted Nemotron 3.5 Lightning endpoint while Gemini returned HTTP 401.
 
-## Next phase
+## Day 1 milestone v0.1.0 complete on 2026-12-17
 
-Phase 6 covers testing, audit, and reporting.
+- Phase 6 traced the Gemini 401 to a process credential overriding the root `.env`. Gemini 4 Hydrogen is now the verified primary with an explicit root-file credential source. NVIDIA remains the fallback.
+- Verified the full research flow in Edge, persisted the answer and literal excerpt, and independently matched the cited PDF page. All regression suites and production builds passed.
+- See the [Day 1 report](DAY_1_REPORT.md) for acceptance, known limitations, and the Day 2 plan.

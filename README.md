@@ -81,6 +81,10 @@ With the backend running, use [GET /documents](http://127.0.0.1:8000/documents) 
 
 Use the research form in the web app after importing the corpus. It calls `POST /research` with a JSON `question`. Each validated citation includes its exact stored excerpt, physical PDF pages, source digest, and official URL. Select a citation to open its full provision.
 
-Set credentials in the root `.env` using [.env.example](.env.example) as the reference. Gemini is primary. An empty Gemini model selects `gemini-3.5-flash-lite`, and an empty base URL selects the official endpoint. Set `LEXAI_LLM_FALLBACK_PROVIDERS=openrouter` to use an OpenRouter key with a `:free` model or `openrouter/free`. Groq and NVIDIA require an explicit model and confirmation of free account quota through `LEXAI_LLM_FREE_QUOTA_PROVIDERS`. Use an unbilled or free-quota project when testing.
+Set credentials in the root `.env` using [.env.example](.env.example) as the reference. Gemini is primary. An empty Gemini model selects `gemini-4-hydrogen`, and an empty base URL selects Google's official endpoint. Process environment variables normally take precedence. Set `LEXAI_GEMINI_KEY_SOURCE=dotenv` to use the root file's Gemini key when a stale process credential is present. Restart the backend after changing credentials.
+
+The verified NVIDIA fallback uses `LEXAI_LLM_FALLBACK_PROVIDERS=nvidia` and `LEXAI_NVIDIA_MODEL=nvidia/nemotron-3.5-lightning-30b-a3b`. Set `LEXAI_LLM_FREE_QUOTA_PROVIDERS=nvidia` when using the free hosted quota. OpenRouter accepts `:free` models and `openrouter/free`. Groq also requires an explicit model and confirmed free quota. Use an unbilled or free-quota project when testing. [Gemini pricing](https://aistudio.google.com/docs/pricing#gemini-4-hydrogen) · [NVIDIA free endpoint](https://build.nvidia.com/nvidia/nemotron-3.5-lightning-30b-a3b)
 
 The backend sends the question and selected statutory excerpts to a configured provider. Keep confidential client details out of the form. The research result distinguishes insufficient corpus evidence from provider outages and unverifiable responses.
+
+The [Day 1 milestone report](docs/DAY_1_REPORT.md) records the v0.1.0 acceptance checks and Day 2 plan.
