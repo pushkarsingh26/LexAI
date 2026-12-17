@@ -26,6 +26,13 @@
 - Added repository queries, document listing and exact provision endpoints, and the initial thread, answer, and citation tables.
 - Repeated import with zero inserts. SQLite integrity and foreign-key checks passed, and the backend and downloader regression suites passed.
 
+## Day 1 Phase 5 completed
+
+- Added statutory keyword retrieval, exact section and rule matching, verified quoted citations, and local refusal when there is insufficient evidence.
+- Added the research form, provider errors, refusal state, timing, official PDF links, and clickable full provisions.
+- Verified the identity-theft question in Edge with the hosted NVIDIA fallback. The answer cited IT Act section 66C on physical PDF page 26 and persisted with the verbatim excerpt. A separate browser request confirmed the unsupported-question state.
+- Gemini remains the configured primary. Its configured credential returned HTTP 401. The local fallback is NVIDIA's free hosted Nemotron 3.5 Lightning endpoint.
+
 ## Next phase
 
-Phase 5 covers basic cited RAG and frontend work. The persisted corpus and exact lookup APIs are available. Continue to preserve source snapshots, physical pages, and the recorded enforceability uncertainties.
+Phase 6 covers testing, audit, and reporting.

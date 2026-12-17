@@ -1,6 +1,7 @@
 import json
 
 import pytest
+import httpx2
 from fastapi.testclient import TestClient
 from sqlalchemy import text
 from sqlalchemy.exc import IntegrityError
@@ -11,6 +12,7 @@ from app.ingestion import store_corpus
 from app.main import create_app
 from app.models.knowledge import Answer, Chunk, Citation, ResearchThread
 from app.services import knowledge
+from app.services.llm import Generation, ProviderUnavailable, TextModel
 
 SOURCE_ID = "sample-act"
 PROVISION_ID = "sample-act:section:66C"
@@ -123,3 +125,108 @@ def test_api_exact_lookup_and_source_metadata(tmp_path, corpus):
         invalid = client.get("/sections/malformed")
         assert invalid.status_code == 422
         assert invalid.json()["error"]["code"] == "validation_error"
+
+
+@pytest.fixture
+def research_client(tmp_path, corpus):
+    with TestClient(create_app(Settings(database_path=tmp_path / "research.sqlite3"))) as client:
+        store_corpus.import_corpus(client.app.state.database, *corpus)
+        yield client
+
+
+def model_output(provision_id=PROVISION_ID, excerpt=TEXT):
+    return json.dumps({
+        "status": "answered", "answer": "Section 66C provides the sample passage.",
+        "citations": [{"provision_id": provision_id, "excerpt": excerpt}],
+    })
+
+
+class MockModel:
+    def __init__(self, *answers):
+        self.answers = iter(answers)
+        self.calls = []
+
+    def generate(self, instructions, evidence):
+        self.calls.append(json.loads(evidence))
+        output = next(self.answers)
+        if isinstance(output, Exception):
+            raise output
+        return Generation(output, "mock", "mock-model")
+
+    def close(self):
+        pass
+
+
+def test_research_repairs_once_and_persists_verified_answer(research_client):
+    model = MockModel(model_output("sample-act:section:999"), model_output())
+    app = research_client.app
+    app.state.text_model.close()
+    app.state.text_model = model
+    response = research_client.post("/research", json={"question": "What does section 66C provide?"})
+    assert response.status_code == 200
+    result = response.json()
+    assert result["status"] == "answered" and result["model"] == "mock-model"
+    assert result["citations"][0]["source_sha256"] == DIGEST
+    assert result["citations"][0]["excerpt"] == TEXT
+    assert len(model.calls) == 2
+    assert [item["provision_id"] for item in model.calls[0]["evidence"]] == [PROVISION_ID]
+    with app.state.database.sessions() as session:
+        row = session.get(Answer, result["answer_id"])
+        citation = session.query(Citation).filter_by(answer_id=row.id).one()
+        assert row.text == result["answer"] and row.question == "What does section 66C provide?"
+        assert citation.section_id == PROVISION_ID and citation.excerpt == TEXT
+        assert session.get(ResearchThread, row.thread_id) is not None
+
+
+@pytest.mark.parametrize("bad_answer", [
+    model_output("sample-act:section:999"),
+    model_output(excerpt="This quote cannot be found in the retrieved statute."),
+    json.dumps({"status": "answered", "answer": "A substantive statement.", "citations": []}),
+])
+def test_research_rejects_unverifiable_response(research_client, bad_answer):
+    model = MockModel(bad_answer, bad_answer)
+    research_client.app.state.text_model.close()
+    research_client.app.state.text_model = model
+    response = research_client.post("/research", json={"question": "Explain section 66C"})
+    assert response.status_code == 502 and len(model.calls) == 2
+    with research_client.app.state.database.sessions() as session:
+        assert session.query(Answer).count() == 0
+
+
+def test_refusal_provider_error_and_empty_question(research_client):
+    model = MockModel(ProviderUnavailable())
+    research_client.app.state.text_model.close()
+    research_client.app.state.text_model = model
+    refused = research_client.post("/research", json={"question": "When is Canadian income tax due?"})
+    assert refused.status_code == 200 and refused.json()["status"] == "unsupported"
+    assert refused.json()["provider"] is None and not model.calls
+    failure = research_client.post("/research", json={"question": "Explain section 66C"})
+    assert failure.status_code == 503
+    assert failure.json()["error"]["code"] == "service_unavailable"
+    assert research_client.post("/research", json={"question": "   "}).status_code == 422
+
+
+def test_gemini_rate_limit_uses_only_configured_free_fallback():
+    hosts = []
+
+    def respond(request):
+        hosts.append(request.url.host)
+        if request.url.host == "generativelanguage.googleapis.com":
+            assert request.headers["x-goog-api-key"] == "test-google"
+            return httpx2.Response(429)
+        assert request.headers["authorization"] == "Bearer test-router"
+        assert json.loads(request.content)["model"] == "openrouter/free"
+        return httpx2.Response(200, json={"model": "example-free-model", "choices": [
+            {"message": {"content": model_output()}},
+        ]})
+
+    configured = Settings(
+        _env_file=None, GEMINI_API_KEY="test-google", OPENROUTER_API_KEY="test-router",
+        llm_provider="gemini", llm_model="", llm_base_url="",
+        llm_fallback_providers="groq,openrouter", openrouter_model="openrouter/free",
+        groq_model="test", GROQ_API_KEY="test-groq", llm_free_quota_providers="",
+    )
+    with httpx2.Client(transport=httpx2.MockTransport(respond)) as client:
+        result = TextModel(configured, client).generate("system", "evidence")
+    assert result.provider == "openrouter"
+    assert hosts == ["generativelanguage.googleapis.com", "openrouter.ai"]

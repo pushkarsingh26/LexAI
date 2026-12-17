@@ -76,3 +76,11 @@ After parsing the corpus, run this command from the repository root.
 The database defaults to `data/lexai.sqlite3` and uses the same `LEXAI_DATABASE_PATH` as the API. A repeated import of the same corpus inserts zero rows. An input that conflicts with an existing snapshot rolls back.
 
 With the backend running, use [GET /documents](http://127.0.0.1:8000/documents) for source metadata and [GET /sections/it-act-2000:section:66C](http://127.0.0.1:8000/sections/it-act-2000:section:66C) for an exact provision, its original text, and citation metadata.
+
+## Ask a cited research question
+
+Use the research form in the web app after importing the corpus. It calls `POST /research` with a JSON `question`. Each validated citation includes its exact stored excerpt, physical PDF pages, source digest, and official URL. Select a citation to open its full provision.
+
+Set credentials in the root `.env` using [.env.example](.env.example) as the reference. Gemini is primary. An empty Gemini model selects `gemini-3.5-flash-lite`, and an empty base URL selects the official endpoint. Set `LEXAI_LLM_FALLBACK_PROVIDERS=openrouter` to use an OpenRouter key with a `:free` model or `openrouter/free`. Groq and NVIDIA require an explicit model and confirmation of free account quota through `LEXAI_LLM_FREE_QUOTA_PROVIDERS`. Use an unbilled or free-quota project when testing.
+
+The backend sends the question and selected statutory excerpts to a configured provider. Keep confidential client details out of the form. The research result distinguishes insufficient corpus evidence from provider outages and unverifiable responses.

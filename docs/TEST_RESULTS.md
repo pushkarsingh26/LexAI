@@ -54,3 +54,16 @@ To repeat the browser check manually, start the frontend using the README, open 
 | Live Uvicorn HTTP smoke check on loopback | `GET /documents` returned four matching sources. Exact section retrieval returned HTTP 200 with matching text, source, and pages for IT Act 66C, DPDP Act 6, DPDP Rule 10, and IT Rule 3A. Malformed IDs returned 422 and unknown provisions returned 404. |
 | From `backend`, `.venv/Scripts/python.exe -m pytest -q` | 27 passed, including ingestion, idempotency, transaction rollback, citation relationship, and exact lookup tests. |
 | `backend/.venv/Scripts/python.exe -m pytest -q scripts/test_download_corpus.py` | Six passed. |
+
+## Phase 5 verification on 2026-12-17
+
+| Command or check | Observed result |
+| --- | --- |
+| Gemini model metadata GET and live generation attempts | Gemini returned HTTP 401. The metadata probe reported `UNAUTHENTICATED` and `ACCESS_TOKEN_TYPE_UNSUPPORTED`. The configured key was preserved. |
+| OpenRouter free routes | The key metadata reported a free-tier account. Attempts returned rate limiting or a response without answer text. This provider is available as an adapter and is inactive in the local fallback configuration. |
+| Edge production-preview smoke test against live Uvicorn | Submitted “What is identity theft under the Information Technology Act, 2000?” with NVIDIA selected for the isolated smoke process. NVIDIA `nvidia/nemotron-3.5-lightning-30b-a3b` returned a verified answer in **2,996 ms**, citing IT Act section 66C, physical PDF page 26. The answer described fraudulent or dishonest use of another person's electronic signature, password, or other unique identification feature and the statutory maximum penalties. Clicking the citation opened the stored provision. Verified no horizontal overflow at 390 px. |
+| SQLite and PDF digest check | Live answer ID 3 and its Section 66C citation and verbatim excerpt were present. The excerpt matched the stored chunk, the cited SHA-256 matched the original PDF, and SQLite integrity and foreign-key checks passed. |
+| Unsupported browser query | “What is the deadline for filing a Canadian personal income tax return?” showed **Insufficient evidence**. Retrieval refused locally without spending a provider request. |
+| From `backend`, `.venv/Scripts/python.exe -m pytest -q` | 33 passed. Covered fallback routing, fabricated citations, altered excerpts, missing citations, one repair, provider failure, blank input, and persistence. |
+| From the root, `backend/.venv/Scripts/python.exe -m pytest -q scripts/test_download_corpus.py` and `npm --prefix frontend run build` | Six downloader tests passed. Frontend type check and production build passed. |
+| `git check-ignore .env` | The configured credentials file remains ignored. |

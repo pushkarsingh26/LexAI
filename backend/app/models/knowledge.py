@@ -89,3 +89,4 @@ class Citation(Created, Base):
     position: Mapped[int]
     page_start: Mapped[int | None]
     page_end: Mapped[int | None]
+    excerpt: Mapped[str | None] = mapped_column(Text)

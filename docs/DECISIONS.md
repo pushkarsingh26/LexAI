@@ -23,3 +23,10 @@
 - Keep one full-text chunk per provision and one chunk per indexed component. Component text is an exact slice of its owning provision. Full-text chunks preserve context outside labeled components. Overlap between the two is intentional.
 - Serialize corpus writes with a SQLite immediate transaction. Identical records are reused without writes. Conflicting snapshots fail and roll back, so a changed source edition requires an explicit update workflow.
 - Keep citation references keyed to provisions. When an answer cites a chunk, the database also enforces that the chunk belongs to the cited provision. Thread and answer tables are ready for later application features.
+
+## Cited research
+
+- Use one REST client for Gemini and OpenAI-compatible providers. Resolve the official endpoint and a free-tier-compatible Gemini model by default. Require explicit fallback configuration. Limit OpenRouter to free routing and require confirmed free quota for configured Groq or NVIDIA models.
+- Rank verified provisions with document scope, explicit section and rule IDs, and corpus-weighted keyword matches. Select at most one bounded chunk per provision and deduplicate excerpts. Return a local refusal when retrieval lacks credible evidence.
+- Send statutory text as untrusted data. Validate the structured response against retrieved IDs and literal chunk excerpts, reject links and uncited numbered provisions in generated prose, and allow one repair. Provider failures and invalid responses use separate HTTP errors.
+- Create a thread and answer for each completed question. Save validated excerpts with citations in the same transaction and add the nullable excerpt column to existing SQLite databases at startup.

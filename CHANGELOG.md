@@ -6,6 +6,7 @@
 - Added a checksum-pinned corpus registry, a repeatable downloader, and verification tests.
 - Added deterministic PDF and HTML parsing with legal provision boundaries, physical citations, structured schedules, and corpus validation.
 - Added transactional SQLite corpus ingestion, exact provision lookups, and document and citation models.
+- Added cited research with bounded statutory retrieval, provider fallback, exact quote verification, and a research form that opens the original provisions.
 
 ## 0.1.0 (2026-12-17)
 

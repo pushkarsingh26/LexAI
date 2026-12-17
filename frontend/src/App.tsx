@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Research } from './Research'
 
 const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000')
   .replace(/\/+$/, '')
@@ -47,24 +48,16 @@ export function App() {
 
   return (
     <div className="mx-auto flex min-h-svh max-w-6xl flex-col px-6 sm:px-12">
-      <header className="border-b border-stone-300 py-7">
+      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-300 py-6">
         <span className="text-xl font-semibold tracking-tight">LexAI</span>
-      </header>
-
-      <main className="flex flex-1 flex-col justify-center py-20 sm:py-28">
-        <h1 className="max-w-4xl font-serif text-5xl leading-[1.05] tracking-tight sm:text-7xl lg:text-8xl">
-          Cited legal research
-          <span className="mt-2 block text-[#285c50]">for Indian IT and data protection law</span>
-        </h1>
-
-        <section aria-label="Service status" className="mt-12 flex w-full max-w-lg flex-wrap items-center justify-between gap-4 rounded-xl bg-[#18352e] px-5 py-4 text-white sm:mt-16">
-          <p role="status" className="flex items-center gap-3 text-sm font-medium">
+        <div className="flex items-center gap-3">
+          <p role="status" className="flex items-center gap-2 text-xs font-medium">
             <span aria-hidden="true" className={`size-2.5 rounded-full ${connection[status].color}`} />
             {connection[status].label}
           </p>
           <button
             type="button"
-            className="rounded-md border border-white/35 px-3 py-1.5 text-sm hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-50"
+            className="rounded-md px-2 py-1 text-xs underline hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-50"
             disabled={status === 'checking'}
             onClick={() => {
               setStatus('checking')
@@ -73,7 +66,14 @@ export function App() {
           >
             Check again
           </button>
-        </section>
+        </div>
+      </header>
+      <main className="flex flex-1 flex-col py-12 sm:py-16">
+        <h1 className="max-w-3xl font-serif text-4xl leading-tight tracking-tight sm:text-6xl">
+          Cited legal research
+        </h1>
+        <p className="mb-8 mt-2 text-lg text-[#285c50]">Indian IT and data protection law</p>
+        <Research apiBaseUrl={apiBaseUrl} />
       </main>
     </div>
   )

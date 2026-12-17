@@ -2,7 +2,7 @@ from collections.abc import Iterator
 from pathlib import Path
 
 from fastapi import Request
-from sqlalchemy import URL, create_engine, event, text
+from sqlalchemy import URL, create_engine, event, inspect, text
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 
 
@@ -34,6 +34,9 @@ class Database:
         with self.engine.begin() as connection:
             connection.exec_driver_sql("BEGIN IMMEDIATE")
             Base.metadata.create_all(connection)
+            columns = inspect(connection).get_columns("citations")
+            if not any(column["name"] == "excerpt" for column in columns):
+                connection.exec_driver_sql("ALTER TABLE citations ADD COLUMN excerpt TEXT")
 
 
 def get_session(request: Request) -> Iterator[Session]:
