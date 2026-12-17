@@ -7,6 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from starlette.concurrency import run_in_threadpool
 
 from app.api.health import router
+from app.api.knowledge import router as knowledge_router
 from app.core.config import PROJECT_ROOT, Settings
 from app.core.database import Database
 from app.core.errors import register_error_handlers
@@ -26,6 +27,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         database = Database(database_path)
         application.state.database = database
         try:
+            await run_in_threadpool(database.initialize_schema)
             await run_in_threadpool(database.check_connection)
             logger.info("LexAI started and SQLite connection verified")
             yield
@@ -41,6 +43,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
     register_error_handlers(application)
     application.include_router(router)
+    application.include_router(knowledge_router)
     return application
 
 

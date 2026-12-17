@@ -15,3 +15,11 @@
 - Retain layout text and page-positioned source fragments separately from whitespace-normalized search text. Keep raised source-note calls in the fragments and store editorial footnotes by physical page in a separate file. Extract ruled tables and use fixed page geometry for the unruled tables in the two Acts.
 - Validate identifiers against the arrangement where available and use body typography and numbering for the two rulebooks. Keep body headings when the arrangement differs. The report flags missing or duplicate identifiers, unreadable content, and invalid page references before publishing records.
 - HTML support covers semantic headings and legal paragraph or list blocks with explicit provision numbers. HTML records omit physical page values. Image-only PDFs and unsupported layouts require manual extraction review.
+
+## Legal knowledge base
+
+- Use the existing configured SQLite file and SQLAlchemy session factory. FastAPI startup and the CLI create the Phase 4 tables if needed. SQLite foreign keys are enabled on every connection.
+- Import the four verified core editions and retain the entire associated source registry entries as document metadata. Store the parser's exact provision text and original provenance, including physical pages, fragments, source digests, status fields, and component offsets. Supporting and historical documents remain in the source registry.
+- Keep one full-text chunk per provision and one chunk per indexed component. Component text is an exact slice of its owning provision. Full-text chunks preserve context outside labeled components. Overlap between the two is intentional.
+- Serialize corpus writes with a SQLite immediate transaction. Identical records are reused without writes. Conflicting snapshots fail and roll back, so a changed source edition requires an explicit update workflow.
+- Keep citation references keyed to provisions. When an answer cites a chunk, the database also enforces that the chunk belongs to the cited provision. Thread and answer tables are ready for later application features.

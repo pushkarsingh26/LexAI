@@ -43,3 +43,14 @@ To repeat the browser check manually, start the frontend using the README, open 
 | Independent PyMuPDF text and coordinate check | Matched the actual arrangement and body headings for IT Act sections 16, 64, and 82 and DPDP Act section 41 on physical body pages 14, 25, 33, and 22 respectively. |
 | Official-PDF citation and text tests | Checked IT Act sections 66C, 70B, and 87, DPDP Act sections 6 and 21, DPDP Rules 10 and 23, and IT Rules 3 and 3A at their physical PDF coordinates. Also checked IT Act section 66A's omission notice and schedules in three source files. |
 | `backend/.venv/Scripts/python.exe -m pip check` and `git diff --exit-code -- data/sources.json` | Dependencies consistent. The 19-entry source registry was unchanged. |
+
+## Phase 4 verification on 2026-12-17
+
+| Command or check | Observed result |
+| --- | --- |
+| `backend/.venv/Scripts/python.exe scripts/ingest_corpus.py` | Inserted four documents, 229 provisions, and 1,471 chunks in `data/lexai.sqlite3`. |
+| Repeated `backend/.venv/Scripts/python.exe scripts/ingest_corpus.py` | Zero inserts. Counts remained four documents, 229 provisions, and 1,471 chunks. |
+| Python `sqlite3` verification | `PRAGMA integrity_check` returned `ok`. `PRAGMA foreign_key_check` returned zero rows. No duplicate IDs. All document metadata, provision text and provenance, and chunk text matched the input. Database size was 3,403,776 bytes. |
+| Live Uvicorn HTTP smoke check on loopback | `GET /documents` returned four matching sources. Exact section retrieval returned HTTP 200 with matching text, source, and pages for IT Act 66C, DPDP Act 6, DPDP Rule 10, and IT Rule 3A. Malformed IDs returned 422 and unknown provisions returned 404. |
+| From `backend`, `.venv/Scripts/python.exe -m pytest -q` | 27 passed, including ingestion, idempotency, transaction rollback, citation relationship, and exact lookup tests. |
+| `backend/.venv/Scripts/python.exe -m pytest -q scripts/test_download_corpus.py` | Six passed. |

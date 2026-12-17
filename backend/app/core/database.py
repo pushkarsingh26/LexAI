@@ -27,6 +27,14 @@ class Database:
         with self.engine.connect() as connection:
             connection.execute(text("SELECT 1")).scalar_one()
 
+    def initialize_schema(self) -> None:
+        # Import the mappings before creating tables.
+        from app.models import knowledge  # noqa: F401
+
+        with self.engine.begin() as connection:
+            connection.exec_driver_sql("BEGIN IMMEDIATE")
+            Base.metadata.create_all(connection)
+
 
 def get_session(request: Request) -> Iterator[Session]:
     with request.app.state.database.sessions() as session:

@@ -20,6 +20,12 @@
 - Matched the Acts' published arrangements by identifier. Verified that four differences between arrangement headings and substantive headings are present in the source PDFs. The parser uses the substantive headings.
 - Verified deterministic output, schedule rows, omitted provisions, English-language page bounds, and safe handling of invalid input. Supporting and historical documents remain in the source registry and raw directory.
 
+## Day 1 Phase 4 completed
+
+- Imported four core documents, 229 provisions, and 1,471 chunks into the local SQLite database. Verified source metadata, complete provision text, component slices, and physical page references.
+- Added repository queries, document listing and exact provision endpoints, and the initial thread, answer, and citation tables.
+- Repeated import with zero inserts. SQLite integrity and foreign-key checks passed, and the backend and downloader regression suites passed.
+
 ## Next phase
 
-Phase 4 covers database implementation. Use `data/processed/provisions.jsonl` and its parsing report as input. Retain source snapshots, physical page references, and the existing version and enforceability uncertainties.
+Phase 5 covers basic cited RAG and frontend work. The persisted corpus and exact lookup APIs are available. Continue to preserve source snapshots, physical pages, and the recorded enforceability uncertainties.

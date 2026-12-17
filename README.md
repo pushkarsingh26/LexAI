@@ -64,3 +64,15 @@ After reproducing the official corpus, run these commands from the repository ro
 ```
 
 Outputs are written under `data/processed/`. Read `parsing_report.json` for diagnostics, `provisions.jsonl` for records and citations, and `source_notes.json` for page-indexed editorial footnotes. Resolve any report errors before importing records into the database. To use a different registry or output directory, see `scripts/parse_corpus.py --help`.
+
+## Import the SQLite knowledge base
+
+After parsing the corpus, run this command from the repository root.
+
+```powershell
+.\backend\.venv\Scripts\python.exe scripts/ingest_corpus.py
+```
+
+The database defaults to `data/lexai.sqlite3` and uses the same `LEXAI_DATABASE_PATH` as the API. A repeated import of the same corpus inserts zero rows. An input that conflicts with an existing snapshot rolls back.
+
+With the backend running, use [GET /documents](http://127.0.0.1:8000/documents) for source metadata and [GET /sections/it-act-2000:section:66C](http://127.0.0.1:8000/sections/it-act-2000:section:66C) for an exact provision, its original text, and citation metadata.
