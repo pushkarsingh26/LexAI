@@ -53,3 +53,14 @@ After installing the backend dependencies, use the same virtual environment from
 ```
 
 The downloader verifies local copies before fetching and checks new downloads against pinned hashes in [data/sources.json](data/sources.json). Review [corpus sources](docs/CORPUS.md) before changing a pinned edition or redistributing files.
+
+## Parse the core documents
+
+After reproducing the official corpus, run these commands from the repository root.
+
+```powershell
+.\backend\.venv\Scripts\python.exe -m pip --timeout 15 --retries 1 install -r scripts/requirements-parser.txt
+.\backend\.venv\Scripts\python.exe scripts/parse_corpus.py
+```
+
+Outputs are written under `data/processed/`. Read `parsing_report.json` for diagnostics, `provisions.jsonl` for records and citations, and `source_notes.json` for page-indexed editorial footnotes. Resolve any report errors before importing records into the database. To use a different registry or output directory, see `scripts/parse_corpus.py --help`.

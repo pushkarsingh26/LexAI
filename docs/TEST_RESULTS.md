@@ -32,3 +32,14 @@ To repeat the browser check manually, start the frontend using the README, open 
 | `backend/.venv/Scripts/python.exe -m pytest -q scripts/test_download_corpus.py` | Six passed. HTML and misleading PDF content types were rejected, existing bytes were preserved, unofficial redirects were stopped, and transient errors were limited to two retries. |
 | `backend/.venv/Scripts/python.exe -m pip check` | No broken requirements. PDF validation used pypdf 7.4.0. |
 | `git check-ignore data/raw/it-act-2000.pdf` | Raw copies stay out of Git. |
+
+## Phase 3 verification on 2026-12-17
+
+| Command or check | Observed result |
+| --- | --- |
+| `backend/.venv/Scripts/python.exe scripts/parse_corpus.py` | Parsed four core PDFs into 229 top-level records and 1,242 component references. Zero duplicate, missing, unexpected, malformed, or invalid-page records. Four source-heading differences were reported. |
+| From `backend`, `.venv/Scripts/python.exe -m pytest -q` | 23 passed, including 18 parser cases. The official-PDF fixture ran the CLI twice in an isolated output directory and matched the hashes of all three output files. |
+| `backend/.venv/Scripts/python.exe -m pytest -q scripts/test_download_corpus.py` | Six downloader regression cases passed. |
+| Independent PyMuPDF text and coordinate check | Matched the actual arrangement and body headings for IT Act sections 16, 64, and 82 and DPDP Act section 41 on physical body pages 14, 25, 33, and 22 respectively. |
+| Official-PDF citation and text tests | Checked IT Act sections 66C, 70B, and 87, DPDP Act sections 6 and 21, DPDP Rules 10 and 23, and IT Rules 3 and 3A at their physical PDF coordinates. Also checked IT Act section 66A's omission notice and schedules in three source files. |
+| `backend/.venv/Scripts/python.exe -m pip check` and `git diff --exit-code -- data/sources.json` | Dependencies consistent. The 19-entry source registry was unchanged. |

@@ -12,3 +12,9 @@ The [source registry](../data/sources.json) records the 19 official PDFs as retr
 ## Redistribution
 
 The PDFs remain local under `data/raw/`. For external redistribution, retain official attribution and check any applicable publisher or third-party restrictions. Section 52(1)(q)(i) of the Copyright Act addresses official Gazette matter and excludes Acts of a Legislature. Section 52(1)(q)(ii) sets a separate condition for Acts reproduced with commentary or other original matter. No blanket licence was confirmed for the raw corpus. [Copyright Act, section 52](https://ipindia.gov.in/acts/copyright-act-1957/section-52-2)
+
+## Parsing notes
+
+The parser confirmed the English span at physical DPDP Rules pages 24–41 by checking language counts on every selected page and its preceding Hindi page. Processed core records retain the evidence page ranges and source SHA-256 hashes. Editorial footnotes, including quotations of earlier wording, remain separate from provision text. Statements of Objects and Reasons, Gazette signatures, and supporting instruments remain available in the raw sources.
+
+The source arrangement and body use different headings for IT Act sections 16, 64, and 82 and DPDP Act section 41. The parsing report lists both forms. Manual comparison against the PDFs confirmed that the generated records use the printed body headings.

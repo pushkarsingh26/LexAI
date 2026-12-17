@@ -14,6 +14,12 @@
 - Registered provenance, byte counts, SHA-256 hashes, page counts, legal versions, and relationships in [data/sources.json](../data/sources.json). The English DPDP Rules are on PDF pages 24–41.
 - Recorded the editions, commencement references, draft exclusions, and redistribution conditions in [Corpus sources](CORPUS.md).
 
+## Day 1 Phase 3 completed
+
+- Parsed all four core PDFs into 229 records covering 169 sections, 46 rules, 13 schedules, and one appendix. The records contain 1,242 component references and physical PDF citations.
+- Matched the Acts' published arrangements by identifier. Verified that four differences between arrangement headings and substantive headings are present in the source PDFs. The parser uses the substantive headings.
+- Verified deterministic output, schedule rows, omitted provisions, English-language page bounds, and safe handling of invalid input. Supporting and historical documents remain in the source registry and raw directory.
+
 ## Next phase
 
-Phase 3 covers the legal section parser. All four core files are available. Use the recorded edition dates and supporting instruments when handling commencement and corrections. Current enforceability and later consolidation coverage still require provision-level review.
+Phase 4 covers database implementation. Use `data/processed/provisions.jsonl` and its parsing report as input. Retain source snapshots, physical page references, and the existing version and enforceability uncertainties.
