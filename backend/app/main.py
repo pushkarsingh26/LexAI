@@ -1,0 +1,47 @@
+import logging
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from starlette.concurrency import run_in_threadpool
+
+from app.api.health import router
+from app.core.config import PROJECT_ROOT, Settings
+from app.core.database import Database
+from app.core.errors import register_error_handlers
+from app.core.logging import configure_logging
+
+logger = logging.getLogger("lexai")
+
+
+def create_app(settings: Settings | None = None) -> FastAPI:
+    settings = settings or Settings()
+
+    @asynccontextmanager
+    async def lifespan(application: FastAPI) -> AsyncIterator[None]:
+        configure_logging(settings.log_level)
+        database_path = PROJECT_ROOT / settings.database_path
+        database_path.parent.mkdir(parents=True, exist_ok=True)
+        database = Database(database_path)
+        application.state.database = database
+        try:
+            await run_in_threadpool(database.check_connection)
+            logger.info("LexAI started and SQLite connection verified")
+            yield
+        finally:
+            await run_in_threadpool(database.engine.dispose)
+            logger.info("SQLite engine disposed")
+
+    application = FastAPI(title="LexAI", version="0.1.0", lifespan=lifespan)
+    application.add_middleware(
+        CORSMiddleware,
+        allow_origins=settings.cors_origins,
+        allow_methods=["GET"],
+    )
+    register_error_handlers(application)
+    application.include_router(router)
+    return application
+
+
+app = create_app()

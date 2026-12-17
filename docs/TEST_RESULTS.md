@@ -1,0 +1,20 @@
+# Phase 1 verification
+
+Executed on 2026-12-17 in PowerShell on Windows. Runtime versions were Python 3.14.3, SQLite 3.50.4, Node.js 24.11.0, npm 11.6.1, and Git 2.51.0.windows.2.
+
+| Command or check | Observed result |
+| --- | --- |
+| `python -m venv backend/.venv` | Created an isolated environment. |
+| `backend/.venv/Scripts/python.exe -m pip --timeout 15 --retries 1 install -q -r backend/requirements.txt` and `backend/.venv/Scripts/python.exe -m pip check` | Installed the pinned set. No broken requirements found. |
+| From `backend`, `.venv/Scripts/python.exe -c 'from app.main import app; import sqlite3; print(app.title, sqlite3.sqlite_version)'` | Printed `LexAI 3.50.4`. |
+| From `backend`, `.venv/Scripts/python.exe -m pytest -q` | **5 passed**. Covered health, SQLite foreign keys, allowed and rejected origins, the 404 envelope, and a database failure returning 503. |
+| From `frontend`, `npm ci --fetch-retries=1 --fetch-timeout=15000` | Clean install from the lockfile. |
+| From `frontend`, `npm run typecheck` and `npm run build` | TypeScript passed. Vite emitted HTML, CSS, and JavaScript into `dist`. |
+| `node $env:TEMP/lexai-phase1-smoke.mjs` | One-off Edge DevTools check served the production build through Vite preview on port 5173. Edge displayed **Checking connection** with the request paused, then **Backend unavailable** after resuming with the backend stopped. |
+| Same smoke check, using `backend/.venv/Scripts/python.exe -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000` | Uvicorn completed startup after verifying SQLite. Live `GET /health` returned HTTP 200, `{"status":"ok","database":"ok"}`, and the expected loopback CORS header. Using **Check again** in Edge displayed **Backend connected**. |
+| `git check-ignore -v .env .env.local frontend/.env.production private.key backend/.venv/pyvenv.cfg data/lexai.sqlite3 data/raw/example.pdf frontend/dist/index.html` | All paths were ignored. A separate `git check-ignore .env.example` returned 1, confirming the example could be tracked. |
+| `git status --short` and `git remote -v` | Reviewed project files for the local commit. No remote was configured. |
+
+The initial Python download hit a connection reset and succeeded on retry. The first npm lockfile missed two transitive packages. Regenerating it in a clean directory and rerunning `npm ci` resolved the issue.
+
+To repeat the browser check manually, start the frontend using the README, open it with the backend stopped, then start the backend and select **Check again**.

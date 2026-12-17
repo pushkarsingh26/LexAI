@@ -1,0 +1,7 @@
+# Changelog
+
+## 0.1.0 (2026-12-17)
+
+- Added the FastAPI foundation with SQLite readiness, foreign-key enforcement, structured logs, and restricted development CORS.
+- Added the React landing page with live health checks and loading, unavailable, and connected states.
+- Added pinned dependencies, five passing backend test cases, Windows setup instructions, and phase handoff documentation.

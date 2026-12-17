@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Segoe UI", system-ui, sans-serif;
+  --font-serif: "Georgia", serif;
+}
+
+@layer base {
+  body {
+    background: #f6f3ea;
+    color: #202b27;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}

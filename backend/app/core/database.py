@@ -1,0 +1,33 @@
+from collections.abc import Iterator
+from pathlib import Path
+
+from fastapi import Request
+from sqlalchemy import URL, create_engine, event, text
+from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
+
+
+class Base(DeclarativeBase):
+    """Base class for future SQLAlchemy models."""
+
+
+class Database:
+    def __init__(self, path: Path) -> None:
+        self.engine = create_engine(URL.create("sqlite+pysqlite", database=str(path)))
+        self.sessions = sessionmaker(bind=self.engine)
+
+        @event.listens_for(self.engine, "connect")
+        def enable_foreign_keys(connection, _record) -> None:
+            cursor = connection.cursor()
+            try:
+                cursor.execute("PRAGMA foreign_keys=ON")
+            finally:
+                cursor.close()
+
+    def check_connection(self) -> None:
+        with self.engine.connect() as connection:
+            connection.execute(text("SELECT 1")).scalar_one()
+
+
+def get_session(request: Request) -> Iterator[Session]:
+    with request.app.state.database.sessions() as session:
+        yield session
