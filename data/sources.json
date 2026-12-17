@@ -1,0 +1,667 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-17",
+  "redistribution": {
+    "local_repository_policy": "Preserve the exact PDFs locally. Commit the source registry and the downloader. Raw files remain ignored. Before publishing externally, verify publisher terms and the statutory exception applicable to the specific document.",
+    "statutory_source": "https://ipindia.gov.in/acts/copyright-act-1957/section-52-2",
+    "notes": "Section 52(1)(q)(i) addresses Gazette matter with an exception for Acts. Section 52(1)(q)(ii) conditions its exception for Acts of a Legislature on publication with commentary or other original matter. Retain attribution and check site-specific and third-party conditions."
+  },
+  "documents": [
+    {
+      "document_id": "it-act-2000",
+      "title": "Information Technology Act, 2000",
+      "short_title": "IT Act",
+      "document_type": "act",
+      "corpus_role": "core",
+      "publication_date": "2000-06-09",
+      "source_url": "https://indiacode.gov.in/items/d41fe391-b9c0-40b1-afdc-ad034c7ac62f",
+      "download_url": "https://indiacode.gov.in/server/api/core/bitstreams/770a7d02-48f2-4274-bab9-10d0f48ee264/content",
+      "resolved_download_url": "https://indiacode.gov.in/server/api/core/bitstreams/770a7d02-48f2-4274-bab9-10d0f48ee264/content",
+      "local_path": "data/raw/it-act-2000.pdf",
+      "retrieved_at": "2026-12-17T07:55:34.941948+00:00",
+      "sha256": "003b3218fe399b293c73f6aef9ca52e5c1d080388c43fb0523572c1dc5f3d529",
+      "file_size_bytes": 838383,
+      "page_count": 44,
+      "language": "en",
+      "version": "India Code consolidated text as on 2025-06-27",
+      "legal_status": "enacted_version_snapshot",
+      "verification_status": "verified",
+      "related_document_ids": [
+        "it-amendment-act-2008",
+        "it-first-schedule-2022",
+        "jan-vishwas-act-2023",
+        "jan-vishwas-it-commencement-2023",
+        "dpdp-act-2023",
+        "dpdp-act-commencement-2025"
+      ],
+      "notes": "Publication date describes the underlying Act. The snapshot lists four amending Acts through Jan Vishwas 2023. Read with the First Schedule notification and DPDP Act section 44(2) and its commencement; current consolidated coverage requires manual review.",
+      "identity_pages": [
+        1,
+        2
+      ],
+      "identity_markers": [
+        "Information Technology Act, 2000",
+        "27th June, 2025",
+        "Jan Vishwas (Amendment of Provisions) Act, 2023"
+      ],
+      "legacy_source_checks": [
+        {
+          "url": "https://www.indiacode.nic.in/indiacode/handle/123456789/1999?locale=en",
+          "result": "Legacy India Code URL redirects to the new homepage; use the verified official repository item and bitstream."
+        },
+        {
+          "url": "https://www.indiacode.nic.in/bitstream/123456789/13116/1/it_act_2000_updated.pdf",
+          "result": "Legacy India Code URL redirects to the new homepage; use the verified official repository item and bitstream."
+        }
+      ]
+    },
+    {
+      "document_id": "dpdp-act-2023",
+      "title": "Digital Personal Data Protection Act, 2023",
+      "short_title": "DPDP Act",
+      "document_type": "act",
+      "corpus_role": "core",
+      "publication_date": "2023-08-11",
+      "source_url": "https://indiacode.gov.in/items/c058fa9f-eaf0-4ca3-98f1-3443b087bca9",
+      "download_url": "https://indiacode.gov.in/server/api/core/bitstreams/52f9ecbb-b927-4ba6-ae6f-ca2fac50d4df/content",
+      "resolved_download_url": "https://indiacode.gov.in/server/api/core/bitstreams/52f9ecbb-b927-4ba6-ae6f-ca2fac50d4df/content",
+      "local_path": "data/raw/dpdp-act-2023.pdf",
+      "retrieved_at": "2026-12-17T07:55:36.603915+00:00",
+      "sha256": "dda561b9fd6420e1b99157b60f92bb0470a6154c6d559bbee3482ac255ac2c24",
+      "file_size_bytes": 446133,
+      "page_count": 25,
+      "language": "en",
+      "version": "India Code consolidated text as on 2025-11-19",
+      "legal_status": "enacted_staggered_commencement",
+      "verification_status": "verified",
+      "related_document_ids": [
+        "dpdp-act-gazette-2023",
+        "dpdp-act-commencement-2025",
+        "dpdp-removal-of-difficulties-2026",
+        "dpdp-rules-2025",
+        "dpdp-board-establishment-2025",
+        "dpdp-board-members-2025"
+      ],
+      "notes": "Read the original Gazette, provision-specific commencement notice and subsequent 2026 Order alongside this edition.",
+      "identity_pages": [
+        1
+      ],
+      "identity_markers": [
+        "Digital Personal Data Protection Act, 2023",
+        "ACT NO. 22 OF 2023",
+        "November, 2025"
+      ],
+      "legacy_source_checks": [
+        {
+          "url": "https://www.indiacode.nic.in/indiacode/handle/123456789/22037?view_type=browse",
+          "result": "Legacy India Code URL redirects to the new homepage; use the verified official repository item and bitstream."
+        },
+        {
+          "url": "https://www.indiacode.nic.in/bitstream/123456789/22037/1/a2023-22.pdf",
+          "result": "Legacy India Code URL redirects to the new homepage; use the verified official repository item and bitstream."
+        }
+      ]
+    },
+    {
+      "document_id": "dpdp-rules-2025",
+      "title": "Digital Personal Data Protection Rules, 2025",
+      "short_title": "DPDP Rules",
+      "document_type": "rules",
+      "corpus_role": "core",
+      "publication_date": "2025-11-13",
+      "source_url": "https://www.meity.gov.in/documents/act-and-policies/digital-personal-data-protection-rules-2025-gDOxUjMtQWa",
+      "download_url": "https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf",
+      "resolved_download_url": "https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf",
+      "local_path": "data/raw/dpdp-rules-2025.pdf",
+      "retrieved_at": "2026-12-17T07:55:38.547629+00:00",
+      "sha256": "eabc7d05e013144615d78ddc0e8b9c9aac1920e814f4fad38ce6560951f5aa08",
+      "file_size_bytes": 2492944,
+      "page_count": 41,
+      "language": "hi,en",
+      "version": "Original Gazette G.S.R. 846(E)",
+      "legal_status": "final_rules_staggered_commencement",
+      "verification_status": "verified",
+      "related_document_ids": [
+        "dpdp-act-2023",
+        "dpdp-rules-corrigendum-2025",
+        "dpdp-act-commencement-2025"
+      ],
+      "notes": "Hindi rules occupy PDF pages 1–23 and English rules occupy PDF pages 24–41. Rule 1 stages commencement. The publisher listing date differs from the date on the Gazette issue.",
+      "identity_pages": [
+        24,
+        41
+      ],
+      "identity_markers": [
+        "G.S.R. 846(E)",
+        "Digital Personal Data Protection Rules, 2025",
+        "Data Principal"
+      ],
+      "english_pdf_pages": {
+        "first": 24,
+        "last": 41
+      }
+    },
+    {
+      "document_id": "it-rules-2021",
+      "title": "Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021",
+      "short_title": "IT Rules",
+      "document_type": "rules",
+      "corpus_role": "core",
+      "publication_date": "2021-02-25",
+      "source_url": "https://www.meity.gov.in/documents/gazettes-notifications/information-technology-intermediary-guidelines-and-digital-media-ethics-code-rules-2021-it-rules-2021-IjM5QjMtQWa",
+      "download_url": "https://www.meity.gov.in/static/uploads/2026/03/0b576f2071694b52e4cd6bb1b6dfab1e.pdf",
+      "resolved_download_url": "https://www.meity.gov.in/static/uploads/2026/03/0b576f2071694b52e4cd6bb1b6dfab1e.pdf",
+      "local_path": "data/raw/it-rules-2021.pdf",
+      "retrieved_at": "2026-12-17T07:55:39.682981+00:00",
+      "sha256": "a4c1a468dab5ffa29280a8d37a10a2a0d4d2644394ce5254db5b9eb714422c9d",
+      "file_size_bytes": 437556,
+      "page_count": 33,
+      "language": "en",
+      "version": "MeitY consolidation updated as on 2026-02-10, incorporating the 2026-02-26 corrigendum",
+      "legal_status": "final_rules_version_snapshot",
+      "verification_status": "verified",
+      "related_document_ids": [
+        "it-act-2000",
+        "it-rules-amendment-2022",
+        "it-rules-amendment-2023",
+        "it-rules-amendment-2025",
+        "it-rules-amendment-2026",
+        "it-rules-corrigendum-2026"
+      ],
+      "notes": "Publication date describes the original rules. Page 7 cites the February 2026 corrigendum. The Ministry of Information and Broadcasting copy matched this PDF by SHA-256. March and April 2026 consultation texts are drafts and excluded. The consolidation is not a provision-level enforceability determination.",
+      "identity_pages": [
+        1,
+        7
+      ],
+      "identity_markers": [
+        "Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021",
+        "updated as on 10.02.2026",
+        "G.S.R. 148(E)"
+      ],
+      "alternate_official_download_urls": [
+        "https://mib.gov.in/sites/default/files/2026-05/it-rules-2021-2.pdf"
+      ]
+    },
+    {
+      "document_id": "it-amendment-act-2008",
+      "title": "Information Technology (Amendment) Act, 2008",
+      "short_title": "IT Amendment Act 2008",
+      "document_type": "amending_act",
+      "corpus_role": "historical",
+      "publication_date": "2009-02-05",
+      "source_url": "https://indiacode.gov.in/items/c41a2f99-6783-4134-901f-99f3c8c3ae9a",
+      "download_url": "https://indiacode.gov.in/server/api/core/bitstreams/3c573859-afba-443c-8e02-68920f053a42/content",
+      "resolved_download_url": "https://indiacode.gov.in/server/api/core/bitstreams/3c573859-afba-443c-8e02-68920f053a42/content",
+      "local_path": "data/raw/it-amendment-act-2008.pdf",
+      "retrieved_at": "2026-12-17T07:55:41.315607+00:00",
+      "sha256": "139616fb810cdd36c36eeb6f78f22aa170f725e923581d2cf5674f7903e2e31c",
+      "file_size_bytes": 850494,
+      "page_count": 20,
+      "language": "en",
+      "version": "Act 10 of 2009, original Gazette scan with text layer",
+      "legal_status": "historical_amending_instrument",
+      "verification_status": "verified",
+      "related_document_ids": [
+        "it-act-2000"
+      ],
+      "notes": "Historical source for amendments already reflected in the principal Act. The Gazette scan text layer contains OCR errors.",
+      "identity_pages": [
+        1,
+        2
+      ],
+      "identity_markers": [
+        "Information Technology (Amendment) Act, 2008",
+        "February 5"
+      ]
+    },
+    {
+      "document_id": "it-first-schedule-2022",
+      "title": "Amendment to the First Schedule of the Information Technology Act, 2000",
+      "short_title": "IT Act First Schedule amendment",
+      "document_type": "amendment_notification",
+      "corpus_role": "supporting",
+      "publication_date": "2022-09-26",
+      "source_url": "https://indiacode.gov.in/items/c1d46d5e-487a-4299-9789-8e294f849743",
+      "download_url": "https://indiacode.gov.in/server/api/core/bitstreams/02fb42c0-8c86-4fe6-a201-3dfa0f8c9cc2/content",
+      "resolved_download_url": "https://indiacode.gov.in/server/api/core/bitstreams/02fb42c0-8c86-4fe6-a201-3dfa0f8c9cc2/content",
+      "local_path": "data/raw/it-first-schedule-2022.pdf",
+      "retrieved_at": "2026-12-17T07:55:42.354325+00:00",
+      "sha256": "f049088e82662c359a50b2e5e45ac958e99e1fae4a0f0c8bc7586f8e36f578fc",
+      "file_size_bytes": 976444,
+      "page_count": 2,
+      "language": "hi,en",
+      "version": "Gazette S.O. 4720(E)",
+      "legal_status": "final_notified_amendment",
+      "verification_status": "verified",
+      "related_document_ids": [
+        "it-act-2000"
+      ],
+      "notes": "Original notification under the proviso to IT Act section 1(4).",
+      "identity_pages": [
+        2
+      ],
+      "identity_markers": [
+        "S.O. 4720(E)",
+        "First Schedule"
+      ]
+    },
+    {
+      "document_id": "jan-vishwas-act-2023",
+      "title": "Jan Vishwas (Amendment of Provisions) Act, 2023",
+      "short_title": "Jan Vishwas Act 2023",
+      "document_type": "amending_act",
+      "corpus_role": "supporting",
+      "publication_date": "2023-08-11",
+      "source_url": "https://www.meity.gov.in/static/uploads/2024/03/MeitY-JVA-1.pdf",
+      "download_url": "https://egazette.gov.in/WriteReadData/2023/248047.pdf",
+      "resolved_download_url": "https://egazette.gov.in/WriteReadData/2023/248047.pdf",
+      "local_path": "data/raw/jan-vishwas-act-2023.pdf",
+      "retrieved_at": "2026-12-17T07:55:44.283097+00:00",
+      "sha256": "23cb77f3b4905932d5ca94179eac97e48e27b01b2a1b70a7e57d3900b0ed1222",
+      "file_size_bytes": 293682,
+      "page_count": 72,
+      "language": "en",
+      "version": "Act 18 of 2023, original Gazette",
+      "legal_status": "enacted_commencement_separate",
+      "verification_status": "verified",
+      "related_document_ids": [
+        "it-act-2000",
+        "jan-vishwas-it-commencement-2023"
+      ],
+      "notes": "Schedule entry 32 concerns the IT Act. Use the IT-specific commencement notification.",
+      "identity_pages": [
+        1
+      ],
+      "identity_markers": [
+        "The Jan Vishwas (Amendment of Provisions) Act, 2023",
+        "NO. 18 OF 2023"
+      ]
+    },
+    {
+      "document_id": "jan-vishwas-it-commencement-2023",
+      "title": "Commencement of Jan Vishwas amendments to the Information Technology Act, 2000",
+      "short_title": "Jan Vishwas IT commencement",
+      "document_type": "commencement_notification",
+      "corpus_role": "supporting",
+      "publication_date": "2023-10-31",
+      "source_url": "https://www.meity.gov.in/static/uploads/2024/03/MeitY-JVA-1.pdf",
+      "download_url": "https://www.meity.gov.in/static/uploads/2024/02/249809-Notification-dtd-31-10-2023-Date-of-appointment-for-enforcing-Amendments-to-IT-Act-2000-under-Jan-Vishwas-Act-2023.pdf",
+      "resolved_download_url": "https://www.meity.gov.in/static/uploads/2024/02/249809-Notification-dtd-31-10-2023-Date-of-appointment-for-enforcing-Amendments-to-IT-Act-2000-under-Jan-Vishwas-Act-2023.pdf",
+      "local_path": "data/raw/jan-vishwas-it-commencement-2023.pdf",
+      "retrieved_at": "2026-12-17T07:55:44.897195+00:00",
+      "sha256": "80aaee31dafdcd4445e9be5a4659f41859a1ac32e8efa9be7e2dff0e6fd37de5",
+      "file_size_bytes": 916273,
+      "page_count": 2,
+      "language": "hi,en",
+      "version": "Gazette S.O. 4745(E)",
+      "legal_status": "issued_commencement_notification",
+      "verification_status": "verified",
+      "related_document_ids": [
+        "it-act-2000",
+        "jan-vishwas-act-2023"
+      ],
+      "notes": "Appoints 30 November 2023 for the amendments at Schedule entry 32.",
+      "identity_pages": [
+        2
+      ],
+      "identity_markers": [
+        "S.O. 4745(E)",
+        "Information Technology Act, 2000"
+      ]
+    },
+    {
+      "document_id": "dpdp-act-gazette-2023",
+      "title": "Digital Personal Data Protection Act, 2023 (original Gazette)",
+      "short_title": "DPDP Act Gazette",
+      "document_type": "act",
+      "corpus_role": "historical",
+      "publication_date": "2023-08-11",
+      "source_url": "https://indiacode.gov.in/items/c058fa9f-eaf0-4ca3-98f1-3443b087bca9",
+      "download_url": "https://www.meity.gov.in/static/uploads/2024/02/Digital-Personal-Data-Protection-Act-2023.pdf",
+      "resolved_download_url": "https://www.meity.gov.in/static/uploads/2024/02/Digital-Personal-Data-Protection-Act-2023.pdf",
+      "local_path": "data/raw/dpdp-act-gazette-2023.pdf",
+      "retrieved_at": "2026-12-17T07:55:45.139782+00:00",
+      "sha256": "4deb23981d3010c8225a2ff6149e7243dc2268455b299e283afebdd7b72a7d15",
+      "file_size_bytes": 182082,
+      "page_count": 21,
+      "language": "en,hi",
+      "version": "Act 22 of 2023, original Gazette",
+      "legal_status": "enacted_staggered_commencement",
+      "verification_status": "verified",
+      "related_document_ids": [
+        "dpdp-act-2023",
+        "dpdp-act-commencement-2025"
+      ],
+      "notes": "Original publication retained separately from the dated India Code edition.",
+      "identity_pages": [
+        1
+      ],
+      "identity_markers": [
+        "The Digital Personal Data Protection Act, 2023",
+        "NO. 22 OF 2023"
+      ]
+    },
+    {
+      "document_id": "dpdp-act-commencement-2025",
+      "title": "Commencement notification under the Digital Personal Data Protection Act, 2023",
+      "short_title": "DPDP Act commencement",
+      "document_type": "commencement_notification",
+      "corpus_role": "supporting",
+      "publication_date": "2025-11-13",
+      "source_url": "https://www.meity.gov.in/documents/act-and-policies/digital-personal-data-protection-rules-2025-gDOxUjMtQWa",
+      "download_url": "https://www.meity.gov.in/static/uploads/2025/11/c56ceae6c383460ca69577428d36828b.pdf",
+      "resolved_download_url": "https://www.meity.gov.in/static/uploads/2025/11/c56ceae6c383460ca69577428d36828b.pdf",
+      "local_path": "data/raw/dpdp-act-commencement-2025.pdf",
+      "retrieved_at": "2026-12-17T07:55:45.878186+00:00",
+      "sha256": "6df25cd8c76ac8eb18cae81835d51d51128ffbf2ed13262843395efddf0998e5",
+      "file_size_bytes": 1869005,
+      "page_count": 2,
+      "language": "hi,en",
+      "version": "Gazette G.S.R. 843(E)",
+      "legal_status": "issued_staggered_commencement_notification",
+      "verification_status": "verified",
+      "related_document_ids": [
+        "dpdp-act-2023",
+        "dpdp-rules-2025",
+        "it-act-2000"
+      ],
+      "notes": "The notice specifies publication, one-year and eighteen-month tranches. The IT Act consequence under DPDP Act section 44(2) belongs to the eighteen-month tranche.",
+      "identity_pages": [
+        2
+      ],
+      "identity_markers": [
+        "G.S.R. 843(E)",
+        "eighteen months"
+      ]
+    },
+    {
+      "document_id": "dpdp-board-establishment-2025",
+      "title": "Establishment of the Data Protection Board of India",
+      "short_title": "DPDP Board establishment",
+      "document_type": "notification",
+      "corpus_role": "supporting",
+      "publication_date": "2025-11-13",
+      "source_url": "https://www.meity.gov.in/documents/act-and-policies/digital-personal-data-protection-rules-2025-gDOxUjMtQWa",
+      "download_url": "https://www.meity.gov.in/static/uploads/2025/11/cc217843dc3bcb37b2b05bcc3b4e031f.pdf",
+      "resolved_download_url": "https://www.meity.gov.in/static/uploads/2025/11/cc217843dc3bcb37b2b05bcc3b4e031f.pdf",
+      "local_path": "data/raw/dpdp-board-establishment-2025.pdf",
+      "retrieved_at": "2026-12-17T07:55:46.520977+00:00",
+      "sha256": "5cc76d1fedf9f93655ef92a297dd7e590a78a145ba0d25a40fe2190faecae65b",
+      "file_size_bytes": 1804307,
+      "page_count": 2,
+      "language": "hi,en",
+      "version": "Gazette G.S.R. 844(E)",
+      "legal_status": "issued_notification",
+      "verification_status": "verified",
+      "related_document_ids": [
+        "dpdp-act-2023"
+      ],
+      "notes": "Board establishment notification under section 18; it is separate from the Act commencement notice.",
+      "identity_pages": [
+        2
+      ],
+      "identity_markers": [
+        "G.S.R. 844(E)",
+        "Data Protection Board of India"
+      ]
+    },
+    {
+      "document_id": "dpdp-board-members-2025",
+      "title": "Number of members of the Data Protection Board of India",
+      "short_title": "DPDP Board composition",
+      "document_type": "notification",
+      "corpus_role": "supporting",
+      "publication_date": "2025-11-13",
+      "source_url": "https://www.meity.gov.in/documents/act-and-policies/digital-personal-data-protection-rules-2025-gDOxUjMtQWa",
+      "download_url": "https://www.meity.gov.in/static/uploads/2025/11/f6c0837972422cf79d890bfe84cc04d6.pdf",
+      "resolved_download_url": "https://www.meity.gov.in/static/uploads/2025/11/f6c0837972422cf79d890bfe84cc04d6.pdf",
+      "local_path": "data/raw/dpdp-board-members-2025.pdf",
+      "retrieved_at": "2026-12-17T07:55:47.147673+00:00",
+      "sha256": "812fe0ce802fe78f0bcbb0c032f74a5110ce23417e9b78889d21a6b7b77ba6a7",
+      "file_size_bytes": 1819855,
+      "page_count": 2,
+      "language": "hi,en",
+      "version": "Gazette G.S.R. 845(E)",
+      "legal_status": "issued_notification",
+      "verification_status": "verified",
+      "related_document_ids": [
+        "dpdp-act-2023",
+        "dpdp-board-establishment-2025"
+      ],
+      "notes": "Notification under section 19 on number of members; it is not an appointment notice.",
+      "identity_pages": [
+        2
+      ],
+      "identity_markers": [
+        "G.S.R. 845 (E)",
+        "Board of India shall consist"
+      ]
+    },
+    {
+      "document_id": "dpdp-rules-corrigendum-2025",
+      "title": "Corrigendum to the Digital Personal Data Protection Rules, 2025",
+      "short_title": "DPDP Rules corrigendum",
+      "document_type": "corrigendum",
+      "corpus_role": "supporting",
+      "publication_date": "2025-12-11",
+      "source_url": "https://indiacode.gov.in/items/d95eb25b-486b-47f6-997a-6511fc89a945",
+      "download_url": "https://indiacode.gov.in/server/api/core/bitstreams/fb67b17e-e31c-4407-83ba-59f856dabc69/content",
+      "resolved_download_url": "https://indiacode.gov.in/server/api/core/bitstreams/fb67b17e-e31c-4407-83ba-59f856dabc69/content",
+      "local_path": "data/raw/dpdp-rules-corrigendum-2025.pdf",
+      "retrieved_at": "2026-12-17T07:55:48.195453+00:00",
+      "sha256": "0de59b2277e0514c0b6ca11181e1e4dd21f3186c93b0592fb7111f72f4373d92",
+      "file_size_bytes": 418903,
+      "page_count": 1,
+      "language": "en",
+      "version": "Gazette G.S.R. 892(E), notification dated 2025-12-10",
+      "legal_status": "issued_corrigendum",
+      "verification_status": "verified",
+      "related_document_ids": [
+        "dpdp-rules-2025"
+      ],
+      "notes": "The Gazette issue date differs from the notification date and from MeitY's listing date (2025-12-16). Corrections are retained separately.",
+      "identity_pages": [
+        1
+      ],
+      "identity_markers": [
+        "Corrigenda",
+        "G.S.R. 892(E)",
+        "G.S.R. 846 (E)"
+      ]
+    },
+    {
+      "document_id": "dpdp-removal-of-difficulties-2026",
+      "title": "Digital Personal Data Protection (Removal of Difficulties) Order, 2026",
+      "short_title": "DPDP Removal of Difficulties Order",
+      "document_type": "order",
+      "corpus_role": "supporting",
+      "publication_date": "2026-10-06",
+      "source_url": "https://www.meity.gov.in/static/uploads/2026/10/daf495a7b5798a3dfa72a944b51fc176.pdf",
+      "download_url": "https://www.meity.gov.in/static/uploads/2026/10/daf495a7b5798a3dfa72a944b51fc176.pdf",
+      "resolved_download_url": "https://www.meity.gov.in/static/uploads/2026/10/daf495a7b5798a3dfa72a944b51fc176.pdf",
+      "local_path": "data/raw/dpdp-removal-of-difficulties-2026.pdf",
+      "retrieved_at": "2026-12-17T07:55:50.139050+00:00",
+      "sha256": "943820975e9f35b2395c5bbb363e0db33cbc501311529abedc811a180793de86",
+      "file_size_bytes": 674751,
+      "page_count": 3,
+      "language": "hi,en",
+      "version": "Gazette S.O. 5458(E), order dated 2026-10-05",
+      "legal_status": "issued_order",
+      "verification_status": "verified",
+      "related_document_ids": [
+        "dpdp-act-2023"
+      ],
+      "notes": "Addresses wording in Act sections 9(1) and 10(2)(c)(ii); preserve the Order separately from the earlier India Code snapshot.",
+      "identity_pages": [
+        2,
+        3
+      ],
+      "identity_markers": [
+        "S.O. 5458(E)",
+        "Digital Personal Data Protection (Removal of Difficulties) Order, 2026"
+      ]
+    },
+    {
+      "document_id": "it-rules-amendment-2022",
+      "title": "Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Amendment Rules, 2022",
+      "short_title": "IT Rules 2022 amendment",
+      "document_type": "amending_rules",
+      "corpus_role": "supporting",
+      "publication_date": "2022-10-28",
+      "source_url": "https://www.meity.gov.in/documents/gazettes-notifications/information-technology-intermediary-guidelines-and-digital-media-ethics-code-rules-2021-it-rules-2021-IjM5QjMtQWa",
+      "download_url": "https://www.meity.gov.in/static/uploads/2024/02/Gazette-notification_IT-Rules-Amendment-2022_28Oct2022.pdf",
+      "resolved_download_url": "https://www.meity.gov.in/static/uploads/2024/02/Gazette-notification_IT-Rules-Amendment-2022_28Oct2022.pdf",
+      "local_path": "data/raw/it-rules-amendment-2022.pdf",
+      "retrieved_at": "2026-12-17T07:55:51.770248+00:00",
+      "sha256": "d78c5d27e3794bbdf4b2815c5c0f59442b1385d4e32a5be103a09028068401c2",
+      "file_size_bytes": 1126389,
+      "page_count": 5,
+      "language": "hi,en",
+      "version": "Gazette G.S.R. 794(E)",
+      "legal_status": "final_notified_amendment",
+      "verification_status": "verified",
+      "related_document_ids": [
+        "it-rules-2021"
+      ],
+      "notes": "Final Gazette amendment, reflected in the February 2026 consolidation.",
+      "identity_pages": [
+        3,
+        4
+      ],
+      "identity_markers": [
+        "G.S.R. 794(E)",
+        "Amendment Rules, 2022"
+      ]
+    },
+    {
+      "document_id": "it-rules-amendment-2023",
+      "title": "Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Amendment Rules, 2023",
+      "short_title": "IT Rules 2023 amendment",
+      "document_type": "amending_rules",
+      "corpus_role": "supporting",
+      "publication_date": "2023-04-06",
+      "source_url": "https://www.meity.gov.in/documents/gazettes-notifications/information-technology-intermediary-guidelines-and-digital-media-ethics-code-rules-2021-it-rules-2021-IjM5QjMtQWa",
+      "download_url": "https://egazette.gov.in/WriteReadData/2023/244980.pdf",
+      "resolved_download_url": "https://egazette.gov.in/WriteReadData/2023/244980.pdf",
+      "local_path": "data/raw/it-rules-amendment-2023.pdf",
+      "retrieved_at": "2026-12-17T07:56:07.681290+00:00",
+      "sha256": "d0462991626f24a3b4e0de6ed98485a2ee7fd7b3c15ef25daded9b2545bf5254",
+      "file_size_bytes": 1709446,
+      "page_count": 13,
+      "language": "hi,en",
+      "version": "Gazette G.S.R. 275(E)",
+      "legal_status": "final_notified_amendment",
+      "verification_status": "verified",
+      "related_document_ids": [
+        "it-rules-2021"
+      ],
+      "notes": "Final Gazette amendment, reflected in the February 2026 consolidation.",
+      "identity_pages": [
+        8,
+        9
+      ],
+      "identity_markers": [
+        "G.S.R. 275(E)",
+        "Amendment Rules, 2023"
+      ]
+    },
+    {
+      "document_id": "it-rules-amendment-2025",
+      "title": "Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Amendment Rules, 2025",
+      "short_title": "IT Rules 2025 amendment",
+      "document_type": "amending_rules",
+      "corpus_role": "supporting",
+      "publication_date": "2025-10-22",
+      "source_url": "https://www.meity.gov.in/documents/gazettes-notifications/information-technology-intermediary-guidelines-and-digital-media-ethics-code-rules-2021-it-rules-2021-IjM5QjMtQWa",
+      "download_url": "https://www.meity.gov.in/static/uploads/2025/10/90dedea70a3fdfe6d58efb55b95b4109.pdf",
+      "resolved_download_url": "https://www.meity.gov.in/static/uploads/2025/10/90dedea70a3fdfe6d58efb55b95b4109.pdf",
+      "local_path": "data/raw/it-rules-amendment-2025.pdf",
+      "retrieved_at": "2026-12-17T07:56:08.642699+00:00",
+      "sha256": "7627cf816e0d244c880db795af0a2ce01c80d51e34a70b3941431c09a971d7ed",
+      "file_size_bytes": 698512,
+      "page_count": 3,
+      "language": "hi,en",
+      "version": "Gazette G.S.R. 775(E)",
+      "legal_status": "final_notified_amendment",
+      "verification_status": "verified",
+      "related_document_ids": [
+        "it-rules-2021"
+      ],
+      "notes": "Final Gazette amendment, reflected in the February 2026 consolidation.",
+      "identity_pages": [
+        3
+      ],
+      "identity_markers": [
+        "G.S.R. 775(E)",
+        "Amendment Rules, 2025"
+      ]
+    },
+    {
+      "document_id": "it-rules-amendment-2026",
+      "title": "Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Amendment Rules, 2026",
+      "short_title": "IT Rules February 2026 amendment",
+      "document_type": "amending_rules",
+      "corpus_role": "supporting",
+      "publication_date": "2026-02-10",
+      "source_url": "https://www.meity.gov.in/documents/gazettes-notifications/information-technology-intermediary-guidelines-and-digital-media-ethics-code-rules-2021-it-rules-2021-IjM5QjMtQWa",
+      "download_url": "https://www.meity.gov.in/static/uploads/2026/02/f55fe52418b03f58b0669f6a8bc03b6d.pdf",
+      "resolved_download_url": "https://www.meity.gov.in/static/uploads/2026/02/f55fe52418b03f58b0669f6a8bc03b6d.pdf",
+      "local_path": "data/raw/it-rules-amendment-2026.pdf",
+      "retrieved_at": "2026-12-17T07:57:28.240595+00:00",
+      "sha256": "68505940414618f09a9ca078a1af2f33aaa17b6303070ebb5fbbf06a506a18e3",
+      "file_size_bytes": 948966,
+      "page_count": 12,
+      "language": "hi,en",
+      "version": "Gazette G.S.R. 120(E)",
+      "legal_status": "final_notified_amendment",
+      "verification_status": "verified",
+      "related_document_ids": [
+        "it-rules-2021",
+        "it-rules-corrigendum-2026"
+      ],
+      "notes": "Final February Gazette gives 20 February 2026 as the commencement date. Separate from the later consultation drafts.",
+      "identity_pages": [
+        8,
+        9
+      ],
+      "identity_markers": [
+        "G.S.R. 120(E)",
+        "Amendment Rules, 2026",
+        "day of February, 2026"
+      ]
+    },
+    {
+      "document_id": "it-rules-corrigendum-2026",
+      "title": "Corrigendum to the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Amendment Rules, 2026",
+      "short_title": "IT Rules February 2026 corrigendum",
+      "document_type": "corrigendum",
+      "corpus_role": "supporting",
+      "publication_date": "2026-02-26",
+      "source_url": "https://www.meity.gov.in/documents/gazettes-notifications/information-technology-intermediary-guidelines-and-digital-media-ethics-code-rules-2021-it-rules-2021-IjM5QjMtQWa",
+      "download_url": "https://egazette.gov.in/WriteReadData/2026/270525.pdf",
+      "resolved_download_url": "https://egazette.gov.in/WriteReadData/2026/270525.pdf",
+      "local_path": "data/raw/it-rules-corrigendum-2026.pdf",
+      "retrieved_at": "2026-12-17T07:57:32.998219+00:00",
+      "sha256": "f487995c6657534763a59f0795af9ec0b6e69a997110067cb2096dbd171dfdf0",
+      "file_size_bytes": 612711,
+      "page_count": 2,
+      "language": "hi,en",
+      "version": "Gazette G.S.R. 148(E)",
+      "legal_status": "issued_corrigendum",
+      "verification_status": "verified",
+      "related_document_ids": [
+        "it-rules-2021",
+        "it-rules-amendment-2026"
+      ],
+      "notes": "Corrects two references in the February 2026 amending Gazette. The correction is also visible in the supplied consolidation.",
+      "identity_pages": [
+        2
+      ],
+      "identity_markers": [
+        "G.S.R. 148(E)",
+        "G.S.R. 120(E)",
+        "Corrigenda"
+      ]
+    }
+  ]
+}

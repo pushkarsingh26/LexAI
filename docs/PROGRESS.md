@@ -8,8 +8,12 @@
 - Built the React landing page and confirmed its loading, unavailable, and connected states in Edge against the live API.
 - Recorded setup and architecture decisions, and verified the backend tests, frontend build, and Git exclusions.
 
+## Day 1 Phase 2 completed on 2026-12-17
+
+- Collected and verified four core PDFs and 15 supporting or historical PDFs from official government sources. The 19 originals occupy 19,116,836 bytes locally.
+- Registered provenance, byte counts, SHA-256 hashes, page counts, legal versions, and relationships in [data/sources.json](../data/sources.json). The English DPDP Rules are on PDF pages 24–41.
+- Recorded the editions, commencement references, draft exclusions, and redistribution conditions in [Corpus sources](CORPUS.md).
+
 ## Next phase
 
-Phase 2 covers official legal data collection. See [project context](PROJECT_CONTEXT.md) for Phases 3–6 and the final assessment requirements.
-
-No unresolved Phase 1 blockers.
+Phase 3 covers the legal section parser. All four core files are available. Use the recorded edition dates and supporting instruments when handling commencement and corrections. Current enforceability and later consolidation coverage still require provision-level review.

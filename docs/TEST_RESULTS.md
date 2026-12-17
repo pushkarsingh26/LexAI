@@ -18,3 +18,17 @@ Executed on 2026-12-17 in PowerShell on Windows. Runtime versions were Python 3.
 The initial Python download hit a connection reset and succeeded on retry. The first npm lockfile missed two transitive packages. Regenerating it in a clean directory and rerunning `npm ci` resolved the issue.
 
 To repeat the browser check manually, start the frontend using the README, open it with the backend stopped, then start the backend and select **Check again**.
+
+## Phase 2 verification on 2026-12-17
+
+| Command or check | Observed result |
+| --- | --- |
+| `git log -1 --oneline`, `git status --short --branch` and backend `python -m pytest -q` | Confirmed the clean Phase 1 foundation at `98156b5`. Five backend tests passed. |
+| `backend/.venv/Scripts/python.exe scripts/download_corpus.py` | Downloaded all 19 official PDFs after correcting one identity marker and registering the IT Rules corrigendum. |
+| Repeated `backend/.venv/Scripts/python.exe scripts/download_corpus.py` | All 19 were verified in place. The registry hash was unchanged and the raw directory still contained 19 PDFs. |
+| `backend/.venv/Scripts/python.exe scripts/download_corpus.py --check` | All 19 local PDFs matched their recorded SHA-256 hashes, byte lengths, identity samples, and page counts. |
+| `Get-FileHash -Algorithm SHA256` and `pdfinfo` for each registry path | Independently matched all 19 hashes and page counts. Total size 19,116,836 bytes. |
+| `pdftoppm` on the four core title or opening pages | Visually confirmed the titles and edition labels. Poppler reported font fallbacks on the India Code covers, whose title text remained legible. |
+| `backend/.venv/Scripts/python.exe -m pytest -q scripts/test_download_corpus.py` | Six passed. HTML and misleading PDF content types were rejected, existing bytes were preserved, unofficial redirects were stopped, and transient errors were limited to two retries. |
+| `backend/.venv/Scripts/python.exe -m pip check` | No broken requirements. PDF validation used pypdf 7.4.0. |
+| `git check-ignore data/raw/it-act-2000.pdf` | Raw copies stay out of Git. |

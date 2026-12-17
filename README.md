@@ -41,3 +41,15 @@ npm --prefix frontend run build
 ```
 
 For phase scope, planned work, and recorded checks, see [project context](docs/PROJECT_CONTEXT.md), [progress](docs/PROGRESS.md), and [test results](docs/TEST_RESULTS.md).
+
+## Reproduce the official corpus
+
+After installing the backend dependencies, use the same virtual environment from the repository root.
+
+```powershell
+.\backend\.venv\Scripts\python.exe -m pip --timeout 15 --retries 1 install -r scripts/requirements-corpus.txt
+.\backend\.venv\Scripts\python.exe scripts/download_corpus.py
+.\backend\.venv\Scripts\python.exe scripts/download_corpus.py --check
+```
+
+The downloader verifies local copies before fetching and checks new downloads against pinned hashes in [data/sources.json](data/sources.json). Review [corpus sources](docs/CORPUS.md) before changing a pinned edition or redistributing files.

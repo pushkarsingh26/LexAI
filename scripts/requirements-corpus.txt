@@ -1,0 +1,2 @@
+# The downloader also uses httpx2 from backend/requirements.txt.
+pypdf==7.4.0

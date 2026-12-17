@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Collected and verified four core legal documents and 15 related Gazette, amendment, and historical sources.
+- Added a checksum-pinned corpus registry, a repeatable downloader, and verification tests.
+
 ## 0.1.0 (2026-12-17)
 
 - Added the FastAPI foundation with SQLite readiness, foreign-key enforcement, structured logs, and restricted development CORS.
