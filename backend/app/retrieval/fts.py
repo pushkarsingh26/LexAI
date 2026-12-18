@@ -9,6 +9,7 @@ from sqlalchemy.orm import Session
 
 from app.models.knowledge import Chunk, Document, Section
 from app.retrieval.legal import Evidence, SCOPES, keywords
+from app.retrieval.semantic import SemanticSearch, SemanticUnavailable
 
 EXPLICIT = re.compile(
     r"\b(section|rule|sec\.|s\.|r\.)\s*[:\s]\s*(?:no\.?\s*)?(\d{1,3}[a-z]{0,2})\b|"
@@ -23,6 +24,7 @@ def _match_expression(terms: set[str]) -> str:
 
 def retrieve_fts(
     session: Session, question: str, limit: int, max_chars: int,
+    *, semantic: SemanticSearch | None = None,
 ) -> tuple[list[Evidence], bool]:
     if not question.strip() or limit <= 0 or max_chars <= 0:
         return [], False
@@ -66,6 +68,16 @@ def retrieve_fts(
         """), {"match": match})
         ranked = [row.section_id for row in rows if not scopes or row.document_id in scopes]
 
+    if semantic is not None and query:
+        from app.retrieval.hybrid import fuse
+
+        try:
+            hits = semantic.search(session, question, 20, scopes=scopes, unique_provisions=True)
+        except (SemanticUnavailable, ImportError):
+            pass
+        else:
+            ranked = fuse(ranked[:20], [hit.section_id for hit in hits]) + ranked[20:]
+
     # Exact matches come first even if a keyword makes a different section more relevant.
     ids = list(dict.fromkeys([row.id for row in exact] + ranked))
     evidence, seen = [], set()
@@ -80,9 +92,9 @@ def retrieve_fts(
         if chunk is None:
             continue
         excerpt = _bounded_excerpt(chunk.text, query, max_chars)
-        if excerpt in seen:
+        if section.id in seen:
             continue
-        seen.add(excerpt)
+        seen.add(section.id)
         evidence.append(Evidence(
             section.id, document.title, document.version, section.provision_type,
             section.provision_number, section.heading, chunk.page_start, chunk.page_end,

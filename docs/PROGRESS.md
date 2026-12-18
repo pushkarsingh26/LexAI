@@ -52,3 +52,10 @@
 - Ran the existing 11 smoke queries plus three paraphrased questions. The semantic top 10 contained the expected provision for 6 of 8 labeled cases, including all three paraphrases.
 
 Next phase is hybrid retrieval. The research API continues using FTS5.
+
+## Day 2 Phase 3 complete
+
+- Activated provision-level hybrid retrieval in the research pipeline using RRF (k=60, up to 20 unique candidates from each ranker). Exact IDs retain priority, document scopes and evidence checks apply, and unavailable semantic search falls back to FTS5.
+- Inspected ingestion: each full provision and component is a bounded slice of one provision with validated parent and page bounds. No chunking or cached corpus changes required.
+- Hybrid passed all 11 original smoke cases and ranked all three paraphrase targets within four results (two first). The conservative evidence guard refused two paraphrases. Backend: 53 passed.
+- Next: broader retrieval and answerability evaluation, including paraphrases and adversarial queries.

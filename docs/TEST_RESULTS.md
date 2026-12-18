@@ -110,3 +110,14 @@ The benchmark uses five measured queries per case after one warm-up, fresh SQLAl
 | From `backend`, `.venv/Scripts/python.exe -m pytest -q`; `pip check` | 51 passed. Dependency check reported no broken requirements. |
 
 Timing used one warm-up and one measured search per query. The two exact identifier cases (Section 66C and DPDP Rule 10) missed in semantic-only ranking. The irrelevant and ambiguous cases can still receive nearest-neighbor candidates; this ranking is not an answerability decision. FTS5 remains the active research retriever. The initial tokenizer 1.0.0 lacked the expected encoding API; the compatible 0.22.2 pin resolved the issue without downloading the model again. [Official ONNX export](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/blob/main/onnx/model.onnx)
+
+## Day 2 Phase 3 — hybrid retrieval
+
+| Command or check | Observed result |
+| --- | --- |
+| `backend/.venv/Scripts/python.exe scripts/benchmark_retrieval.py --method fts5 --runs 1` | 11/11 passed; median 1.952 ms, p95 4.443 ms. |
+| `backend/.venv/Scripts/python.exe scripts/benchmark_retrieval.py --method hybrid --runs 1` | 13/14 passed with strict top-1 criteria; all 11 original cases passed. Median 13.460 ms, p95 30.045 ms across 14 queries. All three paraphrase targets ranked 1, 3, and 1 respectively. Two paraphrases were refused by the existing evidence guard. |
+| From backend, `.venv/Scripts/python.exe -m pytest -q` | 53 passed in 7.61 seconds, including RRF deduplication, exact priority and semantic fallback. Full suite run once. |
+| Ingestion inspection | Full chunks and components are validated provision-local slices; unchanged. Existing 1,471 embeddings reused. |
+
+No live provider calls or model downloads. One warm-up and one measured retrieval per benchmark case.

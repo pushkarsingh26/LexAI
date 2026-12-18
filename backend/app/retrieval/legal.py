@@ -114,4 +114,6 @@ def retrieve_lexical(session: Session, question: str, limit: int, max_chars: int
 def retrieve(session: Session, question: str, limit: int, max_chars: int) -> tuple[list[Evidence], bool]:
     from app.retrieval.fts import retrieve_fts
 
-    return retrieve_fts(session, question, limit, max_chars)
+    from app.retrieval.hybrid import local_search
+
+    return retrieve_fts(session, question, limit, max_chars, semantic=local_search())

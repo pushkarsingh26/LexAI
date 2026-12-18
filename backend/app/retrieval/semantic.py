@@ -188,7 +188,10 @@ class SemanticSearch:
         self.index_path = index_path
         self.encoder = encoder
 
-    def search(self, session: Session, question: str, top_k: int = 10) -> list[SemanticHit]:
+    def search(
+        self, session: Session, question: str, top_k: int = 10, *,
+        scopes: set[str] | None = None, unique_provisions: bool = False,
+    ) -> list[SemanticHit]:
         import numpy as np
 
         if not question.strip():
@@ -200,6 +203,18 @@ class SemanticSearch:
             raise SemanticUnavailable("Semantic index is stale; rebuild before searching")
         query = normalize(self.encoder.encode([question]))[0]
         scores = vectors @ query
-        order = np.argsort(-scores, kind="stable")[:top_k]
-        return [SemanticHit(metadata["chunks"][i]["chunk_id"], metadata["chunks"][i]["section_id"],
-                            float(scores[i])) for i in order]
+        order = np.argsort(-scores, kind="stable")
+        hits: list[SemanticHit] = []
+        seen: set[str] = set()
+        for i in order:
+            item = metadata["chunks"][i]
+            identifier = item["section_id"]
+            if scopes and identifier.split(":", 1)[0] not in scopes:
+                continue
+            if unique_provisions and identifier in seen:
+                continue
+            hits.append(SemanticHit(item["chunk_id"], identifier, float(scores[i])))
+            seen.add(identifier)
+            if len(hits) == top_k:
+                break
+        return hits
