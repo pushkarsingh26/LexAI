@@ -50,3 +50,7 @@
 - Use the official pinned all-MiniLM-L6-v2 ONNX export with CPUExecutionProvider, two inference threads, 16-record batches, model tokenizer, 256-token truncation, mean pooling and normalization. This avoids a GPU or PyTorch dependency.
 - Persist normalized float32 vectors with chunk IDs, owning provision IDs, per-record text hashes, a corpus fingerprint and model revision in an atomic local NPZ archive. A repeat build reuses unchanged vectors.
 - Validate cache and corpus compatibility before semantic scoring. Return deterministic cosine-ranked chunk IDs separately from FTS5 to support later hybrid fusion. Semantic ranking alone does not establish that a legal question is answerable.
+
+## Day 2 strict citation validation
+
+- Restrict generated answers to exact cited passages joined in citation order. Independently resolve the retrieved provision, owning chunk and verified document from SQLite, compare metadata and require exact text membership. Preserve existing bounded repair and failure handling. This trades paraphrase support for deterministic verification; relevance and contextual completeness remain evaluation concerns.

@@ -59,3 +59,10 @@ Next phase is hybrid retrieval. The research API continues using FTS5.
 - Inspected ingestion: each full provision and component is a bounded slice of one provision with validated parent and page bounds. No chunking or cached corpus changes required.
 - Hybrid passed all 11 original smoke cases and ranked all three paraphrase targets within four results (two first). The conservative evidence guard refused two paraphrases. Backend: 53 passed.
 - Next: broader retrieval and answerability evaluation, including paraphrases and adversarial queries.
+
+## Day 2 Phase 4 complete
+
+- Strict extractive response validation requires each answer passage to match its structured citation and authoritative retrieved text. Provision/chunk ownership and source metadata are independently rechecked in SQLite.
+- Existing one-repair behavior, HTTP 502 refusal for persistent invalid responses, clickable citations and persistence are preserved.
+- Backend: 57 passed. No live calls, downloads, retrieval or frontend changes.
+- Limitation: free-form paraphrases are refused; excerpt relevance and legal contextual completeness require further evaluation.

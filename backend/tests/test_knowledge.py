@@ -134,9 +134,9 @@ def research_client(tmp_path, corpus):
         yield client
 
 
-def model_output(provision_id=PROVISION_ID, excerpt=TEXT):
+def model_output(provision_id=PROVISION_ID, excerpt=TEXT, answer=None):
     return json.dumps({
-        "status": "answered", "answer": "Section 66C provides the sample passage.",
+        "status": "answered", "answer": excerpt if answer is None else answer,
         "citations": [{"provision_id": provision_id, "excerpt": excerpt}],
     })
 
@@ -168,6 +168,11 @@ def test_research_repairs_once_and_persists_verified_answer(research_client):
     assert result["status"] == "answered" and result["model"] == "mock-model"
     assert result["citations"][0]["source_sha256"] == DIGEST
     assert result["citations"][0]["excerpt"] == TEXT
+    assert result["citations"][0]["document_title"] == "Sample Act"
+    assert result["citations"][0]["provision_number"] == "66C"
+    assert result["citations"][0]["source_url"] == "https://example.gov.in/act.pdf"
+    assert result["citations"][0]["page_start"] == result["citations"][0]["page_end"] == 3
+    assert research_client.get(f"/sections/{PROVISION_ID}").status_code == 200
     assert len(model.calls) == 2
     assert [item["provision_id"] for item in model.calls[0]["evidence"]] == [PROVISION_ID]
     with app.state.database.sessions() as session:
@@ -180,6 +185,10 @@ def test_research_repairs_once_and_persists_verified_answer(research_client):
 
 @pytest.mark.parametrize("bad_answer", [
     model_output("sample-act:section:999"),
+    model_output(SECOND_ID),
+    model_output(answer=TEXT + "\nThe penalty is ten years in prison."),
+    model_output(answer="Section 66C requires registration."),
+    model_output(excerpt=TEXT.replace("Exact", "Altered")),
     model_output(excerpt="This quote cannot be found in the retrieved statute."),
     json.dumps({"status": "answered", "answer": "A substantive statement.", "citations": []}),
 ])

@@ -121,3 +121,12 @@ Timing used one warm-up and one measured search per query. The two exact identif
 | Ingestion inspection | Full chunks and components are validated provision-local slices; unchanged. Existing 1,471 embeddings reused. |
 
 No live provider calls or model downloads. One warm-up and one measured retrieval per benchmark case.
+
+## Day 2 Phase 4 — strict citation validation
+
+| Command or check | Observed result |
+| --- | --- |
+| From backend, `.venv/Scripts/python.exe -m pytest -q` | 57 passed in 7.97 seconds. One full run. Mocked provider regression cases exercise existing but unretrieved IDs, altered excerpts, unsupported prose, exact quotation repairs, persistence and citation metadata. |
+| `backend/.venv/Scripts/python.exe --version` | Python 3.14.3. |
+
+No live LLM calls or downloads. Extractive validation establishes passage provenance and literal support, but contextual relevance is a remaining limitation.

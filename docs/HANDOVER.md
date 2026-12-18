@@ -1,10 +1,10 @@
-# Day 2 Phase 3 handover
+# Day 2 Phase 4 handover
 
 Status: complete, verified locally.
 
-- Research retrieval now uses RRF with k=60 and 20 distinct candidates per ranker. Exact section/rule identifiers precede fused results. Document scope, ambiguity and lexical sufficiency checks are retained. Semantic index/model failures fall back to FTS5.
-- Chunking is already provision-local. The 1,471 cached vectors were reused.
-- Modified files: backend/app/retrieval/{fts,legal,semantic,hybrid}.py, backend/tests/test_hybrid.py, scripts/benchmark_retrieval.py, docs/PROGRESS.md, docs/TEST_RESULTS.md and this handover.
-- Tests: 53 passed. FTS5 original smoke 11/11; hybrid original smoke 11/11; paraphrases 2/3 top-1, 3/3 top-4. Hybrid median 13.460 ms; FTS5 median 1.952 ms.
-- Blockers: none. Existing sufficiency gate refuses two paraphrases; safeguards paraphrase ranks third.
-- Next phase: broader retrieval and answerability evaluation. Preserve the conservative gate pending evaluation.
+- Extended the existing validator to require exact cited passages in citation order, reject unsupported added prose and altered or unretrieved excerpts, recheck provision and chunk membership against verified database records, and resolve clickable metadata from those records.
+- The existing single repair and HTTP 502 refusal for twice-invalid provider output remain. Valid research and citations are persisted using the existing transaction.
+- Files: backend/app/services/research.py, backend/tests/test_knowledge.py and handover/progress/test documentation.
+- Backend suite: 57 passed in 7.97 seconds, run once. Mocked provider cases cover nonexistent and unretrieved IDs, altered excerpts, unsupported prose, repair, persistence and clickable metadata. No live provider requests or downloads.
+- Limitations: answers must be extractive. The validator cannot prove that a selected statutory excerpt answers the user's question or that a partial quotation preserves all legal context. Page references are authoritative chunk-level ranges.
+- Next: evaluate answerability and adversarial citation cases, including contextual completeness and paraphrases, while retaining strict refusal.
