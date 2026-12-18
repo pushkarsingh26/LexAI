@@ -130,3 +130,14 @@ No live provider calls or model downloads. One warm-up and one measured retrieva
 | `backend/.venv/Scripts/python.exe --version` | Python 3.14.3. |
 
 No live LLM calls or downloads. Extractive validation establishes passage provenance and literal support, but contextual relevance is a remaining limitation.
+
+## Day 2 Phase 5 — refusal and evidence sufficiency
+
+| Command or check | Observed result |
+| --- | --- |
+| `backend/.venv/Scripts/python.exe --version`; `node --version` | Python 3.14.3, Node v24.11.0. |
+| `backend/.venv/Scripts/python.exe scripts/benchmark_retrieval.py --method hybrid --runs 1` | Baseline 13/14 ranking cases, identity and consent refused. After changes 13/14 ranking cases, all three paraphrases supported, all 11 original cases passed. The safeguards target remains third. |
+| From backend, `.venv/Scripts/python.exe -m pytest -q` | 64 passed in 8.48 seconds, one full run. Includes ambiguous and unsupported questions, paraphrases, provider refusal and clickable verified suggestions. |
+| `npm --prefix frontend run build` | TypeScript typecheck and Vite production build passed. |
+
+No live model requests, model downloads or dependency changes. No browser smoke was performed for the UI wording-only change.

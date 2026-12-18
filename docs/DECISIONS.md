@@ -54,3 +54,7 @@
 ## Day 2 strict citation validation
 
 - Restrict generated answers to exact cited passages joined in citation order. Independently resolve the retrieved provision, owning chunk and verified document from SQLite, compare metadata and require exact text membership. Preserve existing bounded repair and failure handling. This trades paraphrase support for deterministic verification; relevance and contextual completeness remain evaluation concerns.
+
+## Day 2 evidence sufficiency
+
+- Require all normalized topical terms in a candidate heading and excerpt, using a small statutory vocabulary mapping. Additional terms accompanying explicit IDs must be covered by those provisions. Ranking and exact citation validation remain separate from the coverage heuristic. Related verified references are suggestions on refusal and are not persisted as answer citations.

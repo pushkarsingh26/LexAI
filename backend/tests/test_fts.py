@@ -86,10 +86,34 @@ def test_explicit_id_precedes_unrelated_keyword(real_database):
         evidence, supported = retrieve(
             session, "it-act-2000:section:66C electronic governance", 4, 3200,
         )
-        assert supported and evidence[0].section_id == "it-act-2000:section:66C"
+        assert not supported and evidence[0].section_id == "it-act-2000:section:66C"
         matches, supported = retrieve(session, "Section 2", 1, 3200)
         assert len(matches) == 1 and not supported
         matches, supported = retrieve(session, "66C", 4, 3200)
         assert supported and matches[0].section_id == "it-act-2000:section:66C"
         matches, supported = retrieve(session, "2", 4, 3200)
         assert not supported and len(matches) > 1
+
+
+@pytest.mark.parametrize("question, expected", [
+    ("Someone dishonestly uses another person's password or digital signature. What offence is that?", "it-act-2000:section:66C"),
+    ("Can a person withdraw permission to process their personal information?", "dpdp-act-2023:section:6"),
+    ("What technical protections must a data fiduciary implement to prevent personal data breaches?", "dpdp-rules-2025:rule:6"),
+])
+def test_paraphrased_answerability(real_database, question, expected):
+    with real_database.sessions() as session:
+        evidence, supported = retrieve(session, question, 4, 3200)
+        assert supported and expected in {item.section_id for item in evidence}
+
+
+@pytest.mark.parametrize("question", [
+    "What is the Canadian income tax deadline under section 66C of the IT Act?",
+    "What is the penalty for identity theft on Mars under the IT Act?",
+    "Explain section 2",
+])
+def test_unsupported_questions_have_verified_suggestions(real_database, question):
+    with real_database.sessions() as session:
+        evidence, supported = retrieve(session, question, 4, 3200)
+        assert not supported and evidence
+        for item in evidence:
+            assert item.text in get_section(session, item.section_id).text

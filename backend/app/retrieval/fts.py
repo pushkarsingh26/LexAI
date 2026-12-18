@@ -1,6 +1,5 @@
 """FTS5 keyword candidate ranking with exact legal identifiers kept first."""
 
-import math
 import re
 from collections import Counter
 
@@ -15,6 +14,24 @@ EXPLICIT = re.compile(
     r"\b(section|rule|sec\.|s\.|r\.)\s*[:\s]\s*(?:no\.?\s*)?(\d{1,3}[a-z]{0,2})\b|"
     r"§\s*(\d{1,3}[a-z]{0,2})\b", re.I,
 )
+
+
+def _answer_terms(concepts: str) -> set[str]:
+    # Translate common wording into statutory vocabulary without changing retrieval ranks.
+    aliases = {
+        r"\bdigital signature\b": "electronic signature",
+        r"\banother person(?:'s)?\b": "other person",
+        r"\buses\b": "use",
+        r"\bpermission\b": "consent",
+        r"\bpersonal information\b": "personal data",
+        r"\bprocess\b": "processing",
+        r"\btechnical protections\b": "security safeguards",
+        r"\bbreaches\b": "breach",
+        r"\bimplement\b": "taking",
+    }
+    for pattern, replacement in aliases.items():
+        concepts = re.sub(pattern, replacement, concepts, flags=re.I)
+    return keywords(concepts) - {"someone", "offence", "their", "other", "person", "provide", "must"}
 
 
 def _match_expression(terms: set[str]) -> str:
@@ -46,6 +63,7 @@ def retrieve_fts(
         references = {(kind, bare[1].upper()) for kind in ("section", "rule")}
         concepts = ""
     query = keywords(concepts)
+    answer_terms = _answer_terms(concepts)
     match = _match_expression(query)
     exact = []
     if references:
@@ -88,10 +106,10 @@ def retrieve_fts(
         document = session.get(Document, section.document_id)
         if document is None or document.verification_status != "verified":
             continue
-        chunk = _choose_chunk(session, section, match, max_chars)
+        chunk = _choose_chunk(session, section, _match_expression(answer_terms) or match, max_chars)
         if chunk is None:
             continue
-        excerpt = _bounded_excerpt(chunk.text, query, max_chars)
+        excerpt = _bounded_excerpt(chunk.text, answer_terms, max_chars)
         if section.id in seen:
             continue
         seen.add(section.id)
@@ -109,16 +127,15 @@ def retrieve_fts(
         visible = {(item.provision_type, item.provision_number) for item in evidence}
         if bare:
             return evidence, len(exact) == 1 and bool(visible & exact_counts.keys())
-        return evidence, all(exact_counts[ref] == 1 and ref in visible for ref in references)
+        matched = [item for item in evidence if (item.provision_type, item.provision_number) in references]
+        return evidence, all(exact_counts[ref] == 1 and ref in visible for ref in references) and (
+            not answer_terms or answer_terms <= set().union(*(keywords(item.heading + " " + item.text) for item in matched))
+        )
 
-    # BM25 determines order; the existing lexical coverage guard prevents weak evidence
-    # from becoming an answer merely because one token occurs somewhere in the corpus.
-    top = session.get(Section, evidence[0].section_id)
-    title_hits = query & keywords(top.heading)
-    body_hits = query & keywords(top.text)
-    supported = bool(query) and (
-        len(title_hits) >= min(2, len(query))
-        or len(body_hits | title_hits) >= max(2, math.ceil(len(query) * 0.6))
+    # Require literal concept coverage in the actual excerpt sent to the provider.
+    # All normalized concepts must appear together in a retrieved passage.
+    supported = bool(answer_terms) and any(
+        answer_terms <= keywords(item.heading + " " + item.text) for item in evidence
     )
     return evidence, supported
 

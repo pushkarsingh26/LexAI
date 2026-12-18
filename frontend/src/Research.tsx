@@ -124,7 +124,8 @@ export function Research({ apiBaseUrl }: { apiBaseUrl: string }) {
           <p className="mt-4 whitespace-pre-wrap leading-relaxed">{result.answer}</p>
           {sources.length > 0 && (
             <section className="mt-7" aria-label="Legal sources">
-              <h3 className="font-semibold">{result.status === 'answered' ? 'Citations' : 'Closest provisions'}</h3>
+              <h3 className="font-semibold">{result.status === 'answered' ? 'Citations' : 'Suggested provisions for further research'}</h3>
+              {result.status === 'unsupported' && <p className="mt-2 text-sm text-stone-600">These related sources may help with further research. No answer has been established.</p>}
               <ol className="mt-2 divide-y divide-stone-200">
                 {sources.map((source, index) => (
                   <li key={source.provision_id} className="py-4">

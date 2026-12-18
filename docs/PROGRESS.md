@@ -66,3 +66,9 @@ Next phase is hybrid retrieval. The research API continues using FTS5.
 - Existing one-repair behavior, HTTP 502 refusal for persistent invalid responses, clickable citations and persistence are preserved.
 - Backend: 57 passed. No live calls, downloads, retrieval or frontend changes.
 - Limitation: free-form paraphrases are refused; excerpt relevance and legal contextual completeness require further evaluation.
+
+## Day 2 Phase 5 complete
+
+- Investigated the two refused paraphrases and improved statutory concept coverage using normalized vocabulary and bounded retrieved excerpts. All three existing paraphrases now pass the evidence gate; all 11 original smoke cases still pass.
+- Clarified suggested provisions in the UI and verified refusal, clickable source metadata, provider errors and citation separation with regression tests.
+- Backend: 64 passed once. Frontend typecheck and build passed. No live provider calls or downloads.

@@ -269,3 +269,18 @@ def test_authentication_failure_is_not_retried_by_the_same_client():
         for _ in range(2):
             assert model.generate("system", "evidence").provider == "nvidia"
     assert hosts == ["generativelanguage.googleapis.com", "integrate.api.nvidia.com", "integrate.api.nvidia.com"]
+
+
+def test_provider_refusal_suggestions_are_not_answer_citations(research_client):
+    model = MockModel(json.dumps({"status": "unsupported", "answer": "", "citations": []}))
+    research_client.app.state.text_model.close()
+    research_client.app.state.text_model = model
+    response = research_client.post("/research", json={"question": "Explain section 66C"})
+    assert response.status_code == 200
+    result = response.json()
+    assert result["status"] == "unsupported" and result["citations"] == []
+    assert result["provider"] == "mock"
+    assert result["suggestions"][0]["source_url"] == "https://example.gov.in/act.pdf"
+    assert research_client.get(f"/sections/{PROVISION_ID}").status_code == 200
+    with research_client.app.state.database.sessions() as session:
+        assert session.query(Citation).count() == 0

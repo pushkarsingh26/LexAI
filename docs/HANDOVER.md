@@ -1,10 +1,10 @@
-# Day 2 Phase 4 handover
+# Day 2 Phase 5 handover
 
 Status: complete, verified locally.
 
-- Extended the existing validator to require exact cited passages in citation order, reject unsupported added prose and altered or unretrieved excerpts, recheck provision and chunk membership against verified database records, and resolve clickable metadata from those records.
-- The existing single repair and HTTP 502 refusal for twice-invalid provider output remain. Valid research and citations are persisted using the existing transaction.
-- Files: backend/app/services/research.py, backend/tests/test_knowledge.py and handover/progress/test documentation.
-- Backend suite: 57 passed in 7.97 seconds, run once. Mocked provider cases cover nonexistent and unretrieved IDs, altered excerpts, unsupported prose, repair, persistence and clickable metadata. No live provider requests or downloads.
-- Limitations: answers must be extractive. The validator cannot prove that a selected statutory excerpt answers the user's question or that a partial quotation preserves all legal context. Page references are authoritative chunk-level ranges.
-- Next: evaluate answerability and adversarial citation cases, including contextual completeness and paraphrases, while retaining strict refusal.
+- Baseline hybrid retrieval refused the identity-theft and consent-withdrawal paraphrases despite ranking their expected sections first. The safeguards paraphrase was accepted with the expected rule third.
+- Added bounded statutory vocabulary normalization and require all normalized query concepts to occur in a retrieved heading and bounded excerpt. Explicit identifiers still take ranking precedence, but additional topical terms must match the identified provisions. Hybrid ordering and strict extractive citation validation are preserved.
+- Refusals return verified candidate references in suggestions, separately from answer citations. The UI labels them as further research and retains the full-provision and official PDF links. A provider refusal returns HTTP 200; provider unavailability returns 503 and repeated invalid responses return 502.
+- All three existing paraphrases now pass the gate. The safeguards target still ranks third. Existing 11 smoke cases pass; seven focused regression cases added. Backend: 64 passed once. Frontend typecheck and production build passed. No live providers, downloads or dependency changes.
+- Limitations: the vocabulary mapping is deliberately small, coverage is a heuristic rather than proof of answer relevance, and an empty or missing identifier can yield no suggested provisions. Extractive answers and chunk-level page ranges remain. Browser interaction was not executed for this copy-only UI change.
+- Next: broader offline answerability, retrieval and adversarial evaluation, including contextual completeness, before assembling the final evaluation dataset.
