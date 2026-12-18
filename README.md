@@ -100,3 +100,16 @@ SQLite FTS5 is the active keyword retriever. The API initializes the indexes at 
 ```
 
 The benchmark uses [11 smoke cases](evaluation/retrieval_smoke.json) and requires no LLM requests. The retained lexical implementation is the Day 1 comparison baseline.
+
+## Local semantic retrieval
+
+Install the optional CPU semantic dependencies in the existing environment, cache the pinned model, and build its local index.
+
+```powershell
+.\backend\.venv\Scripts\python.exe -m pip install -r scripts/requirements-semantic.txt
+.\backend\.venv\Scripts\python.exe scripts/semantic_index.py download
+.\backend\.venv\Scripts\python.exe scripts/semantic_index.py build
+.\backend\.venv\Scripts\python.exe scripts/semantic_index.py benchmark --top-k 10
+```
+
+The model and normalized NumPy index are stored under `data/processed/`. The original all-MiniLM-L6-v2 ONNX export runs offline on CPU, with 256-token truncation, attention-mask mean pooling and L2 normalization. The build reuses unchanged chunk vectors by their IDs and text digests. The semantic retriever rejects missing or stale indexes. The existing research API continues to use FTS5 until hybrid retrieval is implemented.

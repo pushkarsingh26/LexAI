@@ -97,3 +97,16 @@ SQLite 3.50.4 supports FTS5 on the existing Python 3.14.3 environment.
 | `backend/.venv/Scripts/python.exe -m pytest -q scripts/test_download_corpus.py` | Six passed. |
 
 The benchmark uses five measured queries per case after one warm-up, fresh SQLAlchemy sessions, a four-provision limit and 3,200 characters per provision. Timing includes database lookup and evidence selection, excluding model generation. Baseline failures were ambiguous Section 2 and Rule 3 lookups. FTS5 returned both candidates and refused to assert sufficient evidence. These 11 smoke cases are a preliminary check, with broader evaluation deferred.
+
+## Day 2 Phase 2 — CPU semantic retrieval
+
+| Command or check | Observed result |
+| --- | --- |
+| `backend/.venv/Scripts/python.exe scripts/semantic_index.py download` | Verified the pinned ONNX and tokenizer files. Cached artifacts total 90,871,461 bytes. The model files were downloaded once. |
+| `backend/.venv/Scripts/python.exe scripts/semantic_index.py build` | Encoded 1,471 chunks in 61.085 seconds on CPU. The index occupies 3,294,008 bytes. |
+| Repeated `scripts/semantic_index.py build` | Reused all 1,471 vectors with zero new embeddings in 0.094 seconds. |
+| `backend/.venv/Scripts/python.exe scripts/semantic_index.py benchmark --top-k 10` | 14 queries, 8 labeled expected provisions, 6 top-10 hits. All three paraphrases hit. Median 20.48 ms, p95 27.84 ms. |
+| Independent NumPy and SQLite checks | Verified float32 matrix shape 1,471 × 384, unit norms, matching chunk and section IDs, SQLite integrity and foreign keys. |
+| From `backend`, `.venv/Scripts/python.exe -m pytest -q`; `pip check` | 51 passed. Dependency check reported no broken requirements. |
+
+Timing used one warm-up and one measured search per query. The two exact identifier cases (Section 66C and DPDP Rule 10) missed in semantic-only ranking. The irrelevant and ambiguous cases can still receive nearest-neighbor candidates; this ranking is not an answerability decision. FTS5 remains the active research retriever. The initial tokenizer 1.0.0 lacked the expected encoding API; the compatible 0.22.2 pin resolved the issue without downloading the model again. [Official ONNX export](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/blob/main/onnx/model.onnx)

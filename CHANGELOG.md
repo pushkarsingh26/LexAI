@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Added SQLite FTS5 projections and BM25 keyword retrieval with exact provision matching, ambiguity handling, and a reproducible lexical comparison.
+- Added offline CPU MiniLM semantic retrieval with an idempotent normalized vector index and corpus compatibility checks.
 
 ## 0.1.0 (2026-12-17)
 

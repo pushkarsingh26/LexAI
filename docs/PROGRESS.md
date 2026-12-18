@@ -45,4 +45,10 @@
 - Verified exact ID priority, ambiguity refusal, safe query handling, source citations, idempotent index rebuilds, and corpus/history preservation.
 - Compared both retrieval methods with 11 deterministic smoke cases. The lexical baseline passed 9, and FTS5 passed all 11.
 
-Next phase is semantic retrieval and local embeddings. Implementation has not started.
+## Day 2 Phase 2 complete
+
+- Cached the official MiniLM ONNX model and built 1,471 normalized CPU embeddings in a local NumPy index.
+- Verified incremental and repeated builds, model and corpus compatibility, and offline cosine ranking.
+- Ran the existing 11 smoke queries plus three paraphrased questions. The semantic top 10 contained the expected provision for 6 of 8 labeled cases, including all three paraphrases.
+
+Next phase is hybrid retrieval. The research API continues using FTS5.

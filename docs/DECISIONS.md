@@ -44,3 +44,9 @@
 - Construct bounded MATCH expressions from quoted alphanumeric keywords and bind them as SQL parameters. Apply the existing relevance coverage guard to refuse weak keyword evidence.
 - Select original chunks and bounded literal excerpts after ranking. Preserve the source URL, digest, edition, and physical page references from the authoritative database.
 - Refresh derived indexes at schema initialization and in the existing immediate corpus-import transaction. Rebuilding does not write to authoritative corpus, answer, or citation tables. The Day 1 lexical implementation remains available for baseline comparisons.
+
+## Day 2 local semantic retrieval
+
+- Use the official pinned all-MiniLM-L6-v2 ONNX export with CPUExecutionProvider, two inference threads, 16-record batches, model tokenizer, 256-token truncation, mean pooling and normalization. This avoids a GPU or PyTorch dependency.
+- Persist normalized float32 vectors with chunk IDs, owning provision IDs, per-record text hashes, a corpus fingerprint and model revision in an atomic local NPZ archive. A repeat build reuses unchanged vectors.
+- Validate cache and corpus compatibility before semantic scoring. Return deterministic cosine-ranked chunk IDs separately from FTS5 to support later hybrid fusion. Semantic ranking alone does not establish that a legal question is answerable.

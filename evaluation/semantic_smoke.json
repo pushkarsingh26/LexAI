@@ -1,0 +1,5 @@
+[
+  {"id":"paraphrase-identity","question":"Someone dishonestly uses another person's password or digital signature. What offence is that?","top":"it-act-2000:section:66C"},
+  {"id":"paraphrase-safeguards","question":"What technical protections must a data fiduciary implement to prevent personal data breaches?","top":"dpdp-rules-2025:rule:6"},
+  {"id":"paraphrase-consent","question":"Can a person withdraw permission to process their personal information?","top":"dpdp-act-2023:section:6"}
+]
