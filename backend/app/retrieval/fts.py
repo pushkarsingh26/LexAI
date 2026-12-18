@@ -1,0 +1,142 @@
+"""FTS5 keyword candidate ranking with exact legal identifiers kept first."""
+
+import math
+import re
+from collections import Counter
+
+from sqlalchemy import select, text, tuple_
+from sqlalchemy.orm import Session
+
+from app.models.knowledge import Chunk, Document, Section
+from app.retrieval.legal import Evidence, SCOPES, keywords
+
+EXPLICIT = re.compile(
+    r"\b(section|rule|sec\.|s\.|r\.)\s*[:\s]\s*(?:no\.?\s*)?(\d{1,3}[a-z]{0,2})\b|"
+    r"§\s*(\d{1,3}[a-z]{0,2})\b", re.I,
+)
+
+
+def _match_expression(terms: set[str]) -> str:
+    # Only extracted alphanumeric tokens enter MATCH; SQLite binds the expression.
+    return " OR ".join(f'"{word}"' for word in sorted(terms)[:32])
+
+
+def retrieve_fts(
+    session: Session, question: str, limit: int, max_chars: int,
+) -> tuple[list[Evidence], bool]:
+    if not question.strip() or limit <= 0 or max_chars <= 0:
+        return [], False
+    question = question[:1200]
+    scopes = {key for key, pattern in SCOPES.items() if re.search(pattern, question, re.I)}
+    concepts = EXPLICIT.sub("", question)
+    for key, pattern in SCOPES.items():
+        if re.search(rf"(?<![\w-]){re.escape(key)}(?=[:\s]|$)", question, re.I):
+            scopes.add(key)
+            concepts = re.sub(re.escape(key), "", concepts, flags=re.I)
+        concepts = re.sub(pattern, "", concepts, flags=re.I)
+
+    references = {
+        ("rule" if kind.lower() in {"rule", "r."} else "section", (number or symbol).upper())
+        for kind, number, symbol in EXPLICIT.findall(question)
+    }
+    bare = re.fullmatch(r"\s*(\d{1,3}[a-z]{0,2})[.?!\s]*", concepts, re.I) if not references else None
+    if bare:
+        references = {(kind, bare[1].upper()) for kind in ("section", "rule")}
+        concepts = ""
+    query = keywords(concepts)
+    match = _match_expression(query)
+    exact = []
+    if references:
+        statement = select(Section).join(Document).where(
+            Document.verification_status == "verified",
+            tuple_(Section.provision_type, Section.provision_number).in_(references),
+        )
+        if scopes:
+            statement = statement.where(Section.document_id.in_(scopes))
+        exact = list(session.scalars(statement.order_by(Section.id)))
+    exact_counts = Counter((row.provision_type, row.provision_number) for row in exact)
+
+    ranked = []
+    if match:
+        rows = session.execute(text("""
+            SELECT section_fts.section_id, sections.document_id
+            FROM section_fts JOIN sections ON sections.id = section_fts.section_id
+            WHERE section_fts MATCH :match
+            ORDER BY bm25(section_fts, 0, 1, 3, 8, 1), section_fts.section_id
+        """), {"match": match})
+        ranked = [row.section_id for row in rows if not scopes or row.document_id in scopes]
+
+    # Exact matches come first even if a keyword makes a different section more relevant.
+    ids = list(dict.fromkeys([row.id for row in exact] + ranked))
+    evidence, seen = [], set()
+    for section_id in ids:
+        section = session.get(Section, section_id)
+        if section is None:
+            continue
+        document = session.get(Document, section.document_id)
+        if document is None or document.verification_status != "verified":
+            continue
+        chunk = _choose_chunk(session, section, match, max_chars)
+        if chunk is None:
+            continue
+        excerpt = _bounded_excerpt(chunk.text, query, max_chars)
+        if excerpt in seen:
+            continue
+        seen.add(excerpt)
+        evidence.append(Evidence(
+            section.id, document.title, document.version, section.provision_type,
+            section.provision_number, section.heading, chunk.page_start, chunk.page_end,
+            document.download_url, document.sha256, document.legal_status,
+            section.provenance.get("provision_status"), excerpt, chunk.id,
+        ))
+        if len(evidence) == limit:
+            break
+    if not evidence:
+        return [], False
+    if references:
+        visible = {(item.provision_type, item.provision_number) for item in evidence}
+        if bare:
+            return evidence, len(exact) == 1 and bool(visible & exact_counts.keys())
+        return evidence, all(exact_counts[ref] == 1 and ref in visible for ref in references)
+
+    # BM25 determines order; the existing lexical coverage guard prevents weak evidence
+    # from becoming an answer merely because one token occurs somewhere in the corpus.
+    top = session.get(Section, evidence[0].section_id)
+    title_hits = query & keywords(top.heading)
+    body_hits = query & keywords(top.text)
+    supported = bool(query) and (
+        len(title_hits) >= min(2, len(query))
+        or len(body_hits | title_hits) >= max(2, math.ceil(len(query) * 0.6))
+    )
+    return evidence, supported
+
+
+def _choose_chunk(session: Session, section: Section, match: str, max_chars: int) -> Chunk | None:
+    whole = session.get(Chunk, f"{section.id}/full")
+    if whole is not None and len(whole.text) <= max_chars:
+        return whole
+    if match:
+        # For long provisions, search component bodies so matching titles cannot
+        # displace the actual statutory passage.
+        chunk_id = session.execute(text("""
+            SELECT chunk_fts.chunk_id FROM chunk_fts
+            JOIN chunks ON chunks.id = chunk_fts.chunk_id
+            WHERE chunk_fts MATCH :match AND chunk_fts.section_id = :section
+            ORDER BY length(chunks.text) > :max_chars,
+                     bm25(chunk_fts, 0, 0, 0, 0, 0, 1), chunk_fts.chunk_id
+            LIMIT 1
+        """), {"match": f"body : ({match})", "section": section.id,
+               "max_chars": max_chars}).scalar_one_or_none()
+        if chunk_id is not None:
+            return session.get(Chunk, chunk_id)
+    return whole
+
+
+def _bounded_excerpt(body: str, query: set[str], max_chars: int) -> str:
+    if len(body) <= max_chars or not query:
+        return body[:max_chars]
+    pattern = r"\b(?:" + "|".join(sorted(map(re.escape, query))) + r")[a-z0-9]*\b"
+    hit = re.search(pattern, body, re.I)
+    start = max(0, hit.start() - max_chars // 4) if hit else 0
+    start = min(start, len(body) - max_chars)
+    return body[start:start + max_chars]

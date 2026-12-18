@@ -27,9 +27,10 @@ class Database:
         with self.engine.connect() as connection:
             connection.execute(text("SELECT 1")).scalar_one()
 
-    def initialize_schema(self) -> None:
+    def initialize_schema(self) -> dict:
         # Import the mappings before creating tables.
         from app.models import knowledge  # noqa: F401
+        from app.retrieval.index import rebuild_fts
 
         with self.engine.begin() as connection:
             connection.exec_driver_sql("BEGIN IMMEDIATE")
@@ -37,6 +38,7 @@ class Database:
             columns = inspect(connection).get_columns("citations")
             if not any(column["name"] == "excerpt" for column in columns):
                 connection.exec_driver_sql("ALTER TABLE citations ADD COLUMN excerpt TEXT")
+            return rebuild_fts(connection)
 
 
 def get_session(request: Request) -> Iterator[Session]:

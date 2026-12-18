@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 
 from app.core.database import Database
 from app.models.knowledge import Chunk, Document, Section
+from app.retrieval.index import rebuild_fts
 
 
 def preserve(session: Session, model, rows: list[dict]) -> int:
@@ -124,4 +125,5 @@ def import_corpus(database: Database, registry: Path, provisions: Path) -> dict:
         stored_chunks = select(Chunk.id).where(Chunk.section_id.in_(stored_sections))
         if set(session.scalars(stored_chunks)) != {chunk["id"] for chunk in chunks}:
             raise ValueError("Stored chunks differ from the supplied snapshot")
+        rebuild_fts(session.connection())
     return {"documents": len(documents), "sections": len(sections), "chunks": len(chunks), "inserted": inserted}

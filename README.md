@@ -88,3 +88,15 @@ The verified NVIDIA fallback uses `LEXAI_LLM_FALLBACK_PROVIDERS=nvidia` and `LEX
 The backend sends the question and selected statutory excerpts to a configured provider. Keep confidential client details out of the form. The research result distinguishes insufficient corpus evidence from provider outages and unverifiable responses.
 
 The [Day 1 milestone report](docs/DAY_1_REPORT.md) records the v0.1.0 acceptance checks and Day 2 plan.
+
+## Keyword retrieval
+
+SQLite FTS5 is the active keyword retriever. The API initializes the indexes at startup, and corpus ingestion refreshes them in the same transaction. To rebuild the indexes or reproduce the small retrieval benchmark, run from the repository root.
+
+```powershell
+.\backend\.venv\Scripts\python.exe scripts/index_fts.py
+.\backend\.venv\Scripts\python.exe scripts/benchmark_retrieval.py --method lexical --runs 5
+.\backend\.venv\Scripts\python.exe scripts/benchmark_retrieval.py --method fts5 --runs 5
+```
+
+The benchmark uses [11 smoke cases](evaluation/retrieval_smoke.json) and requires no LLM requests. The retained lexical implementation is the Day 1 comparison baseline.

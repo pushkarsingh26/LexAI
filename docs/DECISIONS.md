@@ -36,3 +36,11 @@
 - Keep process-environment precedence by default. Allow an explicit root `.env` credential source for Gemini only. The audited workspace opts in because the inherited process credential fails authentication and the file credential succeeds, with both values preserved.
 - Use Gemini 4 Hydrogen as the default Gemini model after verifying free-tier eligibility, project model access, and live generation. Keep the already-verified NVIDIA endpoint as fallback and retain the optional Groq and OpenRouter adapters. [Google pricing](https://aistudio.google.com/docs/pricing#gemini-4-hydrogen)
 - Skip a provider for the remainder of the backend process after HTTP 401 or 403. Temporary errors remain eligible for fallback and for a later request. Restart the backend after fixing credentials.
+
+## Day 2 keyword retrieval
+
+- Build FTS5 projections of verified documents' provisions and chunks with the SQLite Porter and unicode61 tokenizer. Index document titles, legal identifiers, headings and text. Use weighted BM25 with priority for identifiers and headings.
+- Keep exact legal identifiers ahead of BM25 candidates. When a number has multiple possible Acts or rules and the document is unspecified, return candidates with insufficient evidence. Missing identifiers also refuse.
+- Construct bounded MATCH expressions from quoted alphanumeric keywords and bind them as SQL parameters. Apply the existing relevance coverage guard to refuse weak keyword evidence.
+- Select original chunks and bounded literal excerpts after ranking. Preserve the source URL, digest, edition, and physical page references from the authoritative database.
+- Refresh derived indexes at schema initialization and in the existing immediate corpus-import transaction. Rebuilding does not write to authoritative corpus, answer, or citation tables. The Day 1 lexical implementation remains available for baseline comparisons.

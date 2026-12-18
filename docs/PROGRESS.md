@@ -38,3 +38,11 @@
 - Phase 6 traced the Gemini 401 to a process credential overriding the root `.env`. Gemini 4 Hydrogen is now the verified primary with an explicit root-file credential source. NVIDIA remains the fallback.
 - Verified the full research flow in Edge, persisted the answer and literal excerpt, and independently matched the cited PDF page. All regression suites and production builds passed.
 - See the [Day 1 report](DAY_1_REPORT.md) for acceptance, known limitations, and the Day 2 plan.
+
+## Day 2 Phase 1 complete
+
+- Preserved the Day 1 lexical retriever and added SQLite FTS5/BM25 indexing for 229 provisions and 1,471 chunks.
+- Verified exact ID priority, ambiguity refusal, safe query handling, source citations, idempotent index rebuilds, and corpus/history preservation.
+- Compared both retrieval methods with 11 deterministic smoke cases. The lexical baseline passed 9, and FTS5 passed all 11.
+
+Next phase is semantic retrieval and local embeddings. Implementation has not started.

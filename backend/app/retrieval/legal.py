@@ -47,7 +47,7 @@ class Evidence:
     chunk_id: str
 
 
-def retrieve(session: Session, question: str, limit: int, max_chars: int) -> tuple[list[Evidence], bool]:
+def retrieve_lexical(session: Session, question: str, limit: int, max_chars: int) -> tuple[list[Evidence], bool]:
     scopes = {doc for doc, pattern in SCOPES.items() if re.search(pattern, question, re.I)}
     references = {(kind.lower(), number.upper()) for kind, number in REFERENCES.findall(question)}
     concepts = REFERENCES.sub("", question)
@@ -109,3 +109,9 @@ def retrieve(session: Session, question: str, limit: int, max_chars: int) -> tup
         ranked[0][2] >= min(2, len(query)) or ranked[0][3] >= max(2, math.ceil(len(query) * 0.6))
     )
     return evidence, bool(evidence) and (exact_found if references else keyword_supported)
+
+
+def retrieve(session: Session, question: str, limit: int, max_chars: int) -> tuple[list[Evidence], bool]:
+    from app.retrieval.fts import retrieve_fts
+
+    return retrieve_fts(session, question, limit, max_chars)

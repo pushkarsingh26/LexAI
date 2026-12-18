@@ -1,0 +1,13 @@
+[
+  {"id":"exact-66c","question":"Explain Section 66C of the Information Technology Act, 2000.","supported":true,"top":"it-act-2000:section:66C"},
+  {"id":"exact-rule","question":"What does Rule 10 of the DPDP Rules say?","supported":true,"top":"dpdp-rules-2025:rule:10"},
+  {"id":"identity-theft","question":"What is identity theft under the Information Technology Act, 2000?","supported":true,"top":"it-act-2000:section:66C"},
+  {"id":"consent","question":"Consent under the DPDP Act","supported":true,"top":"dpdp-act-2023:section:6"},
+  {"id":"security","question":"Reasonable security safeguards under the DPDP Rules","supported":true,"top":"dpdp-rules-2025:rule:6"},
+  {"id":"ambiguous-section","question":"Explain section 2","supported":false,"contains":["dpdp-act-2023:section:2","it-act-2000:section:2"]},
+  {"id":"ambiguous-rule","question":"What does rule 3 say?","supported":false,"contains":["dpdp-rules-2025:rule:3","it-rules-2021:rule:3"]},
+  {"id":"missing-section","question":"Section 999 of the IT Act","supported":false},
+  {"id":"irrelevant","question":"What is the deadline for filing a Canadian personal income tax return?","supported":false},
+  {"id":"punctuation","question":"***() OR ::","supported":false},
+  {"id":"blank","question":"   ","supported":false}
+]

@@ -80,3 +80,20 @@ To repeat the browser check manually, start the frontend using the README, open 
 | `npm --prefix frontend run typecheck` and `npm --prefix frontend run build` | Both passed. |
 | Corpus SHA-256 audit and SQLite PRAGMAs | All 19 local PDFs matched the registry. Four core documents, 229 provisions, and 1,471 chunks matched their inputs. `integrity_check` returned `ok` and `foreign_key_check` returned zero rows. |
 | Git ignore, tracked source, and browser bundle checks | Root `.env` ignored, with no tracked history in the repository refs. Checked tracked files for credential patterns and the production JavaScript for the actual configured key values. No matches. |
+
+## Day 2 Phase 1 — baseline and keyword retrieval
+
+SQLite 3.50.4 supports FTS5 on the existing Python 3.14.3 environment.
+
+| Command or check | Observed result |
+| --- | --- |
+| `backend/.venv/Scripts/python.exe scripts/benchmark_retrieval.py --method lexical --runs 5` | Day 1 baseline passed 9/11 cases. Median 8.162 ms, p95 31.679 ms. |
+| `backend/.venv/Scripts/python.exe scripts/benchmark_retrieval.py --method fts5 --runs 5` | FTS5 passed 11/11 cases. Median 2.177 ms, p95 9.271 ms. |
+| `backend/.venv/Scripts/python.exe scripts/index_fts.py` (twice) | Both rebuilds returned 229 section and 1,471 chunk entries. |
+| `backend/.venv/Scripts/python.exe scripts/ingest_corpus.py` | Repeated import inserted zero documents, provisions, and chunks. |
+| Independent SQLite checks | Both FTS integrity checks passed. Counts matched distinct IDs. Indexed text matched authoritative text. `PRAGMA integrity_check` returned `ok`; `foreign_key_check` returned zero rows. |
+| Authoritative table snapshot hashes | All six base tables were unchanged. Four documents, 229 provisions, 1,471 chunks, four threads, four answers and two citations were preserved. |
+| From `backend`, `.venv/Scripts/python.exe -m pytest -q` | 49 passed, including 14 added FTS5 smoke and regression cases. |
+| `backend/.venv/Scripts/python.exe -m pytest -q scripts/test_download_corpus.py` | Six passed. |
+
+The benchmark uses five measured queries per case after one warm-up, fresh SQLAlchemy sessions, a four-provision limit and 3,200 characters per provision. Timing includes database lookup and evidence selection, excluding model generation. Baseline failures were ambiguous Section 2 and Rule 3 lookups. FTS5 returned both candidates and refused to assert sufficient evidence. These 11 smoke cases are a preliminary check, with broader evaluation deferred.

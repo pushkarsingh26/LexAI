@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Added SQLite FTS5 projections and BM25 keyword retrieval with exact provision matching, ambiguity handling, and a reproducible lexical comparison.
+
 ## 0.1.0 (2026-12-17)
 
 - Collected and verified four core legal documents and 15 related Gazette, amendment, and historical sources.
