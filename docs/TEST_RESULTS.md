@@ -141,3 +141,17 @@ No live LLM calls or downloads. Extractive validation establishes passage proven
 | `npm --prefix frontend run build` | TypeScript typecheck and Vite production build passed. |
 
 No live model requests, model downloads or dependency changes. No browser smoke was performed for the UI wording-only change.
+
+## Day 2 Phase 6 — final integration audit (2026-12-18)
+
+| Command or check | Observed result |
+| --- | --- |
+| From root, backend/.venv/Scripts/python.exe scripts/benchmark_retrieval.py --method hybrid --runs 1 | 13/14 strict ranking cases; 11/11 original cases; all three paraphrases supported. Median 17.448 ms, p95 39.084 ms. Safeguards expected rule ranked third. |
+| From backend, .venv/Scripts/python.exe -m pytest -q | 64 passed in 8.84 s, one full run. |
+| From root, backend/.venv/Scripts/python.exe -m pytest -q scripts/test_download_corpus.py | 6 passed in 0.28 s, one full run. |
+| npm --prefix frontend run build | Typecheck and Vite build passed. |
+| Inline Python SQLAlchemy and sqlite3 audit (PRAGMAs, counts, substring and FTS body comparisons, semantic load_index and fingerprint) | Integrity ok; zero foreign-key violations; enforcement 1; 229 sections, 1,471 chunks and matching FTS rows; zero slice or FTS body mismatches; semantic fingerprint and normalized float32 (1471, 384) cache valid. |
+| node $env:TEMP/lexai-day2-smoke.mjs | Initial script syntax error before server or network activity. Corrected and ran once with Vite preview, Uvicorn and headless Edge; connected; answer in 4.56 s; Section 66C opened; official URL #page=26. Refusal in 0.47 s with four separate suggestions and no blockquotes. |
+| Inline SQLite citation join audit | Answer 5: one citation to Section 66C, PDF page 26, exact excerpt present in both section and chunk. Answer 6: zero citations. |
+
+Python 3.14.3, Node 24.11.0, npm 11.6.1. The temporary audit launcher capped TextModel._request at two attempts. Configured providers Gemini and NVIDIA were retained. Server stdout was suppressed by the browser launcher, so exact provider and actual request count were not captured. The unsupported benchmark and service branch establish local refusal without generation. No model downloads, re-embedding or dependency changes. No repeated full test runs.

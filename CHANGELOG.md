@@ -1,9 +1,14 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 (2026-12-18)
 
 - Added SQLite FTS5 projections and BM25 keyword retrieval with exact provision matching, ambiguity handling, and a reproducible lexical comparison.
 - Added offline CPU MiniLM semantic retrieval with an idempotent normalized vector index and corpus compatibility checks.
+
+- Activated provision-level hybrid retrieval and exact identifier precedence.
+- Enforced strict extractive citation validation against authoritative provision text and metadata.
+- Improved evidence sufficiency and added separately displayed verified refusal suggestions.
+- Completed the bounded integration audit and documented remaining ranking and evaluation limitations.
 
 ## 0.1.0 (2026-12-17)
 
@@ -16,3 +21,4 @@
 - Added the FastAPI foundation with SQLite readiness, foreign-key enforcement, structured logs, and restricted development CORS.
 - Added the React landing page with live health checks and loading, unavailable, and connected states.
 - Added pinned dependencies, five passing backend test cases, Windows setup instructions, and phase handoff documentation.
+

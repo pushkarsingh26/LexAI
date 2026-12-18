@@ -1,6 +1,6 @@
 # LexAI
 
-LexAI is the Cited Legal Research Assistant for Indian IT and Data Protection Law, a five-day practical assessment for the Cehpoint AI Engineering Intern position. The Phase 1 landing screen shows live API and SQLite readiness.
+LexAI is the Cited Legal Research Assistant for Indian IT and Data Protection Law, a five-day practical assessment for the Cehpoint AI Engineering Intern position. The Day 2 research application combines hybrid retrieval, verified citations and evidence-based refusal.
 
 ## Local setup on Windows
 
@@ -112,4 +112,14 @@ Install the optional CPU semantic dependencies in the existing environment, cach
 .\backend\.venv\Scripts\python.exe scripts/semantic_index.py benchmark --top-k 10
 ```
 
-The model and normalized NumPy index are stored under `data/processed/`. The original all-MiniLM-L6-v2 ONNX export runs offline on CPU, with 256-token truncation, attention-mask mean pooling and L2 normalization. The build reuses unchanged chunk vectors by their IDs and text digests. The semantic retriever rejects missing or stale indexes. The existing research API continues to use FTS5 until hybrid retrieval is implemented.
+The model and normalized NumPy index are stored under `data/processed/`. The original all-MiniLM-L6-v2 ONNX export runs offline on CPU, with 256-token truncation, attention-mask mean pooling and L2 normalization. The build reuses unchanged chunk vectors by their IDs and text digests. The semantic retriever rejects missing or stale indexes. The research API combines FTS5/BM25 and local semantic ranks through reciprocal rank fusion, retaining exact identifier priority and FTS5 fallback. Refusals show verified related provisions separately from answer citations. Answers are exact statutory excerpts validated against the retrieved and stored text.
+
+## Day 2 milestone
+
+Run the existing hybrid smoke benchmark from the repository root:
+
+```powershell
+.\backend\.venv\Scripts\python.exe scripts/benchmark_retrieval.py --method hybrid --runs 1
+```
+
+The [Day 2 milestone report](docs/DAY_2_REPORT.md) records acceptance, benchmark results, live verification and known limitations.

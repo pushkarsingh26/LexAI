@@ -21,3 +21,9 @@ The final application must ingest official legal documents, parse them by legal 
 6. Testing, audit and reporting.
 
 The brief specifies the final assessment capabilities and Day 1 phases. Individual Days 2–5 milestones remain to be scheduled.
+
+## Day 2 implemented architecture
+
+The four verified core editions are indexed in SQLite as 229 provisions and 1,471 parent-bounded full or component chunks. Hybrid retrieval combines SQLite FTS5/BM25 and normalized CPU MiniLM ONNX vectors through provision-level reciprocal rank fusion, preserving exact identifier priority and keyword fallback. The evidence gate checks normalized statutory concepts before generation. FastAPI validates each extractive answer against retrieved and authoritative text and metadata; React opens full provisions and presents refusal suggestions separately. The local semantic index is fingerprinted and compatible with the existing corpus.
+
+Day 2 acceptance passed on 2026-12-18. See [Day 2 report](DAY_2_REPORT.md). Day 3 starts with broader offline answerability, contextual completeness, retrieval and adversarial evaluation.

@@ -72,3 +72,10 @@ Next phase is hybrid retrieval. The research API continues using FTS5.
 - Investigated the two refused paraphrases and improved statutory concept coverage using normalized vocabulary and bounded retrieved excerpts. All three existing paraphrases now pass the evidence gate; all 11 original smoke cases still pass.
 - Clarified suggested provisions in the UI and verified refusal, clickable source metadata, provider errors and citation separation with regression tests.
 - Backend: 64 passed once. Frontend typecheck and build passed. No live provider calls or downloads.
+
+## Day 2 milestone complete on 2026-12-18
+
+- Final integration verified hybrid retrieval, section-local chunks, strict clickable citations, and evidence-based refusal with separately displayed suggestions.
+- Hybrid benchmark passed 13/14 strict ranking cases; the safeguards target ranked third. All original cases and paraphrase evidence gates passed.
+- Backend 64 passed; downloader 6 passed; frontend typecheck and build passed. SQLite and local index compatibility passed. Live Edge answer and refusal succeeded with a two-attempt provider cap.
+- See [Day 2 report](DAY_2_REPORT.md) for results and limitations. Day 3 starts with broader offline evaluation; the final evaluation dataset remains uncreated.
