@@ -1,4 +1,5 @@
 import json
+import re
 from dataclasses import asdict
 from time import perf_counter
 
@@ -8,8 +9,9 @@ from sqlalchemy.orm import Session
 
 from app.core.config import Settings
 from app.models.knowledge import Answer, Chunk, Citation, Document, ResearchThread, Section
-from app.retrieval.legal import Evidence, retrieve
-from app.retrieval.fts import selected_evidence_supported
+from app.retrieval.legal import Evidence, SCOPES, retrieve
+from app.retrieval.evidence import operative_terms, prioritize_evidence, scoped_terms
+from app.retrieval.fts import EXPLICIT, selected_evidence_supported
 from app.schemas.research import EvidenceSelection, ProvisionReference, ResearchResponse, VerifiedCitation
 from app.services.llm import TextModel
 
@@ -22,6 +24,8 @@ Otherwise return {"status":"answered","evidence_ids":["exact supplied evidence_i
 Select only the minimum relevant passages needed to answer the question, in answer order.
 Every selected passage will be quoted exactly by the backend. Do not generate quotations,
 claims, URLs or explanatory prose. Never select irrelevant or merely related passages.
+Prefer the operative subsection that directly answers the question. Include applicable eligibility,
+conditions, exceptions and qualifications. Do not combine distinct legal triggers or appeal procedures.
 Describe what the source edition says. User-uploaded sources are unverified and must never be treated as official legislation. Do not infer current enforceability, commencement, or
 the effect of an omitted provision. If asked for legal advice or a conclusion absent from the
 provided source text, refuse. Use no surrounding prose or code fences.
@@ -53,7 +57,15 @@ def validate(session: Session, raw: str, evidence: dict[str, Evidence],
     if not ids or len(set(ids)) != len(ids) or any(identifier not in evidence for identifier in ids):
         raise UnverifiedAnswer("Unknown, unretrieved or duplicate evidence ID")
     selected = [evidence[identifier] for identifier in ids]
-    if not selected_evidence_supported(question, selected):
+    normalized_terms = scoped_terms(question)
+    normalized_match = (
+        len(selected) == 1 and len(normalized_terms) >= 3
+        and normalized_terms <= operative_terms(selected[0].text)
+        and selected[0].chunk_id != selected[0].section_id + "/full"
+        and any(re.search(pattern, question, re.I) for pattern in SCOPES.values())
+        and not EXPLICIT.search(question)
+    )
+    if not selected_evidence_supported(question, selected) and not normalized_match:
         raise UnverifiedAnswer("Selected evidence is irrelevant or insufficient")
     verified = []
     for item in selected:
@@ -94,11 +106,13 @@ def run_research(session: Session, settings: Settings, model: TextModel, questio
     items, supported = retrieve(
         session, question, settings.retrieval_limit, settings.retrieval_chars_per_provision,
     )
+    if retrieved_ids is not None:
+        retrieved_ids.extend(dict.fromkeys(item.section_id for item in items))
+    if supported:
+        items = prioritize_evidence(session, question, items, settings.retrieval_chars_per_provision)
     session.rollback()  # Release the read transaction before waiting on a provider.
     by_id = {item.section_id: item for item in items}
     by_evidence_id = {item.chunk_id: item for item in items}
-    if retrieved_ids is not None:
-        retrieved_ids.extend(by_id)
     status, answer, citations = "unsupported", REFUSAL, []
     generation = None
     if supported:

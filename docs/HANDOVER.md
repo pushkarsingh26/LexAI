@@ -182,3 +182,29 @@ The preserved evaluation and ground truth remain unchanged. No application code
 changes or live evaluation. Next authorized implementation should address
 subsection selection, citation sufficiency, definition/cross-reference handling,
 and failure diagnostics using the source audit.
+
+## Day 5 Phase 1B — evidence selection only
+
+Implemented the scoped corrections for Q15, Q19 and Q29. For a single
+explicitly named instrument and a distinctive question, research ranks existing
+complete subsections by normalized operative-text coverage, excluding
+illustration text from the score. A unique passage covering every normalized
+term can displace adjacent provisions. Separate eligibility, exemption and
+exception indicators retain the whole bounded provision where available.
+Ambiguous, broad, explicit-identifier and illustration questions retain the
+existing candidate selection. The provider instructions also require direct
+answers, applicable qualifications and separation of distinct legal regimes.
+
+Offline research-path regressions using the existing official corpus and a
+mock provider confirm section 6(4) for withdrawal ease, section 12 with prior
+consent and both retention exceptions, and rule 3A(6) for digital appeals.
+Each includes a paraphrase and a rejection/repair check for the former
+irrelevant citation. Exact citation ID, chunk ownership, source text,
+offsets and metadata validation remain enforced. Retrieval reporting retains
+the original candidates.
+
+Focused regressions: 49 passed. The heuristic is lexical and conservative;
+it cannot establish legal sufficiency for every possible question. No live
+evaluation or corpus/index regeneration. The original run and ground truth
+are unchanged. Q27, Q31, Q32 and Q34 follow-up corrections remain outside
+this authorized scope.

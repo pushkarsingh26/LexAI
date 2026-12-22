@@ -277,3 +277,17 @@ Initial inline JSON read failed due to Windows default cp1252 encoding; correcte
 with PYTHONUTF8=1. The first report-generation attempt encountered a missing
 citations property on failure records and was corrected to handle absent lists.
 Documentation-only phase; no backend/frontend changes or live evaluation.
+
+## Day 5 Phase 1B — evidence selection only
+
+From backend, `.venv/Scripts/python.exe -m pytest tests/test_evidence.py tests/test_knowledge.py tests/test_fts.py -q`
+passed **49 tests in 4.90 s**. This includes nine focused source-corpus cases
+(six actual/paraphrased questions and three bad-ID repair cases), existing
+research citation/refusal checks, and retrieval smoke cases. The test model
+is offline; no live accuracy claim. Initial focused checks identified a
+lexical-ranking issue with pronouns and a paraphrase verification mismatch;
+the corrected selection passed. A separate read-only diagnostic used an old
+local SQLite path lacking uploaded_embeddings; the test fixture uses a fresh
+schema and existing processed corpus. No production database migration,
+corpus/index regeneration or live evaluation was performed.
+The preserved evaluation file remains unchanged. `git diff --check` passed.
