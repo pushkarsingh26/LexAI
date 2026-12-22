@@ -122,3 +122,36 @@ with authenticated library users. Original-source links require authentication
 and a stable API origin; frontend upload controls, authenticated download
 interaction and unverified labels in the UI remain future work. No frontend or
 installer modifications, index rebuild, provider evaluation, push or tag.
+
+## Day 4 Phase 2B.2 — frontend upload integration
+
+The Library uses the existing authenticated API directly. It includes a PDF/HTML
+file picker, 5 MiB client limit, sections/rules selector, upload button,
+processing feedback, success and server error messages. On success the file
+selection clears and the document listing reloads. Uploaded documents and
+their provision readers display an unverified-source label. Library and
+research citation source controls obtain uploaded originals with the current
+Bearer session and download them as attachments. Existing official PDF links
+retain their direct URL and physical-page fragments. The upload frontend
+introduces no dependencies or backend changes.
+
+Verification: frontend typecheck and Vite production build passed. Headless
+Edge against Vite preview and FastAPI with a fresh isolated SQLite corpus
+verified login, PDF and HTML uploads, immediate document listing refresh,
+invalid extension and oversize client errors, unparseable HTML server error,
+duplicate SHA-256 error, search for both fixtures, full provision text and
+authenticated original HTML download. An offline deterministic provider
+selection produced an exact uploaded citation through the normal research API.
+A separate browser check reopened its saved citation, opened the full
+provision and successfully downloaded the source. Earlier smoke harness
+assertions timed out on encoding-sensitive text selectors, a quoted CSS
+selector and an assumed duplicate download filename; the corresponding
+UI actions and final citation download were verified with corrected checks.
+The isolated database contained 231 provisions, one citation, integrity ok
+and zero foreign-key violations. No production corpus writes, live provider
+calls, evaluation, installer changes or new version tag.
+
+Progress is shown during parsing/indexing; the backend exposes no percentage
+progress. Uploaded sources are downloaded through authenticated in-app controls;
+a standalone printed source URL still requires authentication. Image-only PDFs
+and unsupported layouts remain unsupported by the existing parser.

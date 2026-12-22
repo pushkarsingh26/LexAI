@@ -1,12 +1,12 @@
 export type Document = {
-  id: string; title: string; version: string; download_url: string; legal_status: string
+  id: string; title: string; version: string; download_url: string; legal_status: string; verification_status: string
 }
 export type Provision = {
   id: string; document_id: string; provision_type: string; provision_number: string; heading: string
   page_start: number | null; page_end: number | null
   chapter_number?: string | null; chapter_heading?: string | null; part_number?: string | null
 }
-export type FullProvision = Provision & { text: string; provenance: { source_url: string; document_title: string; document_version: string } }
+export type FullProvision = Provision & { text: string; provenance: { source_url: string; document_title: string; document_version: string; verification_status: string; legal_status: string } }
 export type Thread = { id: number; title: string }
 
 export function authHeaders(): Record<string, string> {

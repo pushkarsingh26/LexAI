@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 
+import { SourceLink } from './SourceLink'
 import { authHeaders } from "./api"
 
 type ProvisionReference = {
@@ -12,6 +13,7 @@ type ProvisionReference = {
   page_start: number | null
   page_end: number | null
   source_url: string
+  legal_status?: string
 }
 
 type Citation = ProvisionReference & { excerpt: string }
@@ -29,12 +31,6 @@ export type Result = {
 function pages(first: number | null, last: number | null) {
   if (first === null) return ''
   return last === null || last === first ? `PDF p. ${first}` : `PDF pp. ${first}–${last}`
-}
-
-function officialLink(source: ProvisionReference) {
-  const url = new URL(source.source_url)
-  if (source.page_start !== null) url.hash = `page=${source.page_start}`
-  return url.toString()
 }
 
 export function Research({ apiBaseUrl, threadId, history, onSaved, pins, onPin }: {
@@ -88,7 +84,7 @@ export function Research({ apiBaseUrl, threadId, history, onSaved, pins, onPin }
       const payload = await response.json()
       setOpened({ source, text: payload.text })
     } catch {
-      setProvisionError('The provision could not be loaded. The official PDF remains available.')
+      setProvisionError('The provision could not be loaded. Use the source link to access the document.')
     } finally {
       setOpening(false)
     }
@@ -153,9 +149,10 @@ export function Research({ apiBaseUrl, threadId, history, onSaved, pins, onPin }
                         {(source as Citation).excerpt}
                       </blockquote>
                     )}
-                    <a className="mt-3 inline-block text-sm text-[#285c50] underline" href={officialLink(source)} target="_blank" rel="noreferrer">
-                      Open official PDF
-                    </a>
+                    {source.legal_status === 'user-uploaded' && <p className="mt-2 text-sm font-semibold text-amber-900">Unverified source</p>}
+                    <SourceLink base={apiBaseUrl} documentId={source.provision_id.split(':')[0]}
+                      title={source.document_title} url={source.source_url} page={source.page_start}
+                      uploaded={source.legal_status === 'user-uploaded'} className="mt-3 inline-block text-sm text-[#285c50] underline" />
                   </li>
                 ))}
               </ol>

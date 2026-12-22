@@ -220,3 +220,18 @@ Offline verification: from backend, `.venv/Scripts/python.exe -m pytest tests/te
 
 No cold-cache network installation, Linux/macOS runtime test, browser interaction
 or live evaluation was performed. The supplied evaluation result was preserved.
+
+## Day 4 Phase 2B.2 — frontend upload verification
+
+| Command or check | Actual result |
+| --- | --- |
+| npm --prefix frontend run typecheck | Passed. |
+| npm --prefix frontend run build | Passed; Vite 8.4.4, 138 ms build. |
+| Bounded temporary Node/Edge CDP upload smoke against Vite preview and FastAPI | Verified authenticated HTML and PDF uploads, duplicate rejection, invalid extension, oversize and unparseable HTML errors, immediate listing refresh, both keyword searches, exact full provision text, unverified labels and original HTML download. Initial harness attempts timed out on exact non-ASCII button selectors; corrected selector reached all upload checks and the offline research citation, then timed out on a malformed citation reader selector. |
+| Separate saved-citation Edge smoke on isolated database | Passed after correcting a download filename assumption: opened exact cited full provision and downloaded original HTML into a fresh download directory. |
+| Isolated SQLite inspection | 231 provisions (229 official plus two uploaded), one citation, integrity ok, zero foreign-key violations. |
+
+The isolated database was built from the existing public corpus with new
+accounts and fixtures. A deterministic offline provider returned a retrieved
+evidence ID for the citation test. No live LLM evaluation, production corpus
+changes, index rebuild, backend modifications or dependency additions.
