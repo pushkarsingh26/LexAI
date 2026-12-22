@@ -155,3 +155,16 @@ No live model requests, model downloads or dependency changes. No browser smoke 
 | Inline SQLite citation join audit | Answer 5: one citation to Section 66C, PDF page 26, exact excerpt present in both section and chunk. Answer 6: zero citations. |
 
 Python 3.14.3, Node 24.11.0, npm 11.6.1. The temporary audit launcher capped TextModel._request at two attempts. Configured providers Gemini and NVIDIA were retained. Server stdout was suppressed by the browser launcher, so exact provider and actual request count were not captured. The unsupported benchmark and service branch establish local refusal without generation. No model downloads, re-embedding or dependency changes. No repeated full test runs.
+
+## Day 3 Phase 1 verification (2026-12-22)
+
+| Command or check | Observed result |
+| --- | --- |
+| From backend, .venv/Scripts/python.exe -m pytest -q | 66 passed in 14.83 s, one full run. Added library search/list/lookup and thread creation/history/isolation/pin/invalid-ID regressions. |
+| From frontend, npm run build | Typecheck (tsc --noEmit) passed once and Vite 8.4.4 production build passed once (219 ms). |
+| node --check $env:TEMP/lexai-day3-smoke.mjs | Syntax check passed. |
+| node $env:TEMP/lexai-day3-smoke.mjs | One bounded Edge CDP smoke against Vite preview and FastAPI: four documents, expanded chapter/provision navigation, exact 66C search, physical PDF page 26, pin, second-thread isolation, switch, reload, unpin and existing saved history passed. Backend ran on a temporary SQLite backup with TextModel.generate blocked. |
+| Inline sqlite3 comparison of data/lexai.sqlite3 and temporary backup | Original and migrated counts: documents 4, sections 229, chunks 1471, section_fts 229, chunk_fts 1471, answers 6, citations 3. Original answer records identical. New answers.details column and provision_pins table present. Integrity ok; foreign_key_check empty. Foreign-key enforcement covered by existing backend tests. |
+| git diff --cached --check | Passed before implementation commit 0e592a8. |
+
+Python 3.14.3, Node 24.11.0, npm 11.6.1. Existing environment reused. No live LLM requests, dependency installation, corpus reprocessing or re-embedding. Smoke mutations were confined to the temporary backup. Startup retains the existing FTS projection refresh behavior.

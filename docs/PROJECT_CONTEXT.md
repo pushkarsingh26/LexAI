@@ -27,3 +27,9 @@ The brief specifies the final assessment capabilities and Day 1 phases. Individu
 The four verified core editions are indexed in SQLite as 229 provisions and 1,471 parent-bounded full or component chunks. Hybrid retrieval combines SQLite FTS5/BM25 and normalized CPU MiniLM ONNX vectors through provision-level reciprocal rank fusion, preserving exact identifier priority and keyword fallback. The evidence gate checks normalized statutory concepts before generation. FastAPI validates each extractive answer against retrieved and authoritative text and metadata; React opens full provisions and presents refusal suggestions separately. The local semantic index is fingerprinted and compatible with the existing corpus.
 
 Day 2 acceptance passed on 2026-12-18. See [Day 2 report](DAY_2_REPORT.md). Day 3 starts with broader offline answerability, contextual completeness, retrieval and adversarial evaluation.
+
+## Day 3 Phase 1 implemented architecture
+
+The library exposes provision summaries and FTS5 search alongside existing exact provision reads. Research accepts an optional existing thread ID and persists verified citations in the existing tables. A nullable JSON answer details column retains status, refusal suggestions and response metadata for new entries. A foreign-keyed composite-primary-key pin table stores unique provisions within each matter. React adds a workspace thread selector, history, pinned provisions and library navigation using the existing API base and styles.
+
+Day 3 Phase 1 passed on 2026-12-22. See [handover](HANDOVER.md) for the next authorized phase starting point.

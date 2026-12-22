@@ -1,19 +1,31 @@
-# Day 2 milestone handover
+# Day 3 Phase 1 handover
 
-Status: acceptance passed, verified locally on 2026-12-18. See [Day 2 report](DAY_2_REPORT.md).
+Status: PASS, verified 2026-12-22. Baseline v0.2.0 (f06eea0); implementation commit 0e592a8 on main. All commits local.
 
-## Architecture and verified functionality
+## Completed
 
-- React/Vite/TypeScript frontend talks to FastAPI and SQLAlchemy/SQLite. Four verified editions, 229 provisions, 1,471 section-aware chunks; exact recorded offsets and physical PDF references.
-- Hybrid RRF combines FTS5/BM25 with pinned MiniLM ONNX CPU vectors. Exact identifiers take priority; semantic failure falls back to FTS5. Existing compatible cache reused.
-- The normalized concept evidence gate refuses unsupported questions before generation, returning verified closest sections separately. Strict citation validation enforces verbatim excerpts, metadata and ownership. The citation UI opens the full provision and links to the official physical PDF page.
-- Hybrid benchmark: 13/14 strict rankings, all original 11 passed, three paraphrase gates passed. Backend 64 passed; downloader 6 passed; frontend build/typecheck passed. SQLite integrity and index compatibility passed.
-- Live audit: Section 66C answer (4.56 s), correct citation opened; Canadian tax refusal (0.47 s), four separate suggestions and zero citations. Temporary harness imposed two-provider-request cap; exact provider and count not captured because server stdout was suppressed.
+- Library lists the four indexed editions and expands their existing part/chapter and provision metadata. Keyword/heading and exact provision-ID searches reuse FTS5; the reader displays complete stored text, document identity, and official PDF page links. Loading, empty and error states are available.
+- Named matter threads can be created, renamed, opened and switched. Existing and new question/answer history is restored with verified citations and refusals. New answers also retain refusal suggestions and response metadata. Pins are thread-specific and idempotent.
+- The existing research endpoint still accepts question-only requests and creates a thread automatically. The frontend now selects an active thread and preserves the existing citation and refusal displays.
 
-## Limitations
+## API and database
 
-Safeguards target ranks third. Extractive passages and concept coverage require broader evaluation of contextual completeness and relevance. Some out-of-scope suggestions are weak; missing IDs can yield none. Chunk-level page ranges and four indexed core editions limit scope. Current commencement is not inferred.
+- Existing GET /documents and GET /sections/{identifier} retained; added GET /documents/{document_id}/sections and GET /search?q=...
+- Added GET/POST /threads, GET/PATCH /threads/{thread_id}, PUT/DELETE /threads/{thread_id}/pins/{identifier}. POST /research accepts optional thread_id and returns thread_id. CORS allows the added methods.
+- SQLite startup adds nullable answers.details JSON and provision_pins with composite primary key (thread_id, section_id) and foreign keys. Existing answers, citations, authoritative corpus and FTS counts preserved on an isolated copy of the baseline database.
 
-## Git and Day 3 starting point
+## Modified files
 
-Baseline ad1dbb9 was clean; branch main was nine commits ahead of origin/main. The final audit documentation is the milestone commit tagged v0.2.0, kept locally. Start Day 3 on that tag with existing runtime, cached corpus, indexes and credential configuration. First expand offline retrieval/answerability/adversarial evaluation, then follow the authorized remaining assessment phases. No Day 3 implementation or final 40-question dataset was created.
+- Backend: app/api/{knowledge,research,threads}.py, app/core/database.py, app/main.py, app/models/knowledge.py, app/schemas/{knowledge,research,threads}.py, app/services/{knowledge,research,threads}.py, tests/test_knowledge.py.
+- Frontend: src/{App,Research,Library,Workspace}.tsx, src/api.ts.
+- Docs: HANDOVER, PROGRESS, TEST_RESULTS, PROJECT_CONTEXT, DECISIONS and CHANGELOG.
+
+## Verification and limitations
+
+66 backend tests passed; TypeScript and production Vite build passed. One bounded headless Edge smoke test against Vite preview and FastAPI on an isolated copy verified four documents, expanded navigation, full Section 66C and official PDF page 26, pinning, isolation, switching, reload, unpinning and saved history. SQLite integrity was ok, foreign_key_check was empty, and original 6 answers and 3 citations were preserved. Model generation was blocked in the smoke harness. No dependency changes, corpus reprocessing, model downloads or live LLM requests.
+
+Legacy saved answers do not contain historic refusal suggestions, latency or provider metadata; history restores the recorded answer and citation rows, with zero latency when unavailable. Threads are isolated by matter ID within the existing local single-user application. Authentication, printable notes and broader evaluation remain future work.
+
+## Phase 2 starting instructions
+
+Start in C:\Users\aishw\Desktop\project on main at the Day 3 Phase 1 handover commit (implementation 0e592a8). Read AGENTS.md and this handover plus PROJECT_CONTEXT.md, PROGRESS.md, DECISIONS.md and TEST_RESULTS.md. Confirm clean Git state and reuse backend/.venv, frontend/node_modules, the existing SQLite database and cached indexes. Start FastAPI normally to apply the additive schema migration to the existing local database. Begin only the next explicitly authorized Phase 2 scope, using the saved thread/history and pin APIs as the foundation. No Phase 2 implementation was started.

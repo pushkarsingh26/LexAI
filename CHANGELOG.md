@@ -1,5 +1,11 @@
 # Changelog
 
+## Day 3 Phase 1 (2026-12-22)
+
+- Added a searchable legal library with expandable chapter and provision navigation and official PDF references.
+- Added named research threads with restored verified history, refusals and thread-specific pins.
+- Verified backward-compatible SQLite migration, 66 backend tests, frontend build and bounded Edge smoke.
+
 ## 0.2.0 (2026-12-18)
 
 - Added SQLite FTS5 projections and BM25 keyword retrieval with exact provision matching, ambiguity handling, and a reproducible lexical comparison.

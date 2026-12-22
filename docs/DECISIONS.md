@@ -58,3 +58,9 @@
 ## Day 2 evidence sufficiency
 
 - Require all normalized topical terms in a candidate heading and excerpt, using a small statutory vocabulary mapping. Additional terms accompanying explicit IDs must be covered by those provisions. Ranking and exact citation validation remain separate from the coverage heuristic. Related verified references are suggestions on refusal and are not persisted as answer citations.
+
+## Day 3 Phase 1 legal library and threads
+
+- Reuse authoritative provision IDs and FTS5 ranking independently of the research answerability gate. Display part/chapter metadata when present.
+- Preserve the original question-only research API. Explicit thread IDs append new verified answers to the selected matter. Legacy history is reconstructed from stored answers and citation metadata.
+- Add answer details as nullable JSON and a composite-primary-key provision pin table. SQL conflict handling makes duplicate pin requests idempotent. Matter-scoped queries keep separate histories and pin lists.

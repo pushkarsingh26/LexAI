@@ -79,3 +79,10 @@ Next phase is hybrid retrieval. The research API continues using FTS5.
 - Hybrid benchmark passed 13/14 strict ranking cases; the safeguards target ranked third. All original cases and paraphrase evidence gates passed.
 - Backend 64 passed; downloader 6 passed; frontend typecheck and build passed. SQLite and local index compatibility passed. Live Edge answer and refusal succeeded with a two-attempt provider cap.
 - See [Day 2 report](DAY_2_REPORT.md) for results and limitations. Day 3 starts with broader offline evaluation; the final evaluation dataset remains uncreated.
+
+## Day 3 Phase 1 complete on 2026-12-22
+
+- Added an indexed legal library with expandable corpus metadata, FTS5 search, authoritative full provisions and official PDF page links.
+- Added named and restorable research threads, persisted history with citations/refusals, and thread-specific provision pins. Existing question-only research requests remain compatible.
+- Verified additive SQLite migration against an isolated baseline copy, 66 backend tests, frontend typecheck/build, and one bounded Edge browser smoke. No live model requests or corpus/index reprocessing performed.
+- Implementation commit 0e592a8. See [handover](HANDOVER.md) for API, migration, limitations and Phase 2 starting instructions.
