@@ -567,3 +567,39 @@ The final offline checks passed 122 backend tests and the frontend typecheck
 and build. Original source, database and embedding integrity checks passed.
 No new live accuracy measurement was made; the preserved 40-case evaluation
 artifact and this 20-case source audit retain their historical results.
+
+
+## Day 5 final live audit (2026-12-22, agent-assisted)
+
+Fresh live evaluation artifact: [result-67fb5edc5aec43a9a36263649e76ded4.json](../evaluation/result-67fb5edc5aec43a9a36263649e76ded4.json), SHA-256 `6d1f30031ff9c60a5c8ed1358291bb654e73796cf1a1ea22e7660a420701ab66`. All four original PDFs matched registered SHA-256 and page counts. Historical Phase 1A verdicts above remain unchanged.
+
+This is an **agent-assisted automated source audit**, not human manual review.
+
+| Case | Phase 1A (v0.4.0) | Final live (v1.0.0) | Actual provision(s) & page(s) | Verification notes |
+| --- | --- | --- | --- | --- |
+| Q01 | PASS | PASS | `it-act-2000:section:4` (p. 11) | Exact excerpt; `pdf_token_cov=1.0000`, `url_ok`, `sha_ok`. |
+| Q07 | PASS | PASS | `it-act-2000:section:42` (p. 20) | Full provision incl. s. 42(2) and Explanation; `pdf_token_cov=1.0000`. |
+| Q09 | PASS | PASS | `it-act-2000:section:66C` (p. 26) | Exact excerpt; `pdf_token_cov=1.0000`. |
+| Q13 | PASS | PASS | `dpdp-act-2023:section:4` (p. 7) | Both grounds and lawful purpose definition; `pdf_token_cov=1.0000`. |
+| Q15 | FAIL | **PASS** | `dpdp-act-2023:section:6` (p. 9) | Fixed: now selects exact operative subsection `6(4)` only (258 ch); `pdf_token_cov=1.0000`. |
+| Q17 | PASS | PASS | `dpdp-act-2023:section:9` (pp. 11–12) | Full section incl. consent, Explanation, exemptions; `pdf_token_cov=1.0000`. |
+| Q19 | PARTIAL | **PASS** | `dpdp-act-2023:section:12` (p. 13) | Fixed: `section:12` only, no unqualified `section:8(7)`; `pdf_token_cov=1.0000`. |
+| Q23 | PASS | PASS | `dpdp-rules-2025:rule:3` (pp. 24–25) | Full rule incl. 3(a) independent understandability; `pdf_token_cov=1.0000`. |
+| Q24 | PASS | PASS | `dpdp-rules-2025:rule:6` (p. 26) | Full rule incl. 6(1)(e) one-year retention & proviso; `pdf_token_cov=1.0000`. |
+| Q25 | PASS | PASS | `dpdp-rules-2025:rule:7` (p. 26) | Full rule incl. 72-hour deadline & extension; `pdf_token_cov=1.0000`. |
+| Q27 | FAIL | **PASS** | `dpdp-rules-2025:rule:10` (p. 27) | Fixed: exact definition clause `10(2)(a)` ("eighteen years", 81 ch); `pdf_token_cov=1.0000`. |
+| Q29 | PARTIAL | **PASS** | `it-rules-2021:rule:3A` (p. 13) | Fixed: exact operative `3A(6)` only (211 ch), no publisher Rules 10/12/14; `pdf_token_cov=1.0000`. |
+| Q30 | PASS | PASS | `it-rules-2021:rule:5` (p. 21) | Full rule incl. verification-mark proviso; `pdf_token_cov=1.0000`. |
+| Q31 | FAIL | **FAIL** | — | `verification_failure` (`reason_code: irrelevant_or_insufficient_selection`, `provider: nvidia`). Rule 6 retrieved alongside Rule 4. |
+| Q32 | FAIL | **PASS** | `it-rules-2021:rule:7` (p. 22) | Fixed: exact Rule 7 citing section 79(1) & BNS 2023; `pdf_token_cov=1.0000`. |
+| Q33 | PASS | PASS | `it-rules-2021:rule:10` (p. 23) | Full rule incl. 24-hour acknowledgment; `pdf_token_cov=1.0000`. |
+| Q34 | PROVIDER FAILURE | **PASS** | `it-rules-2021:rule:17` (p. 28) | Fixed: full Rule 17 incl. "once in every two months"; `pdf_token_cov=1.0000`. |
+| Q35 | PASS | PASS | Refusal | Local refusal (`32 ms`), no provider call. |
+| Q37 | PASS | PASS | Refusal | Local refusal (`27 ms`), no provider call. |
+| Q40 | PASS | PASS | Refusal | Local refusal (`32 ms`), no provider call. |
+
+**Final 20-case summary:** **19 PASS, 0 PARTIAL, 1 FAIL (`Q31`), 0 PROVIDER FAILURES.** All 16 citations in this 20-case set (plus 2 citations in `Q22` below = **18 total checked**) verified with `url_ok=True`, `sha_ok=True`, `pages_ok=True`, `pdf_token_cov=1.0000`, `missing=[]`, **0 path errors**.
+
+**Other non-correct cases in the 40-question evaluation (outside the 20-case set):**
+- `Q05` (`unsupported`, false refusal by `nvidia`, 575 ms): IT Act s. 9 was retrieved first; provider refused.
+- `Q22` (`answered`, extra citation, `nvidia`, 2,918 ms): cited exact `dpdp-act-2023:section:15` (duty against false/frivolous complaints) plus supplemental `dpdp-act-2023:section:28` (Board procedure); both excerpts matched official PDF with `pdf_token_cov=1.0000`.

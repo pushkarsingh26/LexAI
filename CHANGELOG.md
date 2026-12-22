@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.0.0 (2026-12-22)
+
+- Completed Day 5 testing, evaluation, documentation, and release packaging.
+- Prioritized directly responsive statutory subsections, eligibility/exception retention, and separation of distinct legal regimes (`Q15`, `Q19`, `Q29`).
+- Resolved statutory definition lookup and cross-instrument reference binding without introducing false positives (`Q27`, `Q32`).
+- Added sanitized provider and verification failure reason codes (`reason_code`, `event`, `http_status`) to usage logging, `/usage` API, and evaluation failure rows.
+- Completed agent-assisted live Edge browser verification across all 15 functional areas (23/23 checks passed, zero console/page errors, 390 px mobile responsive across all views).
+- Completed final 40-question live evaluation (`result-67fb5edc5aec43a9a36263649e76ded4.json`): **31/34 (91.18%) citation accuracy** (up from 82.35% in v0.4.0), **34/34 (100%) retrieval coverage**, **6/6 (100%) correct refusals**, **0 provider failures**, **1 false refusal**, **1 verification failure**, and **864 ms mean latency**.
+- Completed fresh 20-case agent-assisted legal source audit against the four hash-verified official PDFs: **19 PASS, 0 PARTIAL, 1 FAIL** (`Q31`), **0 citation path errors**.
+- Verified 122 backend tests, frontend typecheck/production build, SQLite/corpus/embedding integrity, zero leaked secrets, and clean isolated extraction of `release/LexAI-v1.0.0.zip`.
+- Added `docs/DAY_5_REPORT.md` and `docs/DEMO_HANDOVER.md`.
+
 ## 0.4.0 (2026-12-22)
 
 - Completed authenticated PDF/HTML uploads, searchable unverified sources and protected source downloads.
@@ -29,7 +41,6 @@
 
 - Added SQLite FTS5 projections and BM25 keyword retrieval with exact provision matching, ambiguity handling, and a reproducible lexical comparison.
 - Added offline CPU MiniLM semantic retrieval with an idempotent normalized vector index and corpus compatibility checks.
-
 - Activated provision-level hybrid retrieval and exact identifier precedence.
 - Enforced strict extractive citation validation against authoritative provision text and metadata.
 - Improved evidence sufficiency and added separately displayed verified refusal suggestions.

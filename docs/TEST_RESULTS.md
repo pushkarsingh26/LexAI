@@ -347,3 +347,45 @@ was invoked. No live evaluation or live accuracy claim.
 - Chrome opened to frontend URL, showing sign-in and Backend connected.
 - Zero users; six threads, six answers, three citations. No model requests,
   browser test automation, research submissions or evaluation run.
+
+
+## Day 5 final verification — Phases 1, 2, and 4 (2026-12-22)
+
+Baseline commit `4e0832d` (docs head `f2bbdba`). Python 3.14.3, Node 24.11.0, npm 11.6.1.
+
+### Phase 1 — Live Edge browser testing (agent-assisted, isolated SQLite copy)
+
+- Command: launched actual `scripts/setup_lexai.py launch` with `LEXAI_DATABASE_PATH` pointing to an isolated copy of `data/lexai.sqlite3` and live `.env` providers (stdout redirected to file after identifying a Windows stdout pipe buffer deadlock inside the initial test harness; not an application defect).
+- Headless Microsoft Edge CDP suite: **23/23 checks passed**, **0 console errors**, **0 page errors**.
+- Verified: invalid login error (`Error: Invalid credentials`), valid login, thread creation (`Day 5 Live Verification Matter`), live research answer via Gemini 429 → NVIDIA fallback (`nvidia/nemotron-3.5-lightning-30b-a3b`, 653 ms provider / 1,624 ms wall, 2,371 tokens, exact IT Act s. 66C `#page=26`), pin/unpin, local unsupported refusal (`Insufficient evidence`, 45 ms, `retrieval_insufficient`, separate suggestions), reload persistence (thread, 2 answers, 1 pin), printable note (`window.print` + 53,221-byte PDF), library navigation (4 docs, chapters, provisions), FTS5 search (`66C`), PDF upload (2 provisions, bold headings), HTML upload (1 provision), unverified-source labels, authenticated attachment download, duplicate rejection (HTTP 409), invalid extension client error, unparseable HTML rejection (HTTP 422), evaluation dashboard (3 runs, 40 rows), usage view (4 live rows + configured providers), 390 px mobile responsiveness (`scrollWidth == 390` on Research, Evaluation, Usage, Library), and logout with session token cleared.
+- Isolated DB post-check: `integrity_check=ok`, `foreign_key_check=[]`, 6 documents, 232 sections, 1,476 chunks, 2 uploaded sources, 5 uploaded embeddings, 7 threads, 8 answers, 4 citations, 1 user.
+
+### Phase 2 — Final 40-question live evaluation & 20-case PDF audit
+
+- Command: from `backend`, `.venv/Scripts/python.exe evaluate_local.py` (exit 0 in **35.8 s**).
+- Artifact: `data/evaluation/result-67fb5edc5aec43a9a36263649e76ded4.json` (copied to `evaluation/`), SHA-256 `6d1f30031ff9c60a5c8ed1358291bb654e73796cf1a1ea22e7660a420701ab66`.
+- Results: **31/34 (91.18%) citation accuracy**, **34/34 (100%) retrieval coverage**, **6/6 (100%) correct refusals**, **7/40 (17.5%) refusal rate**, **1 false refusal** (`Q05`), **1 verification failure** (`Q31`, `reason_code: irrelevant_or_insufficient_selection`), **0 provider failures**, **864 ms mean latency**.
+- Gemini returned HTTP 429 twice; bounded cooldown + NVIDIA fallback handled all 34 answerable cases. All 6 refusal cases resolved locally with zero provider calls.
+- Ground-truth SHA-256 unchanged (`070a22cbff078a07a7d358507d4fa76484bd6f206b512010d1df563c89963d97`). Historical `evaluation/result-c3f051c0da374c589aa40812a336b693.json` unchanged (`e725e6fceebf0670b3e5716534c5f17b38001859de2ff9796a3d3ec3b3057b4b`).
+- 20-case PyMuPDF official PDF audit (plus `Q05`/`Q22`): **19 PASS, 0 PARTIAL, 1 FAIL (`Q31`)**; **18/18 citations** checked had `url_ok=True`, `sha_ok=True`, `pages_ok=True`, `pdf_token_cov=1.0000`, `missing=[]`, **0 path errors**.
+
+### Phase 4 — Automated suite, build, integrity, and secret audit
+
+| Check | Actual result |
+| --- | --- |
+| From `backend`, `.venv/Scripts/python.exe -m pytest -q` | **122 passed in 13.33 s** |
+| `npm.cmd run typecheck` (in `frontend`) | Passed (`tsc --noEmit`) |
+| `npm.cmd run build` (in `frontend`) | Passed (Vite 8.4.4, `131 ms`) |
+| SQLite `data/lexai.sqlite3` PRAGMAs & counts | `integrity_check=ok`, `foreign_keys=1`, `0` violations; 4 docs, 229 sections, 1,471 chunks, matching FTS counts, 6 threads, 6 answers, 3 citations, 0 users |
+| Corpus & embedding integrity | 19/19 PDFs matched SHA-256, byte size, and page count; 229 provisions; semantic index `(1471, 384)` float32, fingerprint `99c395c23392e08e5fa0e8dfb07aad543904ea6aabbc00a73cbb5c6d7ad66187`; `model.onnx` & `tokenizer.json` hashes matched `manifest.json` |
+| Secret exposure audit | 113 tracked files + `frontend/dist` + final evaluation JSON scanned for 6 regex patterns and all 4 real `.env` API key values: **0 hits** |
+
+### Release archive & clean-extraction verification
+
+- Archive: `release/LexAI-v1.0.0.zip` (**119 files**, **2,666,552 bytes / 2.54 MiB**)
+- SHA-256: `eeb6b857623346ee167c1f2c8f7ff68d67b298ccbaf482e33f9cc54d69aef55b`
+- Excluded: `.env`, API keys/tokens, `data/lexai.sqlite3`, `data/lexai.usage.log`, `data/raw/`, `backend/.venv`, `frontend/node_modules`, `frontend/dist`, `.git`, `.pytest_cache`, `__pycache__`, `release/`.
+- Archive secret scan: 0 hits for all 4 real `.env` API key values and 0 forbidden entries.
+- Clean isolated extraction: `install.ps1` (warm pip/npm caches, no `-Cache` flag; fresh venv, `npm ci`, SQLite ingest, downloaded & verified MiniLM ONNX model files, reused 1,471 vectors in 0.547 s) completed with exit 0 in **75.2 s** (external wall time **75.7 s**).
+- Extracted DB integrity: `integrity_check=ok`, `fk_violations=0`, 4 docs, 229 sections, 1,471 chunks, matching FTS counts, 0 users.
+- Extracted startup check (`scripts/setup_lexai.py launch`): frontend HTTP 200 (LexAI), `POST /auth/login` 200, `/health` 200, `/documents` 200 (4 docs), `/sections/it-act-2000:section:66C` 200, `/search?q=66C` 200 (1 match), semantic `(1471, 384)` matching fingerprint.

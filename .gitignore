@@ -20,3 +20,4 @@ dist/
 !/data/processed/.gitkeep
 /data/evaluation/result-*.json
 /data/evaluation/result-*.tmp
+release/

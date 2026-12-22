@@ -291,3 +291,13 @@ in LOCAL_SETTINGS.md; no account or research data was reset.
 Startup is healthy; authenticated manual testing is pending initial account
 setup. No application edits, automated browser testing, research submissions,
 or 40-question evaluation were performed.
+
+
+## Day 5 final completion — LexAI v1.0.0 (2026-12-22)
+
+- **Phase 1 (live browser testing, agent-assisted):** 23/23 Edge CDP checks passed against real `setup_lexai.py launch` and live configured providers on an isolated SQLite copy; 0 console/page errors; 390 px mobile responsive across Research, Evaluation, Usage, and Library. Original production DB (`6` threads, `6` answers, `3` citations, `0` users) remained untouched.
+- **Phase 2 (final live evaluation & 20-case PDF audit):** `backend/evaluate_local.py` completed 40/40 cases in 35.8 s (`evaluation/result-67fb5edc5aec43a9a36263649e76ded4.json`, SHA-256 `6d1f30031ff9c60a5c8ed1358291bb654e73796cf1a1ea22e7660a420701ab66`). **31/34 (91.18%) citation accuracy** (+8.82 pp over v0.4.0's 82.35%), **34/34 (100%) retrieval**, **6/6 (100%) correct refusals**, **1 false refusal** (`Q05`), **1 verification failure** (`Q31`, `irrelevant_or_insufficient_selection`), **0 provider failures**, **864 ms mean latency**. Fresh 20-case official PDF audit: **19 PASS, 0 PARTIAL, 1 FAIL**, **0 path errors**.
+- **Phase 3 (final documentation):** Completed `README.md`, `CHANGELOG.md`, `docs/DAY_5_REPORT.md`, `docs/MANUAL_REVIEW.md`, `docs/TEST_RESULTS.md`, `docs/PROGRESS.md`, `docs/HANDOVER.md`, and `docs/DEMO_HANDOVER.md` (no video or narration script).
+- **Phase 4 (checks & security):** 122 backend tests passed (13.33 s), frontend typecheck and build passed (131 ms), SQLite integrity/FKs ok, 19/19 PDFs + 229 provisions + semantic `(1471, 384)` + MiniLM model hashes verified, 0 secret hits across 113 tracked files + `frontend/dist` + final evaluation JSON.
+- **Phase 5 (demo handover):** Created [DEMO_HANDOVER.md](DEMO_HANDOVER.md) with startup steps, demo account instructions, live-verified questions/citations, final metrics, limitations, and suggested 5-minute walkthrough.
+- **Release archive:** `release/LexAI-v1.0.0.zip` (119 files, 2,666,552 bytes / 2.54 MiB, SHA-256 `eeb6b857623346ee167c1f2c8f7ff68d67b298ccbaf482e33f9cc54d69aef55b`). Clean isolated extraction installed in **75.2 s** (75.7 s wall, warm pip/npm caches, no `-Cache` flag) and passed full account creation, startup, login, API, and semantic index verification.

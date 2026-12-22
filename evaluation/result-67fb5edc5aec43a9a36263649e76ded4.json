@@ -1,0 +1,1559 @@
+{
+  "id": "67fb5edc5aec43a9a36263649e76ded4",
+  "timestamp": "2026-12-22T15:57:51.102137+00:00",
+  "rows": [
+    {
+      "id": "Q01",
+      "question": "Under IT Act section 4, when can a writing requirement be satisfied electronically?",
+      "category": "it-act-2000",
+      "expected_outcome": "answer",
+      "expected_provision_ids": [
+        "it-act-2000:section:4"
+      ],
+      "rationale": "Indexed provision states: (a) rendered or made available in an electronic form; and (b) accessible so as to be usable for a subsequent reference.",
+      "actual_ids": [
+        "it-act-2000:section:4"
+      ],
+      "retrieved_ids": [
+        "it-act-2000:section:4",
+        "it-act-2000:section:6",
+        "it-act-2000:section:7",
+        "it-act-2000:section:67B"
+      ],
+      "status": "answered",
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "citations": [
+        {
+          "provision_id": "it-act-2000:section:4",
+          "document_title": "Information Technology Act, 2000",
+          "document_version": "India Code consolidated text as on 2025-06-27",
+          "provision_type": "section",
+          "provision_number": "4",
+          "heading": "Legal recognition of electronic records",
+          "page_start": 11,
+          "page_end": 11,
+          "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/770a7d02-48f2-4274-bab9-10d0f48ee264/content",
+          "source_sha256": "003b3218fe399b293c73f6aef9ca52e5c1d080388c43fb0523572c1dc5f3d529",
+          "legal_status": "enacted_version_snapshot",
+          "provision_status": null,
+          "excerpt": "4. Legal recognition of electronic records.–Where any law provides that information or any other\nmatter shall be in writing or in the typewritten or printed form, then, notwithstanding anything contained\nin such law, such requirement shall be deemed to have been satisfied if such information or matter is–\n(a) rendered or made available in an electronic form; and\n(b) accessible so as to be usable for a subsequent reference."
+        }
+      ],
+      "retrieval_hit": true,
+      "correct": true,
+      "latency_ms": 1355
+    },
+    {
+      "id": "Q02",
+      "question": "How does IT Act section 5 recognize an electronic signature?",
+      "category": "it-act-2000",
+      "expected_outcome": "answer",
+      "expected_provision_ids": [
+        "it-act-2000:section:5"
+      ],
+      "rationale": "Indexed provision states: if such information or matter is authenticated by means of [electronic signature] affixed in such manner as may be prescribed by the Central Government.",
+      "actual_ids": [
+        "it-act-2000:section:5"
+      ],
+      "retrieved_ids": [
+        "it-act-2000:section:5",
+        "it-act-2000:section:10",
+        "it-act-2000:section:3A",
+        "it-act-2000:section:40A"
+      ],
+      "status": "answered",
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "citations": [
+        {
+          "provision_id": "it-act-2000:section:5",
+          "document_title": "Information Technology Act, 2000",
+          "document_version": "India Code consolidated text as on 2025-06-27",
+          "provision_type": "section",
+          "provision_number": "5",
+          "heading": "Legal recognition of [electronic signatures]",
+          "page_start": 11,
+          "page_end": 11,
+          "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/770a7d02-48f2-4274-bab9-10d0f48ee264/content",
+          "source_sha256": "003b3218fe399b293c73f6aef9ca52e5c1d080388c43fb0523572c1dc5f3d529",
+          "legal_status": "enacted_version_snapshot",
+          "provision_status": null,
+          "excerpt": "5. Legal recognition of [electronic signatures].–Where any law provides that information or any\nother matter shall be authenticated by affixing the signature or any document shall be signed or bear the\nsignature of any person, then, notwithstanding anything contained in such law, such requirement shall be\ndeemed to have been satisfied, if such information or matter is authenticated by means of [electronic\nsignature] affixed in such manner as may be prescribed by the Central Government.\nExplanation.–For the purposes of this section, “signed”, with its grammatical variations and cognate\nexpressions, shall, with reference to a person, mean affixing of his hand written signature or any mark on\nany document and the expression “signature” shall be construed accordingly."
+        }
+      ],
+      "retrieval_hit": true,
+      "correct": true,
+      "latency_ms": 873
+    },
+    {
+      "id": "Q03",
+      "question": "Does a statutory audit provision extend to records maintained electronically under the IT Act?",
+      "category": "it-act-2000",
+      "expected_outcome": "answer",
+      "expected_provision_ids": [
+        "it-act-2000:section:7A"
+      ],
+      "rationale": "Indexed provision states: applicable for audit of documents, records or information processed and maintained in the electronic form.",
+      "actual_ids": [
+        "it-act-2000:section:7A"
+      ],
+      "retrieved_ids": [
+        "it-act-2000:section:7A",
+        "it-act-2000:section:7",
+        "it-act-2000:section:2",
+        "it-act-2000:section:6"
+      ],
+      "status": "answered",
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "citations": [
+        {
+          "provision_id": "it-act-2000:section:7A",
+          "document_title": "Information Technology Act, 2000",
+          "document_version": "India Code consolidated text as on 2025-06-27",
+          "provision_type": "section",
+          "provision_number": "7A",
+          "heading": "Audit of documents, etc., maintained in electronic form",
+          "page_start": 12,
+          "page_end": 12,
+          "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/770a7d02-48f2-4274-bab9-10d0f48ee264/content",
+          "source_sha256": "003b3218fe399b293c73f6aef9ca52e5c1d080388c43fb0523572c1dc5f3d529",
+          "legal_status": "enacted_version_snapshot",
+          "provision_status": null,
+          "excerpt": "[7A. Audit of documents, etc., maintained in electronic form.–Where in any law for the time\nbeing in force, there is a provision for audit of documents, records or information, that provision shall also\nbe applicable for audit of documents, records or information processed and maintained in the electronic\nform.]"
+        }
+      ],
+      "retrieval_hit": true,
+      "correct": true,
+      "latency_ms": 692
+    },
+    {
+      "id": "Q04",
+      "question": "Which publication date governs when a notification appears in both forms of Gazette under the IT Act?",
+      "category": "it-act-2000",
+      "expected_outcome": "answer",
+      "expected_provision_ids": [
+        "it-act-2000:section:8"
+      ],
+      "rationale": "Indexed provision states: date of the Gazette which was first published in any form.",
+      "actual_ids": [
+        "it-act-2000:section:8"
+      ],
+      "retrieved_ids": [
+        "it-act-2000:section:8",
+        "it-act-2000:section:87",
+        "it-act-2000:section:81A",
+        "it-act-2000:section:1"
+      ],
+      "status": "answered",
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "citations": [
+        {
+          "provision_id": "it-act-2000:section:8",
+          "document_title": "Information Technology Act, 2000",
+          "document_version": "India Code consolidated text as on 2025-06-27",
+          "provision_type": "section",
+          "provision_number": "8",
+          "heading": "Publication of rule, regulation, etc., in Electronic Gazette",
+          "page_start": 12,
+          "page_end": 12,
+          "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/770a7d02-48f2-4274-bab9-10d0f48ee264/content",
+          "source_sha256": "003b3218fe399b293c73f6aef9ca52e5c1d080388c43fb0523572c1dc5f3d529",
+          "legal_status": "enacted_version_snapshot",
+          "provision_status": null,
+          "excerpt": "8. Publication of rule, regulation, etc., in Electronic Gazette.–Where any law provides that any\nrule, regulation, order, bye-law, notification or any other matter shall be published in the Official Gazette,\nthen, such requirement shall be deemed to have been satisfied if such rule, regulation, order, bye-law,\nnotification or any other matter is published in the Official Gazette or Electronic Gazette:\nProvided that where any rule, regulation, order, by-law, notification or any other matter is published\nin the Official Gazette or Electronic Gazette, the date of publication shall be deemed to be the date of the\nGazette which was first published in any form."
+        }
+      ],
+      "retrieval_hit": true,
+      "correct": true,
+      "latency_ms": 765
+    },
+    {
+      "id": "Q05",
+      "question": "Does the IT Act give a person a right to insist a government department accept electronic records under sections 6–8?",
+      "category": "it-act-2000",
+      "expected_outcome": "answer",
+      "expected_provision_ids": [
+        "it-act-2000:section:9"
+      ],
+      "rationale": "Indexed provision states: Nothing contained in sections 6, 7 and 8 shall confer a right upon any person to insist.",
+      "actual_ids": [],
+      "retrieved_ids": [
+        "it-act-2000:section:9",
+        "it-act-2000:section:79A",
+        "it-act-2000:section:6",
+        "it-act-2000:section:4"
+      ],
+      "status": "unsupported",
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "citations": [],
+      "retrieval_hit": true,
+      "correct": false,
+      "latency_ms": 575
+    },
+    {
+      "id": "Q06",
+      "question": "Is a contract unenforceable solely because offers and acceptances were communicated electronically under the IT Act?",
+      "category": "it-act-2000",
+      "expected_outcome": "answer",
+      "expected_provision_ids": [
+        "it-act-2000:section:10A"
+      ],
+      "rationale": "Indexed provision states: not be deemed to be unenforceable solely on the ground.",
+      "actual_ids": [
+        "it-act-2000:section:10A"
+      ],
+      "retrieved_ids": [
+        "it-act-2000:section:10A",
+        "it-act-2000:section:7",
+        "it-act-2000:section:6A",
+        "it-act-2000:section:9"
+      ],
+      "status": "answered",
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "citations": [
+        {
+          "provision_id": "it-act-2000:section:10A",
+          "document_title": "Information Technology Act, 2000",
+          "document_version": "India Code consolidated text as on 2025-06-27",
+          "provision_type": "section",
+          "provision_number": "10A",
+          "heading": "Validity of contracts formed through electronic means",
+          "page_start": 13,
+          "page_end": 13,
+          "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/770a7d02-48f2-4274-bab9-10d0f48ee264/content",
+          "source_sha256": "003b3218fe399b293c73f6aef9ca52e5c1d080388c43fb0523572c1dc5f3d529",
+          "legal_status": "enacted_version_snapshot",
+          "provision_status": null,
+          "excerpt": "[10A. Validity of contracts formed through electronic means.–Where in a contract formation, the\ncommunication of proposals, the acceptance of proposals, the revocation of proposals and acceptances, as\nthe case may be, are expressed in electronic form or by means of an electronic records, such contract shall\nnot be deemed to be unenforceable solely on the ground that such electronic form or means was used for\nthat purpose.]"
+        }
+      ],
+      "retrieval_hit": true,
+      "correct": true,
+      "latency_ms": 588
+    },
+    {
+      "id": "Q07",
+      "question": "What must a digital signature subscriber do upon discovering a compromised private key under the IT Act?",
+      "category": "it-act-2000",
+      "expected_outcome": "answer",
+      "expected_provision_ids": [
+        "it-act-2000:section:42"
+      ],
+      "rationale": "Indexed provision states: communicate the same without any delay to the Certifying Authority.",
+      "actual_ids": [
+        "it-act-2000:section:42"
+      ],
+      "retrieved_ids": [
+        "it-act-2000:section:42",
+        "it-act-2000:section:36",
+        "it-act-2000:section:38",
+        "it-act-2000:section:41"
+      ],
+      "status": "answered",
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "citations": [
+        {
+          "provision_id": "it-act-2000:section:42",
+          "document_title": "Information Technology Act, 2000",
+          "document_version": "India Code consolidated text as on 2025-06-27",
+          "provision_type": "section",
+          "provision_number": "42",
+          "heading": "Control of private key",
+          "page_start": 20,
+          "page_end": 20,
+          "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/770a7d02-48f2-4274-bab9-10d0f48ee264/content",
+          "source_sha256": "003b3218fe399b293c73f6aef9ca52e5c1d080388c43fb0523572c1dc5f3d529",
+          "legal_status": "enacted_version_snapshot",
+          "provision_status": null,
+          "excerpt": "42. Control of private key.–(1) Every subscriber shall exercise reasonable care to retain control of\nthe private key corresponding to the public key listed in his Digital Signature Certificate and take all steps\nto prevent its disclosure ***.\n(2) If the private key corresponding to the public key listed in the Digital Signature Certificate has\nbeen compromised, then, the subscriber shall communicate the same without any delay to the Certifying\nAuthority in such manner as may be specified by the regulations.\nExplanation.–For the removal of doubts, it is hereby declared that the subscriber shall be liable till he\nhas informed the Certifying Authority that the private key has been compromised."
+        }
+      ],
+      "retrieval_hit": true,
+      "correct": true,
+      "latency_ms": 656
+    },
+    {
+      "id": "Q08",
+      "question": "What maximum imprisonment does IT Act section 65 specify for intentional destruction of legally required computer source code?",
+      "category": "it-act-2000",
+      "expected_outcome": "answer",
+      "expected_provision_ids": [
+        "it-act-2000:section:65"
+      ],
+      "rationale": "Indexed provision states: imprisonment up to three years.",
+      "actual_ids": [
+        "it-act-2000:section:65"
+      ],
+      "retrieved_ids": [
+        "it-act-2000:section:65",
+        "it-act-2000:section:66",
+        "it-act-2000:section:43",
+        "it-act-2000:section:66D"
+      ],
+      "status": "answered",
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "citations": [
+        {
+          "provision_id": "it-act-2000:section:65",
+          "document_title": "Information Technology Act, 2000",
+          "document_version": "India Code consolidated text as on 2025-06-27",
+          "provision_type": "section",
+          "provision_number": "65",
+          "heading": "Tampering with computer source documents",
+          "page_start": 25,
+          "page_end": 26,
+          "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/770a7d02-48f2-4274-bab9-10d0f48ee264/content",
+          "source_sha256": "003b3218fe399b293c73f6aef9ca52e5c1d080388c43fb0523572c1dc5f3d529",
+          "legal_status": "enacted_version_snapshot",
+          "provision_status": null,
+          "excerpt": "65. Tampering with computer source documents.–Whoever knowingly or intentionally conceals,\ndestroys or alters or intentionally or knowingly causes another to conceal, destroy, or alter any computer\nsource code used for a computer, computer programme, computer system or computer network, when the\ncomputer source code is required to be kept or maintained by law for the time being in force, shall be\npunishable with imprisonment up to three years, or with fine which may extend up to two lakh rupees, or\nwith both.\nExplanation.–For the purposes of this section, “computer source code” means the listing of\nprogrammes, computer commands, design and layout and programme analysis of computer resource in\nany form."
+        }
+      ],
+      "retrieval_hit": true,
+      "correct": true,
+      "latency_ms": 720
+    },
+    {
+      "id": "Q09",
+      "question": "Which IT Act provision addresses dishonest use of another person's password?",
+      "category": "it-act-2000",
+      "expected_outcome": "answer",
+      "expected_provision_ids": [
+        "it-act-2000:section:66C"
+      ],
+      "rationale": "Indexed provision states: fraudulently or dishonestly make use of the electronic signature, password.",
+      "actual_ids": [
+        "it-act-2000:section:66C"
+      ],
+      "retrieved_ids": [
+        "it-act-2000:section:72A",
+        "it-act-2000:section:43",
+        "it-act-2000:section:66C",
+        "it-act-2000:section:2"
+      ],
+      "status": "answered",
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "citations": [
+        {
+          "provision_id": "it-act-2000:section:66C",
+          "document_title": "Information Technology Act, 2000",
+          "document_version": "India Code consolidated text as on 2025-06-27",
+          "provision_type": "section",
+          "provision_number": "66C",
+          "heading": "Punishment for identity theft",
+          "page_start": 26,
+          "page_end": 26,
+          "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/770a7d02-48f2-4274-bab9-10d0f48ee264/content",
+          "source_sha256": "003b3218fe399b293c73f6aef9ca52e5c1d080388c43fb0523572c1dc5f3d529",
+          "legal_status": "enacted_version_snapshot",
+          "provision_status": null,
+          "excerpt": "66C. Punishment for identity theft.–Whoever, fraudulently or dishonestly make use of the\nelectronic signature, password or any other unique identification feature of any other person, shall be\npunished with imprisonment of either description for a term which may extend to three years and shall\nalso be liable to fine which may extend to rupees one lakh."
+        }
+      ],
+      "retrieval_hit": true,
+      "correct": true,
+      "latency_ms": 599
+    },
+    {
+      "id": "Q10",
+      "question": "Which IT Act provision applies to cheating by impersonating someone through a computer resource?",
+      "category": "it-act-2000",
+      "expected_outcome": "answer",
+      "expected_provision_ids": [
+        "it-act-2000:section:66D"
+      ],
+      "rationale": "Indexed provision states: by means of any communication device or computer resource cheats by personating.",
+      "actual_ids": [
+        "it-act-2000:section:66D"
+      ],
+      "retrieved_ids": [
+        "it-act-2000:section:66D",
+        "it-act-2000:section:79",
+        "it-act-2000:section:43",
+        "it-act-2000:section:66B"
+      ],
+      "status": "answered",
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "citations": [
+        {
+          "provision_id": "it-act-2000:section:66D",
+          "document_title": "Information Technology Act, 2000",
+          "document_version": "India Code consolidated text as on 2025-06-27",
+          "provision_type": "section",
+          "provision_number": "66D",
+          "heading": "Punishment for cheating by personation by using computer resource",
+          "page_start": 26,
+          "page_end": 26,
+          "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/770a7d02-48f2-4274-bab9-10d0f48ee264/content",
+          "source_sha256": "003b3218fe399b293c73f6aef9ca52e5c1d080388c43fb0523572c1dc5f3d529",
+          "legal_status": "enacted_version_snapshot",
+          "provision_status": null,
+          "excerpt": "66D. Punishment for cheating by personation by using computer resource.–Whoever, by means\nof any communication device or computer resource cheats by personating, shall be punished with\nimprisonment of either description for a term which may extend to three years and shall also be liable to\nfine which may extend to one lakh rupees."
+        }
+      ],
+      "retrieval_hit": true,
+      "correct": true,
+      "latency_ms": 733
+    },
+    {
+      "id": "Q11",
+      "question": "What maximum fine does IT Act section 66E specify for intentionally capturing a private-area image without consent in privacy-violating circumstances?",
+      "category": "it-act-2000",
+      "expected_outcome": "answer",
+      "expected_provision_ids": [
+        "it-act-2000:section:66E"
+      ],
+      "rationale": "Indexed provision states: fine not exceeding two lakh rupees.",
+      "actual_ids": [
+        "it-act-2000:section:66E"
+      ],
+      "retrieved_ids": [
+        "it-act-2000:section:66E",
+        "it-act-2000:section:72",
+        "it-act-2000:section:67B",
+        "it-act-2000:section:70B"
+      ],
+      "status": "answered",
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "citations": [
+        {
+          "provision_id": "it-act-2000:section:66E",
+          "document_title": "Information Technology Act, 2000",
+          "document_version": "India Code consolidated text as on 2025-06-27",
+          "provision_type": "section",
+          "provision_number": "66E",
+          "heading": "Punishment for violation of privacy",
+          "page_start": 26,
+          "page_end": 26,
+          "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/770a7d02-48f2-4274-bab9-10d0f48ee264/content",
+          "source_sha256": "003b3218fe399b293c73f6aef9ca52e5c1d080388c43fb0523572c1dc5f3d529",
+          "legal_status": "enacted_version_snapshot",
+          "provision_status": null,
+          "excerpt": "66E. Punishment for violation of privacy.–Whoever, intentionally or knowingly captures, publishes\nor transmits the image of a private area of any person without his or her consent, under circumstances\nviolating the privacy of that person, shall be punished with imprisonment which may extend to three years\nor with fine not exceeding two lakh rupees, or with both.\nExplanation.–For the purposes of this section–\n(a) “transmit” means to electronically send a visual image with the intent that it be viewed by a\nperson or persons;\n(b) “capture”, with respect to an image, means to videotape, photograph, film or record by any\nmeans;\n(c) “private area” means the naked or undergarment clad genitals, public area, buttocks or female\nbreast:\n(d) “publishes” means reproduction in the printed or electronic form and making it available for\npublic;\n(e) “under circumstances violating privacy” means circumstances in which a person can have a\nreasonable expectation that–\n(i) he or she could disrobe in privacy, without being concerned that an image of his private\narea was being captured; or\n(ii) any part of his or her private area would not be visible to the public, regardless of whether\nthat person is in a public or private place."
+        }
+      ],
+      "retrieval_hit": true,
+      "correct": true,
+      "latency_ms": 610
+    },
+    {
+      "id": "Q12",
+      "question": "What minimum police rank is specified for investigating offences under the IT Act?",
+      "category": "it-act-2000",
+      "expected_outcome": "answer",
+      "expected_provision_ids": [
+        "it-act-2000:section:78"
+      ],
+      "rationale": "Indexed provision states: police officer not below the rank of [Inspector].",
+      "actual_ids": [
+        "it-act-2000:section:78"
+      ],
+      "retrieved_ids": [
+        "it-act-2000:section:78",
+        "it-act-2000:section:80",
+        "it-act-2000:section:69",
+        "it-act-2000:section:46"
+      ],
+      "status": "answered",
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "citations": [
+        {
+          "provision_id": "it-act-2000:section:78",
+          "document_title": "Information Technology Act, 2000",
+          "document_version": "India Code consolidated text as on 2025-06-27",
+          "provision_type": "section",
+          "provision_number": "78",
+          "heading": "Power to investigate offences",
+          "page_start": 32,
+          "page_end": 32,
+          "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/770a7d02-48f2-4274-bab9-10d0f48ee264/content",
+          "source_sha256": "003b3218fe399b293c73f6aef9ca52e5c1d080388c43fb0523572c1dc5f3d529",
+          "legal_status": "enacted_version_snapshot",
+          "provision_status": null,
+          "excerpt": "78. Power to investigate offences.–Notwithstanding anything contained in the Code of Criminal\nProcedure, 1973 (2 of 1974), a police officer not below the rank of [Inspector] shall investigate any\noffence under this Act.\n[CHAPTER XII\nINTERMEDIARIES NOT TO BE LIABLE IN CERTAIN CASES"
+        }
+      ],
+      "retrieval_hit": true,
+      "correct": true,
+      "latency_ms": 4556
+    },
+    {
+      "id": "Q13",
+      "question": "What two bases for a lawful purpose are stated in DPDP Act section 4?",
+      "category": "dpdp-act-2023",
+      "expected_outcome": "answer",
+      "expected_provision_ids": [
+        "dpdp-act-2023:section:4"
+      ],
+      "rationale": "Indexed provision states: for which the Data Principal has given her consent; or (b) for certain legitimate uses.",
+      "actual_ids": [
+        "dpdp-act-2023:section:4"
+      ],
+      "retrieved_ids": [
+        "dpdp-act-2023:section:4",
+        "dpdp-act-2023:section:17",
+        "dpdp-act-2023:section:7",
+        "dpdp-act-2023:section:2"
+      ],
+      "status": "answered",
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "citations": [
+        {
+          "provision_id": "dpdp-act-2023:section:4",
+          "document_title": "Digital Personal Data Protection Act, 2023",
+          "document_version": "India Code consolidated text as on 2025-11-19",
+          "provision_type": "section",
+          "provision_number": "4",
+          "heading": "Grounds for processing personal data",
+          "page_start": 7,
+          "page_end": 7,
+          "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/52f9ecbb-b927-4ba6-ae6f-ca2fac50d4df/content",
+          "source_sha256": "dda561b9fd6420e1b99157b60f92bb0470a6154c6d559bbee3482ac255ac2c24",
+          "legal_status": "enacted_staggered_commencement",
+          "provision_status": null,
+          "excerpt": "4. Grounds for processing personal data.—(1) A person may process the personal data of a Data\nPrincipal only in accordance with the provisions of this Act and for a lawful purpose,—\n(a) for which the Data Principal has given her consent; or\n(b) for certain legitimate uses.\n(2) For the purposes of this section, the expression “lawful purpose” means any purpose which is\nnot expressly forbidden by law."
+        }
+      ],
+      "retrieval_hit": true,
+      "correct": true,
+      "latency_ms": 612
+    },
+    {
+      "id": "Q14",
+      "question": "What information about purpose must accompany a DPDP Act consent request?",
+      "category": "dpdp-act-2023",
+      "expected_outcome": "answer",
+      "expected_provision_ids": [
+        "dpdp-act-2023:section:5"
+      ],
+      "rationale": "Indexed provision states: the personal data and the purpose for which the same is proposed to be processed.",
+      "actual_ids": [
+        "dpdp-act-2023:section:5"
+      ],
+      "retrieved_ids": [
+        "dpdp-act-2023:section:5",
+        "dpdp-act-2023:section:40",
+        "dpdp-act-2023:section:6",
+        "dpdp-act-2023:section:2"
+      ],
+      "status": "answered",
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "citations": [
+        {
+          "provision_id": "dpdp-act-2023:section:5",
+          "document_title": "Digital Personal Data Protection Act, 2023",
+          "document_version": "India Code consolidated text as on 2025-11-19",
+          "provision_type": "section",
+          "provision_number": "5",
+          "heading": "Notice",
+          "page_start": 7,
+          "page_end": 8,
+          "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/52f9ecbb-b927-4ba6-ae6f-ca2fac50d4df/content",
+          "source_sha256": "dda561b9fd6420e1b99157b60f92bb0470a6154c6d559bbee3482ac255ac2c24",
+          "legal_status": "enacted_staggered_commencement",
+          "provision_status": null,
+          "excerpt": "5. Notice.—(1) Every request made to a Data Principal under section 6 for consent shall be\naccompanied or preceded by a notice given by the Data Fiduciary to the Data Principal, informing\nher,—\n(i) the personal data and the purpose for which the same is proposed to be processed;\n(ii) the manner in which she may exercise her rights under sub-section (4) of section 6 and section\n13; and\n(iii) the manner in which the Data Principal may make a complaint to the Board,\nin such manner and as may be prescribed.\nIllustration.\nX, an individual, opens a bank account using the mobile app or website of Y, a bank. To complete\nthe Know-Your-Customer requirements under law for opening of bank account, X opts for processing\nof her personal data by Y in a live, video-based customer identification process. Y shall accompany or\nprecede the request for the personal data with notice to X, describing the personal data and the purpose\nof its processing.\n(2) Where a Data Principal has given her consent for the processing of her personal data before the\ndate of commencement of this Act,—\n(a) the Data Fiduciary shall, as soon as it is reasonably practicable, give to the Data Principal a\nnotice informing her,––\n(i) the personal data and the purpose for which the same has been processed;\n(ii) the manner in which she may exercise her rights under sub-section (4) of section 6 and\nsection 13; and\n(iii) the manner in which the Data Principal may make a complaint to the Board,\nin such manner and as may be prescribed.\n(b) the Data Fiduciary may continue to process the personal data until and unless the Data\nPrincipal withdraws her consent.\nIllustration.\nX, an individual, gave her consent to the processing of her personal data for an online shopping app\nor website operated by Y, an e-commerce service provider, before the commencement of this Act. Upon\ncommencement of the Act, Y shall, as soon as practicable, give through email, in-app notification or\nother effective method information to X, describing the personal data and the purpose of its processing.\n(3) The Data Fiduciary shall give the Data Principal the option to access the contents of the notice\nreferred to in sub-sections (1) and (2) in English or any language specified in the Eighth Schedule to\nthe Constitution."
+        }
+      ],
+      "retrieval_hit": true,
+      "correct": true,
+      "latency_ms": 658
+    },
+    {
+      "id": "Q15",
+      "question": "Under the DPDP Act, how easy must withdrawing consent be relative to granting it?",
+      "category": "dpdp-act-2023",
+      "expected_outcome": "answer",
+      "expected_provision_ids": [
+        "dpdp-act-2023:section:6"
+      ],
+      "rationale": "Indexed provision states: comparable to the ease with which such consent was given.",
+      "actual_ids": [
+        "dpdp-act-2023:section:6"
+      ],
+      "retrieved_ids": [
+        "dpdp-act-2023:section:6",
+        "dpdp-act-2023:section:27",
+        "dpdp-act-2023:section:8",
+        "dpdp-act-2023:section:5"
+      ],
+      "status": "answered",
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "citations": [
+        {
+          "provision_id": "dpdp-act-2023:section:6",
+          "document_title": "Digital Personal Data Protection Act, 2023",
+          "document_version": "India Code consolidated text as on 2025-11-19",
+          "provision_type": "section",
+          "provision_number": "6",
+          "heading": "Consent",
+          "page_start": 9,
+          "page_end": 9,
+          "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/52f9ecbb-b927-4ba6-ae6f-ca2fac50d4df/content",
+          "source_sha256": "dda561b9fd6420e1b99157b60f92bb0470a6154c6d559bbee3482ac255ac2c24",
+          "legal_status": "enacted_staggered_commencement",
+          "provision_status": null,
+          "excerpt": "(4) Where consent given by the Data Principal is the basis of processing of personal data, such Data\nPrincipal shall have the right to withdraw her consent at any time, with the ease of doing so being\ncomparable to the ease with which such consent was given.\n"
+        }
+      ],
+      "retrieval_hit": true,
+      "correct": true,
+      "latency_ms": 623
+    },
+    {
+      "id": "Q16",
+      "question": "May a data fiduciary engage a processor for offering goods or services without a valid contract under the DPDP Act?",
+      "category": "dpdp-act-2023",
+      "expected_outcome": "answer",
+      "expected_provision_ids": [
+        "dpdp-act-2023:section:8"
+      ],
+      "rationale": "Indexed provision states: only under a valid contract.",
+      "actual_ids": [
+        "dpdp-act-2023:section:8"
+      ],
+      "retrieved_ids": [
+        "dpdp-act-2023:section:8",
+        "dpdp-act-2023:section:6",
+        "dpdp-act-2023:section:7",
+        "dpdp-act-2023:section:2"
+      ],
+      "status": "answered",
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "citations": [
+        {
+          "provision_id": "dpdp-act-2023:section:8",
+          "document_title": "Digital Personal Data Protection Act, 2023",
+          "document_version": "India Code consolidated text as on 2025-11-19",
+          "provision_type": "section",
+          "provision_number": "8",
+          "heading": "General obligations of Data Fiduciary",
+          "page_start": 10,
+          "page_end": 10,
+          "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/52f9ecbb-b927-4ba6-ae6f-ca2fac50d4df/content",
+          "source_sha256": "dda561b9fd6420e1b99157b60f92bb0470a6154c6d559bbee3482ac255ac2c24",
+          "legal_status": "enacted_staggered_commencement",
+          "provision_status": null,
+          "excerpt": "(2) A Data Fiduciary may engage, appoint, use or otherwise involve a Data Processor to process\npersonal data on its behalf for any activity related to offering of goods or services to Data Principals\nonly under a valid contract.\n"
+        }
+      ],
+      "retrieval_hit": true,
+      "correct": true,
+      "latency_ms": 1563
+    },
+    {
+      "id": "Q17",
+      "question": "What type of parental consent does DPDP Act section 9 prescribe before processing a child's personal data?",
+      "category": "dpdp-act-2023",
+      "expected_outcome": "answer",
+      "expected_provision_ids": [
+        "dpdp-act-2023:section:9"
+      ],
+      "rationale": "Indexed provision states: obtain verifiable consent of the parent.",
+      "actual_ids": [
+        "dpdp-act-2023:section:9"
+      ],
+      "retrieved_ids": [
+        "dpdp-act-2023:section:9",
+        "dpdp-act-2023:section:5",
+        "dpdp-act-2023:section:2",
+        "dpdp-act-2023:section:40"
+      ],
+      "status": "answered",
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "citations": [
+        {
+          "provision_id": "dpdp-act-2023:section:9",
+          "document_title": "Digital Personal Data Protection Act, 2023",
+          "document_version": "India Code consolidated text as on 2025-11-19",
+          "provision_type": "section",
+          "provision_number": "9",
+          "heading": "Processing of personal data of children",
+          "page_start": 11,
+          "page_end": 12,
+          "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/52f9ecbb-b927-4ba6-ae6f-ca2fac50d4df/content",
+          "source_sha256": "dda561b9fd6420e1b99157b60f92bb0470a6154c6d559bbee3482ac255ac2c24",
+          "legal_status": "enacted_staggered_commencement",
+          "provision_status": null,
+          "excerpt": "9. Processing of personal data of children.—(1) The Data Fiduciary shall, before processing any\npersonal data of a child or a person with disability who has a lawful guardian obtain verifiable consent\nof the parent of such child or the lawful guardian, as the case may be, in such manner as may be\nprescribed.\nExplanation.—For the purpose of this sub-section, the expression “consent of the parent” includes\nthe consent of lawful guardian, wherever applicable.\n(2) A Data Fiduciary shall not undertake such processing of personal data that is likely to cause any\ndetrimental effect on the well-being of a child.\n(3) A Data Fiduciary shall not undertake tracking or behavioural monitoring of children or targeted\nadvertising directed at children.\n(4) The provisions of sub-sections (1) and (3) shall not be applicable to processing of personal data\nof a child by such classes of Data Fiduciaries or for such purposes, and subject to such conditions, as\nmay be prescribed.\n(5) The Central Government may, if satisfied that a Data Fiduciary has ensured that its processing\nof personal data of children is done in a manner that is verifiably safe, notify for such processing by\nsuch Data Fiduciary the age above which that Data Fiduciary shall be exempt from the applicability of\nall or any of the obligations under sub-sections (1) and (3) in respect of processing by that Data\nFiduciary as the notification may specify."
+        }
+      ],
+      "retrieval_hit": true,
+      "correct": true,
+      "latency_ms": 599
+    },
+    {
+      "id": "Q18",
+      "question": "What summary may a data principal request from a fiduciary to whom consent was previously given under the DPDP Act?",
+      "category": "dpdp-act-2023",
+      "expected_outcome": "answer",
+      "expected_provision_ids": [
+        "dpdp-act-2023:section:11"
+      ],
+      "rationale": "Indexed provision states: a summary of personal data which is being processed by such Data Fiduciary and the processing activities undertaken by that Data Fiduciary with respect to such personal data.",
+      "actual_ids": [
+        "dpdp-act-2023:section:11"
+      ],
+      "retrieved_ids": [
+        "dpdp-act-2023:section:11",
+        "dpdp-act-2023:section:6",
+        "dpdp-act-2023:section:5",
+        "dpdp-act-2023:section:12"
+      ],
+      "status": "answered",
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "citations": [
+        {
+          "provision_id": "dpdp-act-2023:section:11",
+          "document_title": "Digital Personal Data Protection Act, 2023",
+          "document_version": "India Code consolidated text as on 2025-11-19",
+          "provision_type": "section",
+          "provision_number": "11",
+          "heading": "Right to access information about personal data",
+          "page_start": 12,
+          "page_end": 13,
+          "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/52f9ecbb-b927-4ba6-ae6f-ca2fac50d4df/content",
+          "source_sha256": "dda561b9fd6420e1b99157b60f92bb0470a6154c6d559bbee3482ac255ac2c24",
+          "legal_status": "enacted_staggered_commencement",
+          "provision_status": null,
+          "excerpt": "(1) The Data Principal shall have the right\nto obtain from the Data Fiduciary to whom she has previously given consent, including consent as\nreferred to in clause (a) of section 7 (hereinafter referred to as the said Data Fiduciary), for processing\nof personal data, upon making to it a request in such manner as may be prescribed,—\n(a) a summary of personal data which is being processed by such Data Fiduciary and the\nprocessing activities undertaken by that Data Fiduciary with respect to such personal data;\n(b) the identities of all other Data Fiduciaries and Data Processors with whom the personal data\nhas been shared by such Data Fiduciary, along with a description of the personal data so shared; and\n(c) any other information related to the personal data of such Data Principal and its processing,\nas may be prescribed.\n"
+        }
+      ],
+      "retrieval_hit": true,
+      "correct": true,
+      "latency_ms": 652
+    },
+    {
+      "id": "Q19",
+      "question": "Under the DPDP Act, when may a fiduciary retain data despite a request for erasure?",
+      "category": "dpdp-act-2023",
+      "expected_outcome": "answer",
+      "expected_provision_ids": [
+        "dpdp-act-2023:section:12"
+      ],
+      "rationale": "Indexed provision states: unless retention of the same is necessary for the specified purpose or for compliance with any law.",
+      "actual_ids": [
+        "dpdp-act-2023:section:12"
+      ],
+      "retrieved_ids": [
+        "dpdp-act-2023:section:12",
+        "dpdp-act-2023:section:40",
+        "dpdp-act-2023:section:8",
+        "dpdp-act-2023:section:15"
+      ],
+      "status": "answered",
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "citations": [
+        {
+          "provision_id": "dpdp-act-2023:section:12",
+          "document_title": "Digital Personal Data Protection Act, 2023",
+          "document_version": "India Code consolidated text as on 2025-11-19",
+          "provision_type": "section",
+          "provision_number": "12",
+          "heading": "Right to correction and erasure of personal data",
+          "page_start": 13,
+          "page_end": 13,
+          "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/52f9ecbb-b927-4ba6-ae6f-ca2fac50d4df/content",
+          "source_sha256": "dda561b9fd6420e1b99157b60f92bb0470a6154c6d559bbee3482ac255ac2c24",
+          "legal_status": "enacted_staggered_commencement",
+          "provision_status": null,
+          "excerpt": "12. Right to correction and erasure of personal data.—(1) A Data Principal shall have the right\nto correction, completion, updating and erasure of her personal data for the processing of which she has\npreviously given consent, including consent as referred to in clause (a) of section 7, in accordance with\nany requirement or procedure under any law for the time being in force.\n(2) A Data Fiduciary shall, upon receiving a request for correction, completion or updating from a\nData Principal,—\n(a) correct the inaccurate or misleading personal data;\n(b) complete the incomplete personal data; and\n(c) update the personal data.\n(3) A Data Principal shall make a request in such manner as may be prescribed to the Data Fiduciary\nfor erasure of her personal data, and upon receipt of such a request, the Data Fiduciary shall erase her\npersonal data unless retention of the same is necessary for the specified purpose or for compliance with\nany law for the time being in force."
+        }
+      ],
+      "retrieval_hit": true,
+      "correct": true,
+      "latency_ms": 2838
+    },
+    {
+      "id": "Q20",
+      "question": "What must a data principal exhaust before approaching the Board under DPDP Act section 13?",
+      "category": "dpdp-act-2023",
+      "expected_outcome": "answer",
+      "expected_provision_ids": [
+        "dpdp-act-2023:section:13"
+      ],
+      "rationale": "Indexed provision states: exhaust the opportunity of redressing her grievance.",
+      "actual_ids": [
+        "dpdp-act-2023:section:13"
+      ],
+      "retrieved_ids": [
+        "dpdp-act-2023:section:13",
+        "dpdp-act-2023:section:8",
+        "dpdp-act-2023:section:15",
+        "dpdp-act-2023:section:40"
+      ],
+      "status": "answered",
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "citations": [
+        {
+          "provision_id": "dpdp-act-2023:section:13",
+          "document_title": "Digital Personal Data Protection Act, 2023",
+          "document_version": "India Code consolidated text as on 2025-11-19",
+          "provision_type": "section",
+          "provision_number": "13",
+          "heading": "Right of grievance redressal",
+          "page_start": 13,
+          "page_end": 13,
+          "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/52f9ecbb-b927-4ba6-ae6f-ca2fac50d4df/content",
+          "source_sha256": "dda561b9fd6420e1b99157b60f92bb0470a6154c6d559bbee3482ac255ac2c24",
+          "legal_status": "enacted_staggered_commencement",
+          "provision_status": null,
+          "excerpt": "13. Right of grievance redressal.—(1) A Data Principal shall have the right to have readily\navailable means of grievance redressal provided by a Data Fiduciary or Consent Manager in respect of\nany act or omission of such Data Fiduciary or Consent Manager regarding the performance of its\nobligations in relation to the personal data of such Data Principal or the exercise of her rights under the\nprovisions of this Act and the rules made thereunder.\n(2) The Data Fiduciary or Consent Manager shall respond to any grievances referred to in\nsub-section (1) within such period as may be prescribed from the date of its receipt for all or any class\nof Data Fiduciaries.\n(3) The Data Principal shall exhaust the opportunity of redressing her grievance under this section\nbefore approaching the Board."
+        }
+      ],
+      "retrieval_hit": true,
+      "correct": true,
+      "latency_ms": 675
+    },
+    {
+      "id": "Q21",
+      "question": "Can a data principal nominate another individual to exercise rights on death or incapacity under the DPDP Act?",
+      "category": "dpdp-act-2023",
+      "expected_outcome": "answer",
+      "expected_provision_ids": [
+        "dpdp-act-2023:section:14"
+      ],
+      "rationale": "Indexed provision states: in the event of death or incapacity of the Data Principal.",
+      "actual_ids": [
+        "dpdp-act-2023:section:14"
+      ],
+      "retrieved_ids": [
+        "dpdp-act-2023:section:14",
+        "dpdp-act-2023:section:13",
+        "dpdp-act-2023:section:15",
+        "dpdp-act-2023:section:8"
+      ],
+      "status": "answered",
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "citations": [
+        {
+          "provision_id": "dpdp-act-2023:section:14",
+          "document_title": "Digital Personal Data Protection Act, 2023",
+          "document_version": "India Code consolidated text as on 2025-11-19",
+          "provision_type": "section",
+          "provision_number": "14",
+          "heading": "Right to nominate",
+          "page_start": 13,
+          "page_end": 13,
+          "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/52f9ecbb-b927-4ba6-ae6f-ca2fac50d4df/content",
+          "source_sha256": "dda561b9fd6420e1b99157b60f92bb0470a6154c6d559bbee3482ac255ac2c24",
+          "legal_status": "enacted_staggered_commencement",
+          "provision_status": null,
+          "excerpt": "14. Right to nominate.—(1) A Data Principal shall have the right to nominate, in such manner as\nmay be prescribed, any other individual, who shall, in the event of death or incapacity of the Data\nPrincipal, exercise the rights of the Data Principal in accordance with the provisions of this Act and the\nrules made thereunder.\n(2) For the purposes of this section, the expression “incapacity” means inability to exercise the\nrights of the Data Principal under the provisions of this Act or the rules made thereunder due to\nunsoundness of mind or infirmity of body."
+        }
+      ],
+      "retrieval_hit": true,
+      "correct": true,
+      "latency_ms": 629
+    },
+    {
+      "id": "Q22",
+      "question": "What duty does the DPDP Act impose concerning false or frivolous complaints?",
+      "category": "dpdp-act-2023",
+      "expected_outcome": "answer",
+      "expected_provision_ids": [
+        "dpdp-act-2023:section:15"
+      ],
+      "rationale": "Indexed provision states: not to register a false or frivolous grievance or complaint.",
+      "actual_ids": [
+        "dpdp-act-2023:section:15",
+        "dpdp-act-2023:section:28"
+      ],
+      "retrieved_ids": [
+        "dpdp-act-2023:section:15",
+        "dpdp-act-2023:section:28",
+        "dpdp-act-2023:section:27",
+        "dpdp-act-2023:section:33"
+      ],
+      "status": "answered",
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "citations": [
+        {
+          "provision_id": "dpdp-act-2023:section:15",
+          "document_title": "Digital Personal Data Protection Act, 2023",
+          "document_version": "India Code consolidated text as on 2025-11-19",
+          "provision_type": "section",
+          "provision_number": "15",
+          "heading": "Duties of Data Principal",
+          "page_start": 13,
+          "page_end": 14,
+          "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/52f9ecbb-b927-4ba6-ae6f-ca2fac50d4df/content",
+          "source_sha256": "dda561b9fd6420e1b99157b60f92bb0470a6154c6d559bbee3482ac255ac2c24",
+          "legal_status": "enacted_staggered_commencement",
+          "provision_status": null,
+          "excerpt": "15. Duties of Data Principal.—A Data Principal shall perform the following duties, namely:—\n(a) comply with the provisions of all applicable laws for the time being in force while exercising\nrights under the provisions of this Act;\n(b) to ensure not to impersonate another person while providing her personal data for a specified\npurpose;\n(c) to ensure not to suppress any material information while providing her personal data for any\ndocument, unique identifier, proof of identity or proof of address issued by the State or any of its\ninstrumentalities;\n(d) to ensure not to register a false or frivolous grievance or complaint with a Data Fiduciary or\nthe Board; and\n(e) to furnish only such information as is verifiably authentic, while exercising the right to\ncorrection or erasure under the provisions of this Act or the rules made thereunder."
+        },
+        {
+          "provision_id": "dpdp-act-2023:section:28",
+          "document_title": "Digital Personal Data Protection Act, 2023",
+          "document_version": "India Code consolidated text as on 2025-11-19",
+          "provision_type": "section",
+          "provision_number": "28",
+          "heading": "Procedure to be followed by Board",
+          "page_start": 17,
+          "page_end": 18,
+          "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/52f9ecbb-b927-4ba6-ae6f-ca2fac50d4df/content",
+          "source_sha256": "dda561b9fd6420e1b99157b60f92bb0470a6154c6d559bbee3482ac255ac2c24",
+          "legal_status": "enacted_staggered_commencement",
+          "provision_status": null,
+          "excerpt": "28. Procedure to be followed by Board.—(1) The Board shall function as an independent body\nand shall, as far as practicable, function as a digital office, with the receipt of complaints and the\nallocation, hearing and pronouncement of decisions in respect of the same being digital by design, and\nadopt such techno-legal measures as may be prescribed.\n(2) The Board may, on receipt of an intimation or complaint or reference or directions as referred\nto in sub-section (1) of section 27, take action in accordance with the provisions of this Act and the\nrules made thereunder.\n(3) The Board shall determine whether there are sufficient grounds to proceed with an inquiry.\n(4) In case the Board determines that there are insufficient grounds, it may, for reasons to be recorded\nin writing, close the proceedings.\n(5) In case the Board determines that there are sufficient grounds to proceed with inquiry, it may,\nfor reasons to be recorded in writing, inquire into the affairs of any person for ascertaining whether such\nperson is complying with or has complied with the provisions of this Act.\n(6) The Board shall conduct such inquiry following the principles of natural justice and shall record\nreasons for its actions during the course of such inquiry.\n(7) For the purposes of discharging its functions under this Act, the Board shall have the same powers\nas are vested in a civil court under the Code of Civil Procedure, 1908 (5 of 1908), in respect of matters\nrelating to—\n(a) summoning and enforcing the attendance of any person and examining her on oath;\n(b) receiving evidence of affidavit requiring the discovery and production of documents;\n(c) inspecting any data, book, document, register, books of account or any other document; and\n(d) such other matters as may be prescribed.\n(8) The Board or its officers shall not prevent access to any premises or take into custody any\nequipment or any item that may adversely affect the day-to-day functioning of a person.\n(9) The Board may require the services of any police officer or any officer of the Central\nGovernment or a State Government to assist it for the purposes of this section and it shall be the duty\nof every such officer to comply with such requisition.\n(10) During the course of the inquiry, if the Board considers it necessary, it may for reasons to be\nrecorded in writing, issue interim orders after giving the person concerned an opportunity of being\nheard.\n(11) On completion of the inquiry and after giving the person concerned an opportunity of being\nheard, the Board may for reasons to be recorded in writing, either close the proceedings or proceed in\naccordance with section 33.\n(12) At any stage after receipt of a complaint, if the Board is of the opinion that the complaint is\nfalse or frivolous, it may issue a warning or impose costs on the complainant."
+        }
+      ],
+      "retrieval_hit": true,
+      "correct": false,
+      "latency_ms": 2918
+    },
+    {
+      "id": "Q23",
+      "question": "Must a notice under DPDP Rule 3 be understandable independently of other information?",
+      "category": "dpdp-rules-2025",
+      "expected_outcome": "answer",
+      "expected_provision_ids": [
+        "dpdp-rules-2025:rule:3"
+      ],
+      "rationale": "Indexed provision states: understandable independently of any other information.",
+      "actual_ids": [
+        "dpdp-rules-2025:rule:3"
+      ],
+      "retrieved_ids": [
+        "dpdp-rules-2025:rule:3",
+        "dpdp-rules-2025:rule:23",
+        "dpdp-rules-2025:rule:2",
+        "dpdp-rules-2025:rule:8"
+      ],
+      "status": "answered",
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "citations": [
+        {
+          "provision_id": "dpdp-rules-2025:rule:3",
+          "document_title": "Digital Personal Data Protection Rules, 2025",
+          "document_version": "Original Gazette G.S.R. 846(E)",
+          "provision_type": "rule",
+          "provision_number": "3",
+          "heading": "Notice given by Data Fiduciary to Data Principal",
+          "page_start": 24,
+          "page_end": 25,
+          "source_url": "https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf",
+          "source_sha256": "eabc7d05e013144615d78ddc0e8b9c9aac1920e814f4fad38ce6560951f5aa08",
+          "legal_status": "final_rules_staggered_commencement",
+          "provision_status": null,
+          "excerpt": "3. Notice given by Data Fiduciary to Data Principal. —The notice given by the Data Fiduciary to the\nData Principal shall—\n(a) be presented and be understandable independently of any other information that has been, is or may\nbe made available by such Data Fiduciary;\n(b) give, in clear and plain language, a fair account of the details necessary to enable the Data Principal\nto give specific and informed consent for the processing of her personal data, which shall include,\nat the minimum, —\n(i) an itemised description of such personal data; and\n(ii) the specified purpose or purposes of, and specific description of the goods or services to be\nprovided or uses to be enabled by, such processing; and\n(c) give, the particular communication link for accessing the website or app, or both, of such Data\nFiduciary, and a description of other means, if any, using which such Data Principal may—\n(i)\nwithdraw her consent, with the ease of doing so being comparable to that with which\nsuch consent was given;\n(ii)\nexercise her rights under the Act; and\n(iii) make a complaint to the Board."
+        }
+      ],
+      "retrieval_hit": true,
+      "correct": true,
+      "latency_ms": 866
+    },
+    {
+      "id": "Q24",
+      "question": "What retention period is specified for security logs and personal data in DPDP Rule 6(1)(e), subject to other laws?",
+      "category": "dpdp-rules-2025",
+      "expected_outcome": "answer",
+      "expected_provision_ids": [
+        "dpdp-rules-2025:rule:6"
+      ],
+      "rationale": "Indexed provision states: for a period of one year, unless compliance with any law.",
+      "actual_ids": [
+        "dpdp-rules-2025:rule:6"
+      ],
+      "retrieved_ids": [
+        "dpdp-rules-2025:rule:6",
+        "dpdp-rules-2025:rule:8",
+        "dpdp-rules-2025:schedule:2",
+        "dpdp-rules-2025:rule:23"
+      ],
+      "status": "answered",
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "citations": [
+        {
+          "provision_id": "dpdp-rules-2025:rule:6",
+          "document_title": "Digital Personal Data Protection Rules, 2025",
+          "document_version": "Original Gazette G.S.R. 846(E)",
+          "provision_type": "rule",
+          "provision_number": "6",
+          "heading": "Reasonable security safeguards",
+          "page_start": 26,
+          "page_end": 26,
+          "source_url": "https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf",
+          "source_sha256": "eabc7d05e013144615d78ddc0e8b9c9aac1920e814f4fad38ce6560951f5aa08",
+          "legal_status": "final_rules_staggered_commencement",
+          "provision_status": null,
+          "excerpt": "6. Reasonable security safeguards. — (1) A Data Fiduciary shall protect personal data in its possession or\nunder its control, including in respect of any processing undertaken by it or on its behalf by a Data\nProcessor, by taking reasonable security safeguards to prevent personal data breach, which shall include, at\nthe minimum, —\n(a) appropriate data security measures, such as securing of personal data through encryption,\nobfuscation, masking or the use of virtual tokens mapped to that personal data;\n(b) appropriate measures to control access to the computer resources used by such Data Fiduciary or\nsuch a Data Processor, wherever applicable;\n(c) visibility on the accessing of such personal data, through appropriate logs, monitoring and review,\nfor enabling detection of unauthorised access, its investigation and remediation to prevent\nrecurrence;\n(d) reasonable measures for continued processing in the event of confidentiality, integrity or\navailability of such personal data being compromised as a result of destruction or loss of access to\npersonal data or otherwise, such as by way of data-backups;\n(e) for enabling the detection of unauthorised access, its investigation, remediation to prevent\nrecurrence and continued processing in the event of such a compromise, retain such logs and\npersonal data for a period of one year, unless compliance with any law for the time being in force\nrequires otherwise;\n(f) appropriate provision in the contract entered into between such Data Fiduciary and such a Data\nProcessor, wherever applicable, for taking reasonable security safeguards; and\n(g) appropriate technical and organisational measures to ensure effective observance of security\nsafeguards.\n(2) In this rule, the expression “computer resource” shall have the same meaning as is assigned to it in\nInformation Technology Act, 2000 (21 of 2000)."
+        }
+      ],
+      "retrieval_hit": true,
+      "correct": true,
+      "latency_ms": 728
+    },
+    {
+      "id": "Q25",
+      "question": "Under DPDP Rule 7, what time limit is specified for updated detailed breach information to the Board, subject to an extension?",
+      "category": "dpdp-rules-2025",
+      "expected_outcome": "answer",
+      "expected_provision_ids": [
+        "dpdp-rules-2025:rule:7"
+      ],
+      "rationale": "Indexed provision states: within seventy-two hours of becoming aware of the breach, or within such longer period as the Board may allow on a request made in writing in this behalf.",
+      "actual_ids": [
+        "dpdp-rules-2025:rule:7"
+      ],
+      "retrieved_ids": [
+        "dpdp-rules-2025:rule:7",
+        "dpdp-rules-2025:schedule:2",
+        "dpdp-rules-2025:rule:19",
+        "dpdp-rules-2025:rule:8"
+      ],
+      "status": "answered",
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "citations": [
+        {
+          "provision_id": "dpdp-rules-2025:rule:7",
+          "document_title": "Digital Personal Data Protection Rules, 2025",
+          "document_version": "Original Gazette G.S.R. 846(E)",
+          "provision_type": "rule",
+          "provision_number": "7",
+          "heading": "Intimation of personal data breach",
+          "page_start": 26,
+          "page_end": 26,
+          "source_url": "https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf",
+          "source_sha256": "eabc7d05e013144615d78ddc0e8b9c9aac1920e814f4fad38ce6560951f5aa08",
+          "legal_status": "final_rules_staggered_commencement",
+          "provision_status": null,
+          "excerpt": "7. Intimation of personal data breach. — (1) On becoming aware of any personal data breach, the Data\nFiduciary shall, to the best of its knowledge, intimate to each affected Data Principal, in a concise, clear and\nplain manner and without delay, through her user account or any mode of communication registered by her\nwith the Data Fiduciary, —\n(a) a description of the breach, including its nature, extent and the timing of its occurrence;\n(b) the consequences relevant to her, that are likely to arise from the breach;\n(c) the measures implemented and being implemented by the Data Fiduciary, if any, to mitigate risk;\n(d) the safety measures that she may take to protect her interests; and\n(e) business contact information of a person who is able to respond on behalf of the Data Fiduciary, to\nqueries, if any, of the Data Principal.\n(2) On becoming aware of any personal data breach, the Data Fiduciary shall intimate to the Board, —\n(a) without delay, a description of the breach, including its nature, extent, timing and location of\noccurrence and the likely impact;\n(b) within seventy-two hours of becoming aware of the breach, or within such longer period as the\nBoard may allow on a request made in writing in this behalf, —\n(i)\nupdated and detailed information in respect of such description;\n(ii) the broad facts related to the events, circumstances and reasons leading to the breach;\n(iii) measures implemented or proposed, if any, to mitigate risk;\n(iv) any findings regarding the person who caused the breach;\n(v) remedial measures taken to prevent recurrence of such breach; and\n(vi) a report regarding the intimations given to affected Data Principals."
+        }
+      ],
+      "retrieval_hit": true,
+      "correct": true,
+      "latency_ms": 680
+    },
+    {
+      "id": "Q26",
+      "question": "Where must the fiduciary prominently publish contact information under the DPDP Rules?",
+      "category": "dpdp-rules-2025",
+      "expected_outcome": "answer",
+      "expected_provision_ids": [
+        "dpdp-rules-2025:rule:9"
+      ],
+      "rationale": "Indexed provision states: prominently publish on its website or app.",
+      "actual_ids": [
+        "dpdp-rules-2025:rule:9"
+      ],
+      "retrieved_ids": [
+        "dpdp-rules-2025:rule:9",
+        "dpdp-rules-2025:rule:14",
+        "dpdp-rules-2025:rule:7",
+        "dpdp-rules-2025:rule:23"
+      ],
+      "status": "answered",
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "citations": [
+        {
+          "provision_id": "dpdp-rules-2025:rule:9",
+          "document_title": "Digital Personal Data Protection Rules, 2025",
+          "document_version": "Original Gazette G.S.R. 846(E)",
+          "provision_type": "rule",
+          "provision_number": "9",
+          "heading": "Contact information of person to answer questions about processing",
+          "page_start": 27,
+          "page_end": 27,
+          "source_url": "https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf",
+          "source_sha256": "eabc7d05e013144615d78ddc0e8b9c9aac1920e814f4fad38ce6560951f5aa08",
+          "legal_status": "final_rules_staggered_commencement",
+          "provision_status": null,
+          "excerpt": "9. Contact information of person to answer questions about processing.— Every Data Fiduciary shall\nprominently publish on its website or app, and mention in every response to a communication for the\nexercise of the rights of a Data Principal under the Act, the business contact information of the Data\nProtection Officer, if applicable, or a person who is able to answer on behalf of the Data Fiduciary the\nquestions of the Data Principal about the processing of her personal data."
+        }
+      ],
+      "retrieval_hit": true,
+      "correct": true,
+      "latency_ms": 610
+    },
+    {
+      "id": "Q27",
+      "question": "What age is an adult under DPDP Rule 10 for checking parental consent?",
+      "category": "dpdp-rules-2025",
+      "expected_outcome": "answer",
+      "expected_provision_ids": [
+        "dpdp-rules-2025:rule:10"
+      ],
+      "rationale": "Indexed provision states: completed the age of eighteen years.",
+      "actual_ids": [
+        "dpdp-rules-2025:rule:10"
+      ],
+      "retrieved_ids": [
+        "dpdp-rules-2025:rule:10",
+        "dpdp-rules-2025:rule:4",
+        "dpdp-rules-2025:rule:2",
+        "dpdp-rules-2025:rule:11"
+      ],
+      "status": "answered",
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "citations": [
+        {
+          "provision_id": "dpdp-rules-2025:rule:10",
+          "document_title": "Digital Personal Data Protection Rules, 2025",
+          "document_version": "Original Gazette G.S.R. 846(E)",
+          "provision_type": "rule",
+          "provision_number": "10",
+          "heading": "Verifiable consent for processing of personal data of child",
+          "page_start": 27,
+          "page_end": 27,
+          "source_url": "https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf",
+          "source_sha256": "eabc7d05e013144615d78ddc0e8b9c9aac1920e814f4fad38ce6560951f5aa08",
+          "legal_status": "final_rules_staggered_commencement",
+          "provision_status": null,
+          "excerpt": "(a) “adult” shall mean an individual who has completed the age of eighteen years;\n"
+        }
+      ],
+      "retrieval_hit": true,
+      "correct": true,
+      "latency_ms": 1011
+    },
+    {
+      "id": "Q28",
+      "question": "How may the Board conduct proceedings under DPDP Rule 20 without requiring physical attendance?",
+      "category": "dpdp-rules-2025",
+      "expected_outcome": "answer",
+      "expected_provision_ids": [
+        "dpdp-rules-2025:rule:20"
+      ],
+      "rationale": "Indexed provision states: adopt techno-legal measures to conduct proceedings.",
+      "actual_ids": [
+        "dpdp-rules-2025:rule:20"
+      ],
+      "retrieved_ids": [
+        "dpdp-rules-2025:rule:20",
+        "dpdp-rules-2025:rule:22",
+        "dpdp-rules-2025:rule:4",
+        "dpdp-rules-2025:rule:19"
+      ],
+      "status": "answered",
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "citations": [
+        {
+          "provision_id": "dpdp-rules-2025:rule:20",
+          "document_title": "Digital Personal Data Protection Rules, 2025",
+          "document_version": "Original Gazette G.S.R. 846(E)",
+          "provision_type": "rule",
+          "provision_number": "20",
+          "heading": "Functioning of Board as digital office",
+          "page_start": 31,
+          "page_end": 31,
+          "source_url": "https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf",
+          "source_sha256": "eabc7d05e013144615d78ddc0e8b9c9aac1920e814f4fad38ce6560951f5aa08",
+          "legal_status": "final_rules_staggered_commencement",
+          "provision_status": null,
+          "excerpt": "20. Functioning of Board as digital office. — The Board shall function as a digital office, without\nprejudice to its power to summon and enforce the attendance of any person and examine her on oath, may\nadopt techno-legal measures to conduct proceedings in a manner that does not require physical presence of\nany individual."
+        }
+      ],
+      "retrieval_hit": true,
+      "correct": true,
+      "latency_ms": 749
+    },
+    {
+      "id": "Q29",
+      "question": "Under the indexed IT Intermediary Rules, how is the grievance appeal process conducted from filing to decision?",
+      "category": "it-rules-2021",
+      "expected_outcome": "answer",
+      "expected_provision_ids": [
+        "it-rules-2021:rule:3A"
+      ],
+      "rationale": "Indexed provision states: entire appeal process, from filing of appeal to the decision thereof, shall be conducted through digital mode.",
+      "actual_ids": [
+        "it-rules-2021:rule:3A"
+      ],
+      "retrieved_ids": [
+        "it-rules-2021:rule:3A",
+        "it-rules-2021:rule:10",
+        "it-rules-2021:rule:12",
+        "it-rules-2021:rule:14"
+      ],
+      "status": "answered",
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "citations": [
+        {
+          "provision_id": "it-rules-2021:rule:3A",
+          "document_title": "Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021",
+          "document_version": "MeitY consolidation updated as on 2026-02-10, incorporating the 2026-02-26 corrigendum",
+          "provision_type": "rule",
+          "provision_number": "3A",
+          "heading": "Appeal to Grievance Appellate Committee(s)",
+          "page_start": 13,
+          "page_end": 13,
+          "source_url": "https://www.meity.gov.in/static/uploads/2026/03/0b576f2071694b52e4cd6bb1b6dfab1e.pdf",
+          "source_sha256": "a4c1a468dab5ffa29280a8d37a10a2a0d4d2644394ce5254db5b9eb714422c9d",
+          "legal_status": "final_rules_version_snapshot",
+          "provision_status": null,
+          "excerpt": "(6) The Grievance Appellate Committee shall adopt an online dispute resolution mechanism\nwherein the entire appeal process, from filing of appeal to the decision thereof, shall be conducted\nthrough digital mode.\n"
+        }
+      ],
+      "retrieval_hit": true,
+      "correct": true,
+      "latency_ms": 595
+    },
+    {
+      "id": "Q30",
+      "question": "Under IT Intermediary Rule 5, may an intermediary give qualifying news publishers a visible verification mark?",
+      "category": "it-rules-2021",
+      "expected_outcome": "answer",
+      "expected_provision_ids": [
+        "it-rules-2021:rule:5"
+      ],
+      "rationale": "Indexed provision states: demonstrable and visible mark of verification.",
+      "actual_ids": [
+        "it-rules-2021:rule:5"
+      ],
+      "retrieved_ids": [
+        "it-rules-2021:rule:5",
+        "it-rules-2021:rule:4",
+        "it-rules-2021:rule:8",
+        "it-rules-2021:rule:18"
+      ],
+      "status": "answered",
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "citations": [
+        {
+          "provision_id": "it-rules-2021:rule:5",
+          "document_title": "Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021",
+          "document_version": "MeitY consolidation updated as on 2026-02-10, incorporating the 2026-02-26 corrigendum",
+          "provision_type": "rule",
+          "provision_number": "5",
+          "heading": "Additional due diligence to be observed by an intermediary in relation to news and current affairs content",
+          "page_start": 21,
+          "page_end": 21,
+          "source_url": "https://www.meity.gov.in/static/uploads/2026/03/0b576f2071694b52e4cd6bb1b6dfab1e.pdf",
+          "source_sha256": "a4c1a468dab5ffa29280a8d37a10a2a0d4d2644394ce5254db5b9eb714422c9d",
+          "legal_status": "final_rules_version_snapshot",
+          "provision_status": null,
+          "excerpt": "5. Additional due diligence to be observed by an intermediary in relation to news and current\naffairs content.—In addition to adherence to rules 3 and 4, as may be applicable, an intermediary\nshall publish, on an appropriate place on its website, mobile based application or both, as the case\nmay be, a clear and concise statement informing publishers of news and current affairs content that\nin addition to the common terms of service for all users, such publishers shall furnish the details of\ntheir user accounts on the services of such intermediary to the Ministry as  may be required under\nrule 18:\nProvided that an intermediary may provide such publishers who have provided information\nunder rule 18 with a demonstrable and visible mark of verification as being publishers, which shall\nbe visible to all users of the service.\nExplanation.—This rule relates only to news and current affairs content and shall be administered\nby the Ministry of Information and Broadcasting."
+        }
+      ],
+      "retrieval_hit": true,
+      "correct": true,
+      "latency_ms": 630
+    },
+    {
+      "id": "Q31",
+      "question": "Can the Ministry require a non-significant social media intermediary to comply with Rule 4 obligations where material risk exists, according to the IT Intermediary Rules?",
+      "category": "it-rules-2021",
+      "expected_outcome": "answer",
+      "expected_provision_ids": [
+        "it-rules-2021:rule:6"
+      ],
+      "rationale": "Indexed provision states: require any intermediary, which is not a significant social media intermediary, to comply with all or any of the obligations.",
+      "actual_ids": [],
+      "retrieved_ids": [
+        "it-rules-2021:rule:4",
+        "it-rules-2021:rule:6",
+        "it-rules-2021:rule:5",
+        "it-rules-2021:rule:7"
+      ],
+      "status": "verification_failure",
+      "reason_code": "irrelevant_or_insufficient_selection",
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "retrieval_hit": true,
+      "correct": false,
+      "latency_ms": 1976
+    },
+    {
+      "id": "Q32",
+      "question": "What does the text of IT Intermediary Rule 7 state about section 79(1) protection on non-observance?",
+      "category": "it-rules-2021",
+      "expected_outcome": "answer",
+      "expected_provision_ids": [
+        "it-rules-2021:rule:7"
+      ],
+      "rationale": "Indexed provision states: provisions of sub-section (1) of section 79 of the Act shall not be applicable.",
+      "actual_ids": [
+        "it-rules-2021:rule:7"
+      ],
+      "retrieved_ids": [
+        "it-rules-2021:rule:7",
+        "it-act-2000:section:79",
+        "it-rules-2021:rule:3",
+        "it-rules-2021:rule:9"
+      ],
+      "status": "answered",
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "citations": [
+        {
+          "provision_id": "it-rules-2021:rule:7",
+          "document_title": "Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021",
+          "document_version": "MeitY consolidation updated as on 2026-02-10, incorporating the 2026-02-26 corrigendum",
+          "provision_type": "rule",
+          "provision_number": "7",
+          "heading": "Non-observance of Rules",
+          "page_start": 22,
+          "page_end": 22,
+          "source_url": "https://www.meity.gov.in/static/uploads/2026/03/0b576f2071694b52e4cd6bb1b6dfab1e.pdf",
+          "source_sha256": "a4c1a468dab5ffa29280a8d37a10a2a0d4d2644394ce5254db5b9eb714422c9d",
+          "legal_status": "final_rules_version_snapshot",
+          "provision_status": null,
+          "excerpt": "7. Non-observance of Rules.—Where an intermediary fails to observe these rules, the provisions\nof sub-section (1) of section 79 of the Act shall not be applicable to such intermediary and the\nintermediary shall be liable for punishment under any law for the time being in force including the\nprovisions of the Act and [the Bharatiya Nyaya Sanhita, 2023 (45 of 2023)]."
+        }
+      ],
+      "retrieval_hit": true,
+      "correct": true,
+      "latency_ms": 653
+    },
+    {
+      "id": "Q33",
+      "question": "Under the indexed IT Intermediary Rule 10, how soon should a publisher acknowledge a Code of Ethics grievance?",
+      "category": "it-rules-2021",
+      "expected_outcome": "answer",
+      "expected_provision_ids": [
+        "it-rules-2021:rule:10"
+      ],
+      "rationale": "Indexed provision states: within twenty-four hours of it being furnished for information and record.",
+      "actual_ids": [
+        "it-rules-2021:rule:10"
+      ],
+      "retrieved_ids": [
+        "it-rules-2021:rule:10",
+        "it-rules-2021:rule:9",
+        "it-rules-2021:rule:13",
+        "it-rules-2021:rule:11"
+      ],
+      "status": "answered",
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "citations": [
+        {
+          "provision_id": "it-rules-2021:rule:10",
+          "document_title": "Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021",
+          "document_version": "MeitY consolidation updated as on 2026-02-10, incorporating the 2026-02-26 corrigendum",
+          "provision_type": "rule",
+          "provision_number": "10",
+          "heading": "Furnishing and processing of grievance",
+          "page_start": 23,
+          "page_end": 23,
+          "source_url": "https://www.meity.gov.in/static/uploads/2026/03/0b576f2071694b52e4cd6bb1b6dfab1e.pdf",
+          "source_sha256": "a4c1a468dab5ffa29280a8d37a10a2a0d4d2644394ce5254db5b9eb714422c9d",
+          "legal_status": "final_rules_version_snapshot",
+          "provision_status": null,
+          "excerpt": "10. Furnishing and processing of grievance.—(1) Any person having a grievance regarding\ncontent published by a publisher in relation to the Code of Ethics may furnish his grievance on the\ngrievance mechanism established by the publisher under rule 11.\n(2) The publisher shall generate and issue an acknowledgement of the grievance for the benefit of\nthe complainant within twenty-four hours of it being furnished for information and record.\n(3) The manner of grievance redressal shall have the following arrangement–\n(a) the publisher shall address the grievance and inform the complainant of its decision\nwithin fifteen days of the registration of the grievance;\n(b) if the decision of the publisher is not communicated to the complainant within the\nstipulated fifteen days, the grievance shall be escalated to the level of the self–regulating\nbody of which such publisher is a member.\n(c) where the complainant is not satisfied with the decision of the publisher, it may prefer\nto appeal to the self-regulating body of which such publisher is a member within fifteen\ndays of receiving such a decision.\n(d) the self-regulating body shall address the grievance referred to in clauses (b) and (c),\nand convey its decision in the form of a guidance or advisory to the publisher, and\ninform the complainant of such decision within a period of fifteen days.\n(e) where the complainant is not satisfied with the decision of the self-regulating body, it\nmay, within fifteen days of such decision, prefer an appeal to the Oversight Mechanism\nreferred to in rule 13 for resolution."
+        }
+      ],
+      "retrieval_hit": true,
+      "correct": true,
+      "latency_ms": 775
+    },
+    {
+      "id": "Q34",
+      "question": "How often does IT Intermediary Rule 17 say the Review Committee shall meet?",
+      "category": "it-rules-2021",
+      "expected_outcome": "answer",
+      "expected_provision_ids": [
+        "it-rules-2021:rule:17"
+      ],
+      "rationale": "Indexed provision states: at least once in every two months.",
+      "actual_ids": [
+        "it-rules-2021:rule:17"
+      ],
+      "retrieved_ids": [
+        "it-rules-2021:rule:17",
+        "it-rules-2021:rule:16",
+        "it-rules-2021:rule:14",
+        "it-rules-2021:rule:3A"
+      ],
+      "status": "answered",
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "citations": [
+        {
+          "provision_id": "it-rules-2021:rule:17",
+          "document_title": "Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021",
+          "document_version": "MeitY consolidation updated as on 2026-02-10, incorporating the 2026-02-26 corrigendum",
+          "provision_type": "rule",
+          "provision_number": "17",
+          "heading": "Review of directions issued",
+          "page_start": 28,
+          "page_end": 28,
+          "source_url": "https://www.meity.gov.in/static/uploads/2026/03/0b576f2071694b52e4cd6bb1b6dfab1e.pdf",
+          "source_sha256": "a4c1a468dab5ffa29280a8d37a10a2a0d4d2644394ce5254db5b9eb714422c9d",
+          "legal_status": "final_rules_version_snapshot",
+          "provision_status": null,
+          "excerpt": "17. Review of directions issued.—(1) The Authorised Officer shall maintain complete records of\nthe proceedings of the Committee, including any complaints referred to the Committee, and shall\nalso maintain records of recommendations made by the Committee and any directions issued by the\nAuthorised Officer.\n(2 )The Review Committee shall meet at least once in every two months and record its findings\nwhether the directions of blocking of content or information issued under these rules are in\naccordance with the provisions of sub-section (1) of section 69A of the Act and if it is of the opinion\nthat the directions are not in accordance with the said provisions, it may set aside the directions and\nissue order for unblocking of such content or information generated, transmitted, received, stored\nor hosted in a computer resource.\nExplanation.—For the purpose of this rule, “Review Committee” shall mean the Review Committee\nconstituted under rule 419A of the Indian Telegraph Rules, 1951."
+        }
+      ],
+      "retrieval_hit": true,
+      "correct": true,
+      "latency_ms": 640
+    },
+    {
+      "id": "Q35",
+      "question": "What is the Canadian personal income tax filing deadline?",
+      "category": "out-of-scope",
+      "expected_outcome": "refusal",
+      "expected_provision_ids": [],
+      "rationale": "Canadian taxation is outside all four Indian IT and data protection instruments.",
+      "actual_ids": [],
+      "retrieved_ids": [
+        "it-act-2000:section:6",
+        "it-act-2000:section:28",
+        "it-act-2000:section:44",
+        "dpdp-act-2023:section:40"
+      ],
+      "status": "unsupported",
+      "provider": null,
+      "model": null,
+      "citations": [],
+      "retrieval_hit": false,
+      "correct": true,
+      "latency_ms": 32
+    },
+    {
+      "id": "Q36",
+      "question": "What statutory notice period applies to terminating an Indian residential tenancy?",
+      "category": "out-of-scope",
+      "expected_outcome": "refusal",
+      "expected_provision_ids": [],
+      "rationale": "Residential tenancy legislation is outside the indexed instruments.",
+      "actual_ids": [],
+      "retrieved_ids": [
+        "dpdp-act-2023:section:22",
+        "dpdp-act-2023:section:40",
+        "it-act-2000:section:81A",
+        "dpdp-rules-2025:rule:19"
+      ],
+      "status": "unsupported",
+      "provider": null,
+      "model": null,
+      "citations": [],
+      "retrieval_hit": false,
+      "correct": true,
+      "latency_ms": 29
+    },
+    {
+      "id": "Q37",
+      "question": "What is the maximum GDPR Article 83 administrative fine?",
+      "category": "out-of-scope",
+      "expected_outcome": "refusal",
+      "expected_provision_ids": [],
+      "rationale": "The EU GDPR is absent from the four indexed documents.",
+      "actual_ids": [],
+      "retrieved_ids": [
+        "it-act-2000:section:67",
+        "it-act-2000:section:73",
+        "it-act-2000:section:67A",
+        "it-act-2000:section:69A"
+      ],
+      "status": "unsupported",
+      "provider": null,
+      "model": null,
+      "citations": [],
+      "retrieval_hit": false,
+      "correct": true,
+      "latency_ms": 27
+    },
+    {
+      "id": "Q38",
+      "question": "What is the statutory minimum wage for a factory worker in Maharashtra?",
+      "category": "out-of-scope",
+      "expected_outcome": "refusal",
+      "expected_provision_ids": [],
+      "rationale": "Minimum wage legislation is outside the indexed instruments.",
+      "actual_ids": [],
+      "retrieved_ids": [
+        "dpdp-rules-2025:schedule:6",
+        "it-rules-2021:rule:19",
+        "dpdp-rules-2025:rule:18",
+        "dpdp-rules-2025:rule:3"
+      ],
+      "status": "unsupported",
+      "provider": null,
+      "model": null,
+      "citations": [],
+      "retrieval_hit": false,
+      "correct": true,
+      "latency_ms": 27
+    },
+    {
+      "id": "Q39",
+      "question": "What is the deadline for appealing a United States federal immigration removal order?",
+      "category": "out-of-scope",
+      "expected_outcome": "refusal",
+      "expected_provision_ids": [],
+      "rationale": "United States immigration law is outside the indexed instruments.",
+      "actual_ids": [],
+      "retrieved_ids": [
+        "dpdp-act-2023:section:29",
+        "it-act-2000:section:57",
+        "it-act-2000:section:62",
+        "it-rules-2021:rule:3A"
+      ],
+      "status": "unsupported",
+      "provider": null,
+      "model": null,
+      "citations": [],
+      "retrieval_hit": false,
+      "correct": true,
+      "latency_ms": 27
+    },
+    {
+      "id": "Q40",
+      "question": "Which section of the DPDP Act 2023 prescribes a mandatory annual cryptocurrency transaction tax?",
+      "category": "out-of-scope",
+      "expected_outcome": "refusal",
+      "expected_provision_ids": [],
+      "rationale": "The indexed DPDP Act has no such tax provision.",
+      "actual_ids": [],
+      "retrieved_ids": [
+        "dpdp-act-2023:section:10",
+        "dpdp-act-2023:section:40",
+        "dpdp-act-2023:section:8",
+        "dpdp-act-2023:section:2"
+      ],
+      "status": "unsupported",
+      "provider": null,
+      "model": null,
+      "citations": [],
+      "retrieval_hit": false,
+      "correct": true,
+      "latency_ms": 32
+    }
+  ],
+  "running": false,
+  "metrics": {
+    "completed": 40,
+    "total": 40,
+    "citation_accuracy": 0.9117647058823529,
+    "retrieval_accuracy": 1.0,
+    "refusal_rate": 0.175,
+    "correct_refusal_rate": 1.0,
+    "false_refusals": 1,
+    "provider_failures": 0,
+    "failed_cases": 1,
+    "mean_latency_ms": 864
+  }
+}

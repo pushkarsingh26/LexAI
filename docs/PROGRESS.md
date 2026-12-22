@@ -149,3 +149,13 @@ and failure diagnostics using the source audit.
   provider calls.
 - No live evaluation, application data or index regeneration. The preserved
   40-case evaluation and ground truth remain unchanged.
+
+
+## Day 5 final release complete — v1.0.0 (2026-12-22)
+
+- Completed agent-assisted live Edge browser testing across all 15 functional areas (23/23 passed, zero console/page errors, 390 px mobile responsive across all views).
+- Completed final 40-question live evaluation (`evaluation/result-67fb5edc5aec43a9a36263649e76ded4.json`): **31/34 (91.18%) citation accuracy**, **34/34 (100%) retrieval coverage**, **6/6 (100%) correct refusals**, **0 provider failures**, **1 false refusal** (`Q05`), **1 verification failure** (`Q31`), **864 ms mean latency**.
+- Completed fresh 20-case official PDF audit: **19 PASS, 0 PARTIAL, 1 FAIL** (`Q31`), **0 path errors** across 18 checked citations.
+- Verified 122 backend tests, frontend typecheck/production build, SQLite/corpus/embedding integrity, and zero secret leaks across 113 tracked files + `frontend/dist` + evaluation artifact.
+- Completed `README.md`, `CHANGELOG.md`, `docs/DAY_5_REPORT.md`, `docs/MANUAL_REVIEW.md`, `docs/TEST_RESULTS.md`, `docs/HANDOVER.md`, and `docs/DEMO_HANDOVER.md`.
+- Built and verified clean isolated extraction of `release/LexAI-v1.0.0.zip`.
