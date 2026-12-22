@@ -208,3 +208,33 @@ it cannot establish legal sufficiency for every possible question. No live
 evaluation or corpus/index regeneration. The original run and ground truth
 are unchanged. Q27, Q31, Q32 and Q34 follow-up corrections remain outside
 this authorized scope.
+
+## Day 5 Phase 1B.2 — false-refusal corrections
+
+Completed scoped definition and cross-instrument retrieval changes on the
+Phase 1B.1 baseline. A definition-oriented query now prefers a short complete
+component containing the requested defined expression. This supplies Rule
+10(2)(a) for the adult-age question and its paraphrases. Multiple matched
+definition expressions retain the existing selection behavior.
+
+Mixed explicit references are bound to compatible named instruments. A rule
+may use its parent Act as context only when the authoritative rule expressly
+cites the requested section (and subsection when supplied). Q32 retrieves
+Rule 7 and IT Act section 79, with Rule 7 alone sufficient for the question
+about its own text. Explicit comparisons require both referenced sources.
+For named multi-instrument questions without provision identifiers, the
+selected evidence must cover each named instrument and the question's
+normalized concepts. Unknown identifiers, ambiguous bindings, unmatched
+cross-references, incomplete multi-source selections and unsupported topics
+remain refused or rejected by verification.
+
+Offline research-path and retrieval regression selection: 76 tests passed.
+Includes the original Q27/Q32, paraphrases, explicit and implicit multi-source
+comparisons, incomplete citation rejection, unsupported cross-instrument
+questions, and all six existing benchmark refusal cases. Phase 1B.1 tests
+also passed. No live provider calls or evaluation, no modifications to corpus,
+embeddings, ground truth or preserved evaluation artifact. Strict text,
+chunk offsets, provenance and metadata verification remain in place.
+Cross-reference and multi-source sufficiency checks are conservative lexical
+and structural checks; the provider may still fail or refuse in live use.
+Failure diagnostics and Q31/Q34 follow-up remain outside this scope.

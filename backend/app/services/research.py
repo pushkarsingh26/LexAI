@@ -26,6 +26,9 @@ Every selected passage will be quoted exactly by the backend. Do not generate qu
 claims, URLs or explanatory prose. Never select irrelevant or merely related passages.
 Prefer the operative subsection that directly answers the question. Include applicable eligibility,
 conditions, exceptions and qualifications. Do not combine distinct legal triggers or appeal procedures.
+For a definition question, select the passage defining the requested expression.
+If a rule expressly references an Act, select the operative rule when asked what that rule states.
+For a question asking about multiple instruments, select the relevant passages from each named instrument.
 Describe what the source edition says. User-uploaded sources are unverified and must never be treated as official legislation. Do not infer current enforceability, commencement, or
 the effect of an omitted provision. If asked for legal advice or a conclusion absent from the
 provided source text, refuse. Use no surrounding prose or code fences.
@@ -62,7 +65,8 @@ def validate(session: Session, raw: str, evidence: dict[str, Evidence],
         len(selected) == 1 and len(normalized_terms) >= 3
         and normalized_terms <= operative_terms(selected[0].text)
         and selected[0].chunk_id != selected[0].section_id + "/full"
-        and any(re.search(pattern, question, re.I) for pattern in SCOPES.values())
+        and sum(bool(re.search(pattern, question, re.I) or key in question)
+                for key, pattern in SCOPES.items()) == 1
         and not EXPLICIT.search(question)
     )
     if not selected_evidence_supported(question, selected) and not normalized_match:

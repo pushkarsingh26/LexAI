@@ -291,3 +291,18 @@ local SQLite path lacking uploaded_embeddings; the test fixture uses a fresh
 schema and existing processed corpus. No production database migration,
 corpus/index regeneration or live evaluation was performed.
 The preserved evaluation file remains unchanged. `git diff --check` passed.
+
+## Day 5 Phase 1B.2 — false-refusal correction verification
+
+Baseline dd4a1f2. Python 3.14.3 and Node 24.11.0 reused.
+
+From backend, `.venv/Scripts/python.exe -m pytest tests/test_false_refusals.py tests/test_evidence.py tests/test_fts.py tests/test_knowledge.py tests/test_hybrid.py -q`
+passed **76 tests in 6.00 s** (25 new false-refusal/multi-source cases and 51
+existing evidence/retrieval/research cases). Tests use the existing processed
+official corpus imported into isolated test databases and offline mock models.
+Early focused runs identified unrecognized loss-of-immunity wording, scope
+binding with an intervening article, and a broad multi-document query where
+the chosen expected provision was outside the retrieval limit. The supported
+multi-source regression using consent-withdrawal ease passed with both
+instruments cited. All six unchanged benchmark refusals prevented provider
+calls. No live evaluation or dependency/corpus/embedding changes.
