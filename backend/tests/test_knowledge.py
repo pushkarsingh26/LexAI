@@ -143,11 +143,8 @@ def research_client(tmp_path, corpus):
         yield client
 
 
-def model_output(provision_id=PROVISION_ID, excerpt=TEXT, answer=None):
-    return json.dumps({
-        "status": "answered", "answer": excerpt if answer is None else answer,
-        "citations": [{"provision_id": provision_id, "excerpt": excerpt}],
-    })
+def model_output(provision_id=PROVISION_ID):
+    return json.dumps({"status": "answered", "evidence_ids": [provision_id + "/full"]})
 
 
 class MockModel:
@@ -183,7 +180,7 @@ def test_research_repairs_once_and_persists_verified_answer(research_client):
     assert result["citations"][0]["page_start"] == result["citations"][0]["page_end"] == 3
     assert research_client.get(f"/sections/{PROVISION_ID}").status_code == 200
     assert len(model.calls) == 2
-    assert [item["provision_id"] for item in model.calls[0]["evidence"]] == [PROVISION_ID]
+    assert [item["evidence_id"] for item in model.calls[0]["evidence"]] == [PROVISION_ID + "/full"]
     with app.state.database.sessions() as session:
         row = session.get(Answer, result["answer_id"])
         citation = session.query(Citation).filter_by(answer_id=row.id).one()
@@ -195,11 +192,10 @@ def test_research_repairs_once_and_persists_verified_answer(research_client):
 @pytest.mark.parametrize("bad_answer", [
     model_output("sample-act:section:999"),
     model_output(SECOND_ID),
-    model_output(answer=TEXT + "\nThe penalty is ten years in prison."),
-    model_output(answer="Section 66C requires registration."),
-    model_output(excerpt=TEXT.replace("Exact", "Altered")),
-    model_output(excerpt="This quote cannot be found in the retrieved statute."),
-    json.dumps({"status": "answered", "answer": "A substantive statement.", "citations": []}),
+    json.dumps({"status": "answered", "evidence_ids": [], "answer": TEXT}),
+    json.dumps({"status": "answered", "evidence_ids": []}),
+    json.dumps({"status": "answered", "evidence_ids": [PROVISION_ID + "/full"] * 2}),
+    json.dumps({"status": "unsupported", "evidence_ids": [PROVISION_ID + "/full"]}),
 ])
 def test_research_rejects_unverifiable_response(research_client, bad_answer):
     model = MockModel(bad_answer, bad_answer)
@@ -209,6 +205,15 @@ def test_research_rejects_unverifiable_response(research_client, bad_answer):
     assert response.status_code == 502 and len(model.calls) == 2
     with research_client.app.state.database.sessions() as session:
         assert session.query(Answer).count() == 0
+
+
+def test_research_rejects_retrieved_but_irrelevant_id(research_client):
+    model = MockModel(model_output(SECOND_ID), model_output(SECOND_ID))
+    research_client.app.state.text_model.close()
+    research_client.app.state.text_model = model
+    response = research_client.post("/research", json={"question": "Explain section 66C Sample"})
+    assert response.status_code == 502
+    assert SECOND_ID + "/full" in {item["evidence_id"] for item in model.calls[0]["evidence"]}
 
 
 def test_refusal_provider_error_and_empty_question(research_client):
@@ -281,7 +286,7 @@ def test_authentication_failure_is_not_retried_by_the_same_client():
 
 
 def test_provider_refusal_suggestions_are_not_answer_citations(research_client):
-    model = MockModel(json.dumps({"status": "unsupported", "answer": "", "citations": []}))
+    model = MockModel(json.dumps({"status": "unsupported", "evidence_ids": []}))
     research_client.app.state.text_model.close()
     research_client.app.state.text_model = model
     response = research_client.post("/research", json={"question": "Explain section 66C"})

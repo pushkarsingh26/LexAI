@@ -37,3 +37,9 @@ The rerun had already started before the new persistent usage log and cooldown c
 ## Phase 2 starting point
 
 Read AGENTS.md and required context. Preserve the result files and ground truth. Phase 1's 80% target remains unresolved; investigate the provider's JSON/excerpt fidelity and scoped cross-instrument handling before declaring acceptance. The initial account must be created locally by the operator. Do not tag the milestone until the authorized Phase 2 and outstanding acceptance criteria pass. No installer, upload or Day 5 work was undertaken.
+
+## Citation recovery — evidence selection
+
+The provider now returns only status and stable retrieved chunk IDs. The backend rejects malformed responses, unknown or unretrieved IDs, duplicates, irrelevant selections and refusals containing IDs. It resolves each selected chunk and its verified provision and document in SQLite, checks exact substring and parent offsets, compares authoritative metadata, and constructs the answer from the matching stored excerpts in selection order. Existing API citations, persistence, refusal suggestions and repair behavior are preserved.
+
+Offline verification: from backend, `.venv/Scripts/python.exe -m pytest tests/test_knowledge.py -q` passed 20 tests (3.85 s); `.venv/Scripts/python.exe -m pytest -q` passed 72 tests (10.35 s). No live evaluation was performed. Citation accuracy remains unverified after this change; the last measured result is 14/34. The lexical relevance screen is conservative and cannot independently establish semantic/legal sufficiency; cross-instrument handling and earlier false refusals remain follow-up work.

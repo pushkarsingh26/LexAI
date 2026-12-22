@@ -9,17 +9,10 @@ class Question(BaseModel):
     thread_id: int | None = Field(default=None, gt=0, le=2**63 - 1)
 
 
-class ModelCitation(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-    provision_id: str
-    excerpt: str = Field(min_length=20, max_length=1600)
-
-
-class ModelAnswer(BaseModel):
-    model_config = ConfigDict(extra="forbid")
+class EvidenceSelection(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
     status: Literal["answered", "unsupported"]
-    answer: str = Field(max_length=3000)
-    citations: list[ModelCitation] = Field(max_length=8)
+    evidence_ids: list[str] = Field(max_length=8)
 
 
 class ProvisionReference(BaseModel):

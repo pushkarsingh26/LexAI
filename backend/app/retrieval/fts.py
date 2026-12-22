@@ -148,6 +148,36 @@ def retrieve_fts(
     return evidence, supported
 
 
+def selected_evidence_supported(question: str, evidence: list[Evidence]) -> bool:
+    """Require each selected passage to match the question's references or concepts."""
+    concepts = EXPLICIT.sub("", question)
+    scoped = False
+    for key, pattern in SCOPES.items():
+        if re.search(pattern, question, re.I) or key in question:
+            scoped = True
+        concepts = re.sub(pattern, "", concepts, flags=re.I)
+        concepts = concepts.replace(key, "")
+    references = {
+        ("rule" if kind.lower() in {"rule", "r."} else "section", (number or symbol).upper())
+        for kind, number, symbol in EXPLICIT.findall(question)
+    }
+    bare = re.fullmatch(r"\s*(\d{1,3}[a-z]{0,2})[.?!\s]*", concepts, re.I)
+    if bare and not references:
+        return len(evidence) == 1 and evidence[0].provision_number == bare[1].upper()
+    terms = _answer_terms(re.sub(r"\b(?:19|20)\d{2}\b", "", concepts))
+    visible = {(item.provision_type, item.provision_number) for item in evidence}
+    if references:
+        if not references <= visible or not visible <= references:
+            return False
+        hits = set().union(*(keywords(item.heading + " " + item.text) for item in evidence))
+        return not terms or bool(terms & hits)
+    return bool(evidence and terms) and all(
+        len(terms & keywords(item.heading + " " + item.text)) >= min(2, len(terms))
+        if scoped else terms <= keywords(item.heading + " " + item.text)
+        for item in evidence
+    )
+
+
 def _choose_chunk(session: Session, section: Section, match: str, max_chars: int) -> Chunk | None:
     whole = session.get(Chunk, f"{section.id}/full")
     if whole is not None and len(whole.text) <= max_chars:

@@ -199,3 +199,9 @@ No live LLM calls or network corpus requests. Existing dependencies and indexes 
 | git diff --check | Passed, with Windows line-ending notices only. |
 
 No corpus downloads, re-embedding, dependency installs, or third live evaluation. Both result JSON files remain in data/evaluation and are Git-ignored. New persistent usage logging and rate-limit cooldown were implemented while the rerun was already executing; the rerun used the earlier provider client. Final gate corrections were confirmed offline on all 40 cases. Raw invalid generation output was not retained. The 80% generated-answer accuracy target was not met.
+
+## Citation recovery — evidence selection
+
+The provider now returns only status and stable retrieved chunk IDs. The backend rejects malformed responses, unknown or unretrieved IDs, duplicates, irrelevant selections and refusals containing IDs. It resolves each selected chunk and its verified provision and document in SQLite, checks exact substring and parent offsets, compares authoritative metadata, and constructs the answer from the matching stored excerpts in selection order. Existing API citations, persistence, refusal suggestions and repair behavior are preserved.
+
+Offline verification: from backend, `.venv/Scripts/python.exe -m pytest tests/test_knowledge.py -q` passed 20 tests (3.85 s); `.venv/Scripts/python.exe -m pytest -q` passed 72 tests (10.35 s). No live evaluation was performed. Citation accuracy remains unverified after this change; the last measured result is 14/34. The lexical relevance screen is conservative and cannot independently establish semantic/legal sufficiency; cross-instrument handling and earlier false refusals remain follow-up work.

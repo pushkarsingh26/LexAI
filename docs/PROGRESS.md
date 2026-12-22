@@ -100,3 +100,9 @@ Next phase is hybrid retrieval. The research API continues using FTS5.
 - The baseline live evaluation scored 5/34 citations (14.71%). General evidence-gate and scope changes improved the sole full rerun to 14/34 (41.18%); retrieval 34/34 and correct refusals 6/6 on both. Rerun had four false refusals and 16 verification failures; 80% target remains unmet.
 - Final backend regression suite 72 passed, frontend typecheck/build passed, Edge smoke passed, and SQLite integrity and foreign-key enforcement passed. Existing corpus and private research row counts were preserved.
 - Phase 1 status PARTIAL. See HANDOVER.md and LOCAL_SETTINGS.md. No Phase 2 work or v0.4.0 tag.
+
+## Citation recovery — evidence selection
+
+The provider now returns only status and stable retrieved chunk IDs. The backend rejects malformed responses, unknown or unretrieved IDs, duplicates, irrelevant selections and refusals containing IDs. It resolves each selected chunk and its verified provision and document in SQLite, checks exact substring and parent offsets, compares authoritative metadata, and constructs the answer from the matching stored excerpts in selection order. Existing API citations, persistence, refusal suggestions and repair behavior are preserved.
+
+Offline verification: from backend, `.venv/Scripts/python.exe -m pytest tests/test_knowledge.py -q` passed 20 tests (3.85 s); `.venv/Scripts/python.exe -m pytest -q` passed 72 tests (10.35 s). No live evaluation was performed. Citation accuracy remains unverified after this change; the last measured result is 14/34. The lexical relevance screen is conservative and cannot independently establish semantic/legal sufficiency; cross-instrument handling and earlier false refusals remain follow-up work.
