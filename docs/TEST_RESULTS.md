@@ -262,3 +262,18 @@ See the Day 4 report for the complete audit and release-safe result.
 | Inline evaluation metrics recomputation, release artifact SHA-256 and public URL/credential pattern checks | All passed; byte-identical copy in evaluation/ |
 
 No live evaluation or production research write performed.
+
+## Day 5 Phase 1A — source audit verification
+
+| Actual command/check | Result |
+|---|---|
+| git status --short; git rev-parse HEAD; git tag --points-at HEAD | Clean baseline 86b9c34, v0.4.0 |
+| backend/.venv/Scripts/python.exe --version; node --version | Python 3.14.3; Node 24.11.0 |
+| Get-FileHash evaluation/result-c3f051c0da374c589aa40812a336b693.json -Algorithm SHA256 | e725e6fceebf0670b3e5716534c5f17b38001859de2ff9796a3d3ec3b3057b4b |
+| Inline Python with PyMuPDF, hashlib and difflib | Four original PDF hashes and page counts matched; 17 citation URLs, hashes and physical pages verified. Substantive quotation comparison and case review documented in MANUAL_REVIEW.md. |
+| Inline audit document creation and case counts | 20 cases; 13 PASS, 2 PARTIAL, 4 FAIL, 1 PROVIDER FAILURE |
+
+Initial inline JSON read failed due to Windows default cp1252 encoding; corrected
+with PYTHONUTF8=1. The first report-generation attempt encountered a missing
+citations property on failure records and was corrected to handle absent lists.
+Documentation-only phase; no backend/frontend changes or live evaluation.

@@ -119,3 +119,17 @@ manual review. Uploads are unverified sources and OCR is unsupported.
 The 66.5-second warm-cache Windows installation is measured; cold-cache
 and Linux/macOS runtime remain unverified. No live evaluation was rerun.
 See the Day 4 report for the complete audit and release-safe result.
+
+## Day 5 Phase 1A — legal answer accuracy audit
+
+Completed the agent-assisted [source audit](MANUAL_REVIEW.md) of 20 recorded
+cases against four original, hash-verified official PDF editions from baseline
+86b9c34 (v0.4.0). Results: 13 PASS, 2 PARTIAL, 4 FAIL, 1 PROVIDER FAILURE.
+All 17 recorded citation paths checked; zero path errors. Three answer relevance
+issues: Q15 omitted the operative subsection, Q19 added unqualified retention
+context, and Q29 mixed intermediary and publisher appeal procedures.
+Q27 and Q32 falsely refused; Q31 failed verification; Q34 failed at the provider.
+The preserved evaluation and ground truth remain unchanged. No application code
+changes or live evaluation. Next authorized implementation should address
+subsection selection, citation sufficiency, definition/cross-reference handling,
+and failure diagnostics using the source audit.
