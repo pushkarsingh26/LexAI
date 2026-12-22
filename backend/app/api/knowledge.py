@@ -1,10 +1,10 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException, Path
+from fastapi import APIRouter, Depends, HTTPException, Path, Query
 from sqlalchemy.orm import Session
 
 from app.core.database import get_session
-from app.schemas.knowledge import DocumentRead, SectionRead
+from app.schemas.knowledge import DocumentRead, SectionRead, SectionSummary
 from app.services import knowledge
 
 router = APIRouter()
@@ -25,3 +25,20 @@ def exact_section(identifier: ProvisionID, session: DatabaseSession):
     if section is None:
         raise HTTPException(404, "Provision not found")
     return section
+
+
+@router.get("/documents/{document_id}/sections", response_model=list[SectionSummary])
+def document_sections(
+    document_id: Annotated[str, Path(max_length=100, pattern=r"^[a-z0-9-]+$")],
+    session: DatabaseSession,
+):
+    if knowledge.get_document(session, document_id) is None:
+        raise HTTPException(404, "Document not found")
+    return [knowledge.summarize(row) for row in knowledge.list_sections(session, document_id)]
+
+
+@router.get("/search", response_model=list[SectionSummary])
+def search(q: Annotated[str, Query(min_length=1, max_length=1200)], session: DatabaseSession):
+    if not q.strip():
+        raise HTTPException(422, "Search query must not be blank")
+    return [knowledge.summarize(row) for row in knowledge.search_sections(session, q.strip())]

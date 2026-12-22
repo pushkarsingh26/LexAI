@@ -27,3 +27,18 @@ class SectionRead(BaseModel):
     page_start: int | None
     page_end: int | None
     provenance: dict
+
+
+class SectionSummary(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: str
+    document_id: str
+    provision_type: str
+    provision_number: str
+    heading: str
+    page_start: int | None
+    page_end: int | None
+    chapter_number: str | None = None
+    chapter_heading: str | None = None
+    part_number: str | None = None

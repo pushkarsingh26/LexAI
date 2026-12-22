@@ -38,6 +38,8 @@ class Database:
             columns = inspect(connection).get_columns("citations")
             if not any(column["name"] == "excerpt" for column in columns):
                 connection.exec_driver_sql("ALTER TABLE citations ADD COLUMN excerpt TEXT")
+            if not any(column["name"] == "details" for column in inspect(connection).get_columns("answers")):
+                connection.exec_driver_sql("ALTER TABLE answers ADD COLUMN details JSON")
             return rebuild_fts(connection)
 
 

@@ -9,6 +9,7 @@ from starlette.concurrency import run_in_threadpool
 from app.api.health import router
 from app.api.knowledge import router as knowledge_router
 from app.api.research import router as research_router
+from app.api.threads import router as threads_router
 from app.core.config import PROJECT_ROOT, Settings
 from app.core.database import Database
 from app.core.errors import register_error_handlers
@@ -45,13 +46,14 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     application.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origins,
-        allow_methods=["GET", "POST"],
+        allow_methods=["GET", "POST", "PATCH", "PUT", "DELETE"],
         allow_headers=["Content-Type"],
     )
     register_error_handlers(application)
     application.include_router(router)
     application.include_router(knowledge_router)
     application.include_router(research_router)
+    application.include_router(threads_router)
     return application
 
 

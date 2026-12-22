@@ -13,7 +13,10 @@ type ProvisionReference = {
 }
 
 type Citation = ProvisionReference & { excerpt: string }
-type Result = {
+export type Result = {
+  answer_id: number
+  thread_id: number
+  question: string
   status: 'answered' | 'unsupported'
   answer: string
   citations: Citation[]
@@ -32,9 +35,11 @@ function officialLink(source: ProvisionReference) {
   return url.toString()
 }
 
-export function Research({ apiBaseUrl }: { apiBaseUrl: string }) {
+export function Research({ apiBaseUrl, threadId, history, onSaved, pins, onPin }: {
+  apiBaseUrl: string; threadId: number; history: Result[]; onSaved: (result: Result) => void
+  pins: string[]; onPin: (id: string) => Promise<void>
+}) {
   const [question, setQuestion] = useState('')
-  const [result, setResult] = useState<Result | null>(null)
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
   const [opened, setOpened] = useState<{ source: ProvisionReference; text: string } | null>(null)
@@ -45,7 +50,6 @@ export function Research({ apiBaseUrl }: { apiBaseUrl: string }) {
     event.preventDefault()
     if (loading || opening || !question.trim()) return
     setLoading(true)
-    setResult(null)
     setOpened(null)
     setProvisionError('')
     setError('')
@@ -53,7 +57,7 @@ export function Research({ apiBaseUrl }: { apiBaseUrl: string }) {
       const response = await fetch(`${apiBaseUrl}/research`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ question: question.trim() }),
+        body: JSON.stringify({ question: question.trim(), thread_id: threadId }),
         signal: AbortSignal.timeout(180000),
       })
       const payload = await response.json()
@@ -61,7 +65,8 @@ export function Research({ apiBaseUrl }: { apiBaseUrl: string }) {
         setError(payload.error?.message ?? 'The research request failed.')
         return
       }
-      setResult(payload)
+      onSaved({ ...payload, question: question.trim() })
+      setQuestion('')
     } catch {
       setError('The research request could not reach the backend or timed out.')
     } finally {
@@ -87,7 +92,6 @@ export function Research({ apiBaseUrl }: { apiBaseUrl: string }) {
     }
   }
 
-  const sources: ProvisionReference[] = result?.status === 'answered' ? result.citations : result?.suggestions ?? []
 
   return (
     <section className="max-w-3xl" aria-label="Legal research">
@@ -115,12 +119,15 @@ export function Research({ apiBaseUrl }: { apiBaseUrl: string }) {
       </p>
       {loading && <p role="status" className="mt-5 text-sm">Retrieving provisions and checking citations…</p>}
       {error && <p role="alert" className="mt-5 rounded-md border border-rose-300 bg-rose-50 p-4 text-rose-900">{error}</p>}
-      {result && (
-        <article className="my-8 rounded-xl border border-stone-300 bg-white/80 p-5 sm:p-7" aria-label="Research result">
+      {[...history].reverse().map(result => {
+        const sources: ProvisionReference[] = result.status === 'answered' ? result.citations : result.suggestions
+        return (
+        <article key={result.answer_id} className="my-8 rounded-xl border border-stone-300 bg-white/80 p-5 sm:p-7" aria-label="Research result">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-3">
             <h2 className="font-serif text-2xl">{result.status === 'answered' ? 'Answer' : 'Insufficient evidence'}</h2>
             <span className="text-xs text-stone-600">{(result.latency_ms / 1000).toFixed(2)} s response time</span>
           </div>
+          <h3 className="mt-4 font-semibold">{result.question}</h3>
           <p className="mt-4 whitespace-pre-wrap leading-relaxed">{result.answer}</p>
           {sources.length > 0 && (
             <section className="mt-7" aria-label="Legal sources">
@@ -154,7 +161,7 @@ export function Research({ apiBaseUrl }: { apiBaseUrl: string }) {
           )}
           {opening && <p role="status" className="mt-4 text-sm">Opening provision…</p>}
           {provisionError && <p role="alert" className="mt-4 text-sm text-rose-900">{provisionError}</p>}
-          {opened && (
+          {opened && sources.some(source => source.provision_id === opened.source.provision_id) && (
             <section aria-label="Full provision" className="mt-5 rounded-lg border border-stone-300 bg-stone-50 p-4" tabIndex={-1}
               ref={(element) => element?.focus()}>
               <div className="flex items-start justify-between gap-3">
@@ -162,11 +169,17 @@ export function Research({ apiBaseUrl }: { apiBaseUrl: string }) {
                 <button className="text-sm underline" type="button" onClick={() => setOpened(null)}>Close</button>
               </div>
               <p className="mt-1 text-sm text-stone-600">{opened.source.document_title}</p>
+              <button type="button" disabled={opening} className="mt-2 text-sm underline" onClick={async () => {
+                setOpening(true)
+                try { await onPin(opened.source.provision_id) }
+                catch { setProvisionError('Unable to update pin.') }
+                finally { setOpening(false) }
+              }}>{pins.includes(opened.source.provision_id) ? 'Unpin provision' : 'Pin provision'}</button>
               <p className="mt-4 max-h-96 overflow-auto whitespace-pre-wrap break-words text-sm leading-relaxed">{opened.text}</p>
             </section>
           )}
         </article>
-      )}
+      )})}
     </section>
   )
 }

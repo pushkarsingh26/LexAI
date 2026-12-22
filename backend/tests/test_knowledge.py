@@ -284,3 +284,53 @@ def test_provider_refusal_suggestions_are_not_answer_citations(research_client):
     assert research_client.get(f"/sections/{PROVISION_ID}").status_code == 200
     with research_client.app.state.database.sessions() as session:
         assert session.query(Citation).count() == 0
+
+
+def test_library_navigation_search_and_missing_records(research_client):
+    client = research_client
+    assert len(client.get("/documents").json()) == 1
+    sections = client.get(f"/documents/{SOURCE_ID}/sections").json()
+    assert {row["id"] for row in sections} == {PROVISION_ID, SECOND_ID}
+    for query in ("Exact passage", "Sample", "66C", PROVISION_ID):
+        response = client.get("/search", params={"q": query})
+        assert response.status_code == 200
+        assert PROVISION_ID in {row["id"] for row in response.json()}
+    assert client.get("/search", params={"q": "zzzzzzzzzz"}).json() == []
+    assert client.get("/search", params={"q": " "}).status_code == 422
+    assert client.get("/documents/missing/sections").status_code == 404
+    assert client.get(f"/sections/{PROVISION_ID}").json()["text"] == TEXT
+
+
+def test_threads_history_isolation_and_pins(research_client):
+    client = research_client
+    model = MockModel(model_output())
+    client.app.state.text_model.close()
+    client.app.state.text_model = model
+    first = client.post("/threads", json={"title": "Matter A"})
+    assert first.status_code == 201
+    a = first.json()["id"]
+    b = client.post("/threads", json={"title": "Matter B"}).json()["id"]
+    assert client.patch(f"/threads/{a}", json={"title": "Renamed"}).json()["title"] == "Renamed"
+    assert client.post("/threads", json={"title": "  "}).status_code == 422
+    answer = client.post("/research", json={"question": "What does section 66C provide?", "thread_id": a})
+    assert answer.status_code == 200
+    refusal = client.post("/research", json={"question": "Canadian tax filing deadline", "thread_id": a})
+    assert refusal.json()["status"] == "unsupported"
+    history = client.get(f"/threads/{a}").json()["history"]
+    assert len(history) == 2 and history[0]["citations"] == answer.json()["citations"]
+    assert history[1]["status"] == "unsupported" and history[1]["citations"] == []
+    assert client.get(f"/threads/{b}").json()["history"] == []
+    assert len(model.calls) == 1
+    url = f"/threads/{a}/pins/{PROVISION_ID}"
+    assert client.put(url).status_code == 200
+    assert client.put(url).status_code == 200
+    assert [pin["id"] for pin in client.get(f"/threads/{a}").json()["pins"]] == [PROVISION_ID]
+    assert client.get(f"/threads/{b}").json()["pins"] == []
+    assert client.delete(url).status_code == 200
+    assert client.delete(url).status_code == 200
+    assert client.get(f"/threads/{a}").json()["pins"] == []
+    assert client.get("/threads/999999").status_code == 404
+    assert client.get("/threads/0").status_code == 422
+    assert client.put(f"/threads/{a}/pins/malformed").status_code == 422
+    assert client.put(f"/threads/{a}/pins/sample-act:section:999").status_code == 404
+    assert client.post("/research", json={"question": "Section 66C", "thread_id": 999999}).status_code == 404

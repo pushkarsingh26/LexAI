@@ -36,3 +36,26 @@ def list_chunks(session: Session, section_id: str) -> list[Chunk]:
         Chunk.text_start, Chunk.text_end.desc(), Chunk.id
     )
     return list(session.scalars(query))
+
+
+def summarize(section: Section) -> dict:
+    return {
+        **{key: getattr(section, key) for key in (
+            "id", "document_id", "provision_type", "provision_number", "heading", "page_start", "page_end"
+        )},
+        **{key: section.provenance.get(key) for key in ("chapter_number", "chapter_heading", "part_number")},
+    }
+
+
+def search_sections(session: Session, query: str) -> list[Section]:
+    import re
+
+    from app.retrieval.fts import retrieve_fts
+
+    if re.fullmatch(r"[a-z0-9-]+:(section|rule|schedule|appendix):[0-9]+[a-z]*", query, re.I):
+        document, kind, number = query.split(":")
+        row = get_section(session, f"{document.lower()}:{kind.lower()}:{number.upper()}")
+        return [row] if row is not None else []
+    # Reuse provision-level FTS ranking, independent of research answerability.
+    hits, _ = retrieve_fts(session, query, 229, 3200)
+    return [session.get(Section, item.section_id) for item in hits]

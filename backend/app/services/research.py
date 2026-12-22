@@ -2,6 +2,7 @@ import json
 from dataclasses import asdict
 from time import perf_counter
 
+from fastapi import HTTPException
 from pydantic import ValidationError
 from sqlalchemy.orm import Session
 
@@ -83,7 +84,9 @@ def validate(session: Session, raw: str, evidence: dict[str, Evidence]) -> tuple
     return output, verified
 
 
-def run_research(session: Session, settings: Settings, model: TextModel, question: str) -> ResearchResponse:
+def run_research(session: Session, settings: Settings, model: TextModel, question: str, thread_id: int | None = None) -> ResearchResponse:
+    if thread_id is not None and session.get(ResearchThread, thread_id) is None:
+        raise HTTPException(404, "Research thread not found")
     start = perf_counter()
     items, supported = retrieve(
         session, question, settings.retrieval_limit, settings.retrieval_chars_per_provision,
@@ -115,10 +118,18 @@ def run_research(session: Session, settings: Settings, model: TextModel, questio
 
     session.rollback()  # Release validation reads before persisting.
     with session.begin():
-        thread = ResearchThread(title=question[:100])
-        session.add(thread)
-        session.flush()
-        row = Answer(thread_id=thread.id, question=question, text=answer)
+        if thread_id is None:
+            thread = ResearchThread(title=question[:100])
+            session.add(thread)
+            session.flush()
+            thread_id = thread.id
+        row = Answer(thread_id=thread_id, question=question, text=answer, details={
+            "status": status,
+            "suggestions": [reference(item).model_dump() for item in items] if status == "unsupported" else [],
+            "latency_ms": round((perf_counter() - start) * 1000),
+            "provider": generation.provider if generation else None,
+            "model": generation.model if generation else None,
+        })
         session.add(row)
         session.flush()
         identifier = row.id
@@ -129,7 +140,7 @@ def run_research(session: Session, settings: Settings, model: TextModel, questio
                 page_end=citation.page_end, excerpt=citation.excerpt,
             ))
     return ResearchResponse(
-        status=status, answer=answer, citations=citations, answer_id=identifier,
+        status=status, answer=answer, citations=citations, answer_id=identifier, thread_id=thread_id,
         suggestions=[reference(item) for item in items] if status == "unsupported" else [],
         latency_ms=round((perf_counter() - start) * 1000),
         provider=generation.provider if generation else None,

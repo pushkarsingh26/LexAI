@@ -73,6 +73,15 @@ class Answer(Created, Base):
     thread_id: Mapped[int] = mapped_column(ForeignKey("research_threads.id"), index=True)
     question: Mapped[str] = mapped_column(Text)
     text: Mapped[str] = mapped_column(Text)
+    # Nullable payload preserves compatibility with answers saved before threads.
+    details: Mapped[dict | None] = mapped_column(JSON)
+
+
+class ProvisionPin(Created, Base):
+    __tablename__ = "provision_pins"
+
+    thread_id: Mapped[int] = mapped_column(ForeignKey("research_threads.id"), primary_key=True)
+    section_id: Mapped[str] = mapped_column(ForeignKey("sections.id"), primary_key=True)
 
 
 class Citation(Created, Base):

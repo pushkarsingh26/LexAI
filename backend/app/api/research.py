@@ -14,7 +14,7 @@ router = APIRouter()
 @router.post("/research", response_model=ResearchResponse)
 def research(body: Question, request: Request, session: Annotated[Session, Depends(get_session)]):
     try:
-        return run_research(session, request.app.state.settings, request.app.state.text_model, body.question)
+        return run_research(session, request.app.state.settings, request.app.state.text_model, body.question, body.thread_id)
     except ProviderUnavailable as error:
         raise HTTPException(503, "The legal answer provider is temporarily unavailable") from error
     except UnverifiedAnswer as error:
