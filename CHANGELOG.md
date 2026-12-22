@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0 (2026-12-22)
+
+- Completed authenticated PDF/HTML uploads, searchable unverified sources and protected source downloads.
+- Added evidence-ID selection, cache-aware installation and shared launcher.
+- Passed Day 4 acceptance with 73 backend tests, frontend build, isolated browser integration and corpus integrity.
+- Preserved the recorded 40-case evaluation at 82.35% citation accuracy; six failed cases remain.
+
 ## Day 4 Phase 1 (2026-12-22)
 
 - Added persisted evaluation runs, per-case results, and independent retrieval and citation metrics.

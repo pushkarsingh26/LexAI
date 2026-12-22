@@ -177,3 +177,18 @@ Stop any existing LexAI servers before reinstalling. Ports 8000 and 5173
 must be free. A cache-assisted Windows installation took 66.5 seconds
 in an isolated checkout; a repeat took 7.8 seconds. Cold network installs
 and Linux/macOS elapsed times remain unmeasured.
+
+## Day 4 final acceptance (2026-12-22)
+
+Day 4 acceptance passed against f2b913f. Backend 73 tests, frontend
+typecheck/build, isolated Edge integration, SQLite and original corpus/index
+integrity, and Windows installer/launcher repeat checks passed. The preserved
+evaluation recorded 28/34 (82.35%) citation accuracy, 34/34 retrieval
+coverage, 6/6 correct refusals, 957 ms mean latency, one verification failure
+and one provider failure. Six cases failed and Q15 excerpt relevance requires
+manual review. Uploads are unverified sources and OCR is unsupported.
+The 66.5-second warm-cache Windows installation is measured; cold-cache
+and Linux/macOS runtime remain unverified. No live evaluation was rerun.
+See the [Day 4 report](docs/DAY_4_REPORT.md) for the complete audit and release-safe result.
+
+[Evaluation artifact](evaluation/result-c3f051c0da374c589aa40812a336b693.json).

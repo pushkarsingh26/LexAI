@@ -235,3 +235,30 @@ The isolated database was built from the existing public corpus with new
 accounts and fixtures. A deterministic offline provider returned a retrieved
 evidence ID for the citation test. No live LLM evaluation, production corpus
 changes, index rebuild, backend modifications or dependency additions.
+
+## Day 4 final acceptance (2026-12-22)
+
+Day 4 acceptance passed against f2b913f. Backend 73 tests, frontend
+typecheck/build, isolated Edge integration, SQLite and original corpus/index
+integrity, and Windows installer/launcher repeat checks passed. The preserved
+evaluation recorded 28/34 (82.35%) citation accuracy, 34/34 retrieval
+coverage, 6/6 correct refusals, 957 ms mean latency, one verification failure
+and one provider failure. Six cases failed and Q15 excerpt relevance requires
+manual review. Uploads are unverified sources and OCR is unsupported.
+The 66.5-second warm-cache Windows installation is measured; cold-cache
+and Linux/macOS runtime remain unverified. No live evaluation was rerun.
+See the Day 4 report for the complete audit and release-safe result.
+
+| Actual command/check | Result |
+| --- | --- |
+| From backend, .venv/Scripts/python.exe -m pytest -q | 73 passed in 13.92 s |
+| From frontend, npm run typecheck; npm run build | Passed; Vite production build 167 ms |
+| Inline Python SHA-256, SQLAlchemy PRAGMAs/counts and semantic load_index/fingerprint | All 19 PDF hashes matched; integrity ok, FK enforcement 1, zero violations, 4 documents, 229 provisions, 1471 chunks, matching FTS counts and index shape (1471, 384) |
+| node temporary lexai-accept smoke.mjs <isolated fixture directory> | Two first attempts timed out on HTML download assertion because the first matching button downloaded the PDF. Corrected to select the provision reader; passed on third attempt. Added pin/unpin, PDF printing, saved evaluation and logout checks. |
+| Inline isolated database audit | 231 sections, 1 citation, 1 pin, integrity ok, foreign_keys 1, no violations |
+| Isolated Windows install.ps1 -Cache <original checkout> | Exit 0 in 7.0 seconds; 1471 vectors reused, zero inserted or embedded |
+| Isolated scripts/setup_lexai.py launch with bounded HTTP probes and CTRL_BREAK_EVENT | API /health and frontend root 200; launcher exit 0 |
+| git diff v0.3.0 --check; git grep secret-pattern scan; git ls-files | Diff clean; no common provider key/private-key signatures in tracked baseline, no local credentials/databases tracked |
+| Inline evaluation metrics recomputation, release artifact SHA-256 and public URL/credential pattern checks | All passed; byte-identical copy in evaluation/ |
+
+No live evaluation or production research write performed.

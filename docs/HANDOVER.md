@@ -155,3 +155,16 @@ Progress is shown during parsing/indexing; the backend exposes no percentage
 progress. Uploaded sources are downloaded through authenticated in-app controls;
 a standalone printed source URL still requires authentication. Image-only PDFs
 and unsupported layouts remain unsupported by the existing parser.
+
+## Day 4 final acceptance (2026-12-22)
+
+Day 4 acceptance passed against f2b913f. Backend 73 tests, frontend
+typecheck/build, isolated Edge integration, SQLite and original corpus/index
+integrity, and Windows installer/launcher repeat checks passed. The preserved
+evaluation recorded 28/34 (82.35%) citation accuracy, 34/34 retrieval
+coverage, 6/6 correct refusals, 957 ms mean latency, one verification failure
+and one provider failure. Six cases failed and Q15 excerpt relevance requires
+manual review. Uploads are unverified sources and OCR is unsupported.
+The 66.5-second warm-cache Windows installation is measured; cold-cache
+and Linux/macOS runtime remain unverified. No live evaluation was rerun.
+See the Day 4 report for the complete audit and release-safe result.

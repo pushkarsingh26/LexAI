@@ -106,3 +106,16 @@ Next phase is hybrid retrieval. The research API continues using FTS5.
 The provider now returns only status and stable retrieved chunk IDs. The backend rejects malformed responses, unknown or unretrieved IDs, duplicates, irrelevant selections and refusals containing IDs. It resolves each selected chunk and its verified provision and document in SQLite, checks exact substring and parent offsets, compares authoritative metadata, and constructs the answer from the matching stored excerpts in selection order. Existing API citations, persistence, refusal suggestions and repair behavior are preserved.
 
 Offline verification: from backend, `.venv/Scripts/python.exe -m pytest tests/test_knowledge.py -q` passed 20 tests (3.85 s); `.venv/Scripts/python.exe -m pytest -q` passed 72 tests (10.35 s). No live evaluation was performed. Citation accuracy remains unverified after this change; the last measured result is 14/34. The lexical relevance screen is conservative and cannot independently establish semantic/legal sufficiency; cross-instrument handling and earlier false refusals remain follow-up work.
+
+## Day 4 final acceptance (2026-12-22)
+
+Day 4 acceptance passed against f2b913f. Backend 73 tests, frontend
+typecheck/build, isolated Edge integration, SQLite and original corpus/index
+integrity, and Windows installer/launcher repeat checks passed. The preserved
+evaluation recorded 28/34 (82.35%) citation accuracy, 34/34 retrieval
+coverage, 6/6 correct refusals, 957 ms mean latency, one verification failure
+and one provider failure. Six cases failed and Q15 excerpt relevance requires
+manual review. Uploads are unverified sources and OCR is unsupported.
+The 66.5-second warm-cache Windows installation is measured; cold-cache
+and Linux/macOS runtime remain unverified. No live evaluation was rerun.
+See the Day 4 report for the complete audit and release-safe result.
