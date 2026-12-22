@@ -123,3 +123,57 @@ Run the existing hybrid smoke benchmark from the repository root:
 ```
 
 The [Day 2 milestone report](docs/DAY_2_REPORT.md) records acceptance, benchmark results, live verification and known limitations.
+
+## One-command installation
+
+Install Python 3.14 (with venv and pip), Node.js 24 and npm 11, then open a
+terminal at the LexAI checkout. Windows was tested with these runtime versions.
+
+### Windows PowerShell
+
+```powershell
+.\install.ps1
+.\backend\.venv\Scripts\python.exe backend/create_account.py
+.\start.ps1
+```
+
+If PowerShell blocks local scripts, use `powershell -NoProfile -ExecutionPolicy Bypass -File install.ps1`
+for that invocation only, and the equivalent command for `start.ps1`.
+
+### Linux/macOS
+
+```sh
+sh install.sh
+backend/.venv/bin/python backend/create_account.py
+sh start.sh
+```
+
+Linux and macOS launchers are provided but runtime installation on those
+platforms has yet to be verified. Availability of compatible pinned native
+wheels determines whether a platform can install successfully.
+
+The installer creates the virtual environment, installs the existing pinned
+Python requirements and npm lockfile, copies the safe `.env.example` only
+when `.env` is absent, initializes SQLite and FTS5, and prepares the official
+corpus and CPU MiniLM index. Existing processed corpus records and compatible
+vectors are reused. With no cached corpus, the existing official-source
+downloader and parser run before ingestion. Provider credentials must be
+supplied locally in `.env`; create the initial account once using the command
+above (the password is requested interactively).
+
+To seed a fresh checkout from a trusted existing LexAI checkout, run
+`.\install.ps1 -Cache C:\path\to\LexAI` or
+`sh install.sh --cache /path/to/LexAI`. Only registered raw PDFs and known
+generated corpus/model/index files are copied, and existing files take
+precedence. The existing database, account information, evaluation results
+and credentials are excluded from the cache transfer. Cached model checksums
+and index compatibility are checked during setup.
+
+Open http://127.0.0.1:5173 when the launcher reports both servers ready.
+API health is available at http://127.0.0.1:8000/health. Press Ctrl+C
+in the launcher terminal to stop both servers. If setup fails, read the
+reported failing command, correct the issue and rerun the installer.
+Stop any existing LexAI servers before reinstalling. Ports 8000 and 5173
+must be free. A cache-assisted Windows installation took 66.5 seconds
+in an isolated checkout; a repeat took 7.8 seconds. Cold network installs
+and Linux/macOS elapsed times remain unmeasured.

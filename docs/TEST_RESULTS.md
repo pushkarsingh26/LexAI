@@ -205,3 +205,18 @@ No corpus downloads, re-embedding, dependency installs, or third live evaluation
 The provider now returns only status and stable retrieved chunk IDs. The backend rejects malformed responses, unknown or unretrieved IDs, duplicates, irrelevant selections and refusals containing IDs. It resolves each selected chunk and its verified provision and document in SQLite, checks exact substring and parent offsets, compares authoritative metadata, and constructs the answer from the matching stored excerpts in selection order. Existing API citations, persistence, refusal suggestions and repair behavior are preserved.
 
 Offline verification: from backend, `.venv/Scripts/python.exe -m pytest tests/test_knowledge.py -q` passed 20 tests (3.85 s); `.venv/Scripts/python.exe -m pytest -q` passed 72 tests (10.35 s). No live evaluation was performed. Citation accuracy remains unverified after this change; the last measured result is 14/34. The lexical relevance screen is conservative and cannot independently establish semantic/legal sufficiency; cross-instrument handling and earlier false refusals remain follow-up work.
+
+## Day 4 Phase 2 — installer verification
+
+| Command or check | Actual result |
+| --- | --- |
+| python -m py_compile scripts/setup_lexai.py | Passed. |
+| PowerShell Parser.ParseFile for install.ps1 and start.ps1 | Passed. |
+| Git Bash bash -n install.sh and start.sh | Passed; Linux/macOS runtime untested. |
+| Isolated Windows checkout: install.ps1 -Cache <original checkout> | Exit 0; 66.5 s installer time; warm package caches, fresh dependencies and SQLite; 4 documents, 229 sections, 1471 chunks; 1471 vectors reused, zero new. |
+| Repeat isolated install.ps1 -Cache <original checkout> | Exit 0; 7.8 s installer time; zero inserts and embeddings. |
+| Isolated database PRAGMAs and counts | Integrity ok; foreign_keys 1; zero violations; 229 sections and 1471 chunk FTS rows. |
+| Shared launcher, bounded HTTP smoke and controlled CTRL_BREAK_EVENT | Vite root 200, API health 200, launcher exit 0. |
+
+No cold-cache network installation, Linux/macOS runtime test, browser interaction
+or live evaluation was performed. The supplied evaluation result was preserved.

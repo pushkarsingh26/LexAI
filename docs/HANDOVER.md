@@ -43,3 +43,34 @@ Read AGENTS.md and required context. Preserve the result files and ground truth.
 The provider now returns only status and stable retrieved chunk IDs. The backend rejects malformed responses, unknown or unretrieved IDs, duplicates, irrelevant selections and refusals containing IDs. It resolves each selected chunk and its verified provision and document in SQLite, checks exact substring and parent offsets, compares authoritative metadata, and constructs the answer from the matching stored excerpts in selection order. Existing API citations, persistence, refusal suggestions and repair behavior are preserved.
 
 Offline verification: from backend, `.venv/Scripts/python.exe -m pytest tests/test_knowledge.py -q` passed 20 tests (3.85 s); `.venv/Scripts/python.exe -m pytest -q` passed 72 tests (10.35 s). No live evaluation was performed. Citation accuracy remains unverified after this change; the last measured result is 14/34. The lexical relevance screen is conservative and cannot independently establish semantic/legal sufficiency; cross-instrument handling and earlier false refusals remain follow-up work.
+
+## Day 4 Phase 2 — installer only
+
+Implemented the PowerShell and POSIX shell installation and startup wrappers
+with a shared Python setup runner. The installer uses existing pinned requirements,
+npm ci, additive SQLite initialization, official corpus ingestion, FTS5 and
+fingerprinted CPU MiniLM vectors. Optional cache transfer includes only registered
+public raw PDFs and known processed artifacts. Existing .env and research data
+are retained. A missing corpus uses the official-source download and parser.
+
+Windows 11, Python 3.14.3, Node 24.11.0 and npm 11.6.1 were used for the
+isolated test. The clean checkout had a new virtual environment, new npm
+installation, new SQLite database and safe example environment. With existing
+public corpus/model/index artifacts and warm package caches, the installer
+completed in 66.5 s (external wall time 66.76 s). Four documents, 229 provisions
+and 1,471 chunks were inserted; all 1,471 embeddings were reused. The updated
+installer repeated successfully in 7.8 s (external wall time 7.97 s), with zero
+inserts and zero embeddings generated. SQLite integrity was ok, foreign-key
+enforcement was 1 and foreign-key violations were zero. Both frontend root
+and API health returned HTTP 200; the shared launcher exited 0 after a
+controlled Windows console break. Python compilation, PowerShell parser
+checks and Git Bash shell syntax checks passed. Linux/macOS execution and a
+cold-cache network installation were not tested. Browser interaction and
+full Phase 2 acceptance remain pending.
+
+Latest actual production evaluation supplied for this baseline: 28/34
+(82.35%) citation accuracy, 34/34 retrieval coverage, 6/6 correct refusals,
+957 ms mean latency, one verification failure and one provider failure.
+The result file data/evaluation/result-c3f051c0da374c589aa40812a336b693.json
+was preserved; no evaluation was rerun. Uploads remain deferred by the
+current installer-only scope. No version tag or Day 5 work.
