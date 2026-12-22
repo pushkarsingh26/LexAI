@@ -15,3 +15,19 @@
     cursor: pointer;
   }
 }
+
+.print-note { display: none; }
+@page { size: A4; margin: 17mm; }
+@media print {
+  body > :not(.print-note) { display: none !important; }
+  .print-note { display: block; color: #111; background: white; font: 11pt/1.5 Georgia, serif; overflow-wrap: anywhere; }
+  .print-note h1 { font-size: 21pt; }
+  .print-note h2 { font-size: 16pt; margin-top: 1.3em; }
+  .print-note h3 { font-size: 12pt; margin-top: 1em; }
+  .print-note h1, .print-note h2, .print-note h3 { break-after: avoid; }
+  .print-note p, .print-note blockquote { margin: .5em 0; orphans: 3; widows: 3; }
+  .print-note a { text-decoration: underline; }
+  .print-text { white-space: pre-wrap; }
+  .print-citation { margin: .8em 0; padding-left: .8em; border-left: 1px solid #777; }
+  .print-refusal { border: 1px solid #555; padding: .35em; }
+}

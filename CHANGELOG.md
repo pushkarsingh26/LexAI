@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0 (2026-12-22)
+
+- Added matter-specific A4 printable research notes with native browser printing, saved citations and refusals, and pinned authoritative text.
+- Added 40 text-grounded evaluation cases covering four indexed legal documents and out-of-scope refusals.
+- Verified 68 backend tests, frontend typecheck/build, bounded Edge print smoke and SQLite integrity.
+
 ## Day 3 Phase 1 (2026-12-22)
 
 - Added a searchable legal library with expandable chapter and provision navigation and official PDF references.
@@ -27,4 +33,3 @@
 - Added the FastAPI foundation with SQLite readiness, foreign-key enforcement, structured logs, and restricted development CORS.
 - Added the React landing page with live health checks and loading, unavailable, and connected states.
 - Added pinned dependencies, five passing backend test cases, Windows setup instructions, and phase handoff documentation.
-

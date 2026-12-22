@@ -86,3 +86,10 @@ Next phase is hybrid retrieval. The research API continues using FTS5.
 - Added named and restorable research threads, persisted history with citations/refusals, and thread-specific provision pins. Existing question-only research requests remain compatible.
 - Verified additive SQLite migration against an isolated baseline copy, 66 backend tests, frontend typecheck/build, and one bounded Edge browser smoke. No live model requests or corpus/index reprocessing performed.
 - Implementation commit 0e592a8. See [handover](HANDOVER.md) for API, migration, limitations and Phase 2 starting instructions.
+
+## Day 3 Phase 2 complete on 2026-12-22
+
+- Added matter-specific printable research notes with native browser printing, A4 styling, saved citations and refusals, and pinned authoritative provisions.
+- Added the 40-case text-grounded dataset at data/evaluation/questions.json with 34 answer cases and 6 refusals.
+- Verified 68 backend tests, frontend typecheck/build, bounded Edge print smoke, SQLite integrity and foreign-key enforcement. See DAY_3_REPORT.md and TEST_RESULTS.md.
+- Day 3 milestone complete. Day 4 evaluation is deferred.

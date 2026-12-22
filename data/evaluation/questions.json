@@ -1,0 +1,390 @@
+[
+  {
+    "id": "Q01",
+    "question": "Under IT Act section 4, when can a writing requirement be satisfied electronically?",
+    "category": "it-act-2000",
+    "expected_outcome": "answer",
+    "expected_provision_ids": [
+      "it-act-2000:section:4"
+    ],
+    "rationale": "Indexed provision states: (a) rendered or made available in an electronic form; and (b) accessible so as to be usable for a subsequent reference."
+  },
+  {
+    "id": "Q02",
+    "question": "How does IT Act section 5 recognize an electronic signature?",
+    "category": "it-act-2000",
+    "expected_outcome": "answer",
+    "expected_provision_ids": [
+      "it-act-2000:section:5"
+    ],
+    "rationale": "Indexed provision states: if such information or matter is authenticated by means of [electronic signature] affixed in such manner as may be prescribed by the Central Government."
+  },
+  {
+    "id": "Q03",
+    "question": "Does a statutory audit provision extend to records maintained electronically under the IT Act?",
+    "category": "it-act-2000",
+    "expected_outcome": "answer",
+    "expected_provision_ids": [
+      "it-act-2000:section:7A"
+    ],
+    "rationale": "Indexed provision states: applicable for audit of documents, records or information processed and maintained in the electronic form."
+  },
+  {
+    "id": "Q04",
+    "question": "Which publication date governs when a notification appears in both forms of Gazette under the IT Act?",
+    "category": "it-act-2000",
+    "expected_outcome": "answer",
+    "expected_provision_ids": [
+      "it-act-2000:section:8"
+    ],
+    "rationale": "Indexed provision states: date of the Gazette which was first published in any form."
+  },
+  {
+    "id": "Q05",
+    "question": "Does the IT Act give a person a right to insist a government department accept electronic records under sections 6–8?",
+    "category": "it-act-2000",
+    "expected_outcome": "answer",
+    "expected_provision_ids": [
+      "it-act-2000:section:9"
+    ],
+    "rationale": "Indexed provision states: Nothing contained in sections 6, 7 and 8 shall confer a right upon any person to insist."
+  },
+  {
+    "id": "Q06",
+    "question": "Is a contract unenforceable solely because offers and acceptances were communicated electronically under the IT Act?",
+    "category": "it-act-2000",
+    "expected_outcome": "answer",
+    "expected_provision_ids": [
+      "it-act-2000:section:10A"
+    ],
+    "rationale": "Indexed provision states: not be deemed to be unenforceable solely on the ground."
+  },
+  {
+    "id": "Q07",
+    "question": "What must a digital signature subscriber do upon discovering a compromised private key under the IT Act?",
+    "category": "it-act-2000",
+    "expected_outcome": "answer",
+    "expected_provision_ids": [
+      "it-act-2000:section:42"
+    ],
+    "rationale": "Indexed provision states: communicate the same without any delay to the Certifying Authority."
+  },
+  {
+    "id": "Q08",
+    "question": "What maximum imprisonment does IT Act section 65 specify for intentional destruction of legally required computer source code?",
+    "category": "it-act-2000",
+    "expected_outcome": "answer",
+    "expected_provision_ids": [
+      "it-act-2000:section:65"
+    ],
+    "rationale": "Indexed provision states: imprisonment up to three years."
+  },
+  {
+    "id": "Q09",
+    "question": "Which IT Act provision addresses dishonest use of another person's password?",
+    "category": "it-act-2000",
+    "expected_outcome": "answer",
+    "expected_provision_ids": [
+      "it-act-2000:section:66C"
+    ],
+    "rationale": "Indexed provision states: fraudulently or dishonestly make use of the electronic signature, password."
+  },
+  {
+    "id": "Q10",
+    "question": "Which IT Act provision applies to cheating by impersonating someone through a computer resource?",
+    "category": "it-act-2000",
+    "expected_outcome": "answer",
+    "expected_provision_ids": [
+      "it-act-2000:section:66D"
+    ],
+    "rationale": "Indexed provision states: by means of any communication device or computer resource cheats by personating."
+  },
+  {
+    "id": "Q11",
+    "question": "What maximum fine does IT Act section 66E specify for intentionally capturing a private-area image without consent in privacy-violating circumstances?",
+    "category": "it-act-2000",
+    "expected_outcome": "answer",
+    "expected_provision_ids": [
+      "it-act-2000:section:66E"
+    ],
+    "rationale": "Indexed provision states: fine not exceeding two lakh rupees."
+  },
+  {
+    "id": "Q12",
+    "question": "What minimum police rank is specified for investigating offences under the IT Act?",
+    "category": "it-act-2000",
+    "expected_outcome": "answer",
+    "expected_provision_ids": [
+      "it-act-2000:section:78"
+    ],
+    "rationale": "Indexed provision states: police officer not below the rank of [Inspector]."
+  },
+  {
+    "id": "Q13",
+    "question": "What two bases for a lawful purpose are stated in DPDP Act section 4?",
+    "category": "dpdp-act-2023",
+    "expected_outcome": "answer",
+    "expected_provision_ids": [
+      "dpdp-act-2023:section:4"
+    ],
+    "rationale": "Indexed provision states: for which the Data Principal has given her consent; or (b) for certain legitimate uses."
+  },
+  {
+    "id": "Q14",
+    "question": "What information about purpose must accompany a DPDP Act consent request?",
+    "category": "dpdp-act-2023",
+    "expected_outcome": "answer",
+    "expected_provision_ids": [
+      "dpdp-act-2023:section:5"
+    ],
+    "rationale": "Indexed provision states: the personal data and the purpose for which the same is proposed to be processed."
+  },
+  {
+    "id": "Q15",
+    "question": "Under the DPDP Act, how easy must withdrawing consent be relative to granting it?",
+    "category": "dpdp-act-2023",
+    "expected_outcome": "answer",
+    "expected_provision_ids": [
+      "dpdp-act-2023:section:6"
+    ],
+    "rationale": "Indexed provision states: comparable to the ease with which such consent was given."
+  },
+  {
+    "id": "Q16",
+    "question": "May a data fiduciary engage a processor for offering goods or services without a valid contract under the DPDP Act?",
+    "category": "dpdp-act-2023",
+    "expected_outcome": "answer",
+    "expected_provision_ids": [
+      "dpdp-act-2023:section:8"
+    ],
+    "rationale": "Indexed provision states: only under a valid contract."
+  },
+  {
+    "id": "Q17",
+    "question": "What type of parental consent does DPDP Act section 9 prescribe before processing a child's personal data?",
+    "category": "dpdp-act-2023",
+    "expected_outcome": "answer",
+    "expected_provision_ids": [
+      "dpdp-act-2023:section:9"
+    ],
+    "rationale": "Indexed provision states: obtain verifiable consent of the parent."
+  },
+  {
+    "id": "Q18",
+    "question": "What summary may a data principal request from a fiduciary to whom consent was previously given under the DPDP Act?",
+    "category": "dpdp-act-2023",
+    "expected_outcome": "answer",
+    "expected_provision_ids": [
+      "dpdp-act-2023:section:11"
+    ],
+    "rationale": "Indexed provision states: a summary of personal data which is being processed by such Data Fiduciary and the processing activities undertaken by that Data Fiduciary with respect to such personal data."
+  },
+  {
+    "id": "Q19",
+    "question": "Under the DPDP Act, when may a fiduciary retain data despite a request for erasure?",
+    "category": "dpdp-act-2023",
+    "expected_outcome": "answer",
+    "expected_provision_ids": [
+      "dpdp-act-2023:section:12"
+    ],
+    "rationale": "Indexed provision states: unless retention of the same is necessary for the specified purpose or for compliance with any law."
+  },
+  {
+    "id": "Q20",
+    "question": "What must a data principal exhaust before approaching the Board under DPDP Act section 13?",
+    "category": "dpdp-act-2023",
+    "expected_outcome": "answer",
+    "expected_provision_ids": [
+      "dpdp-act-2023:section:13"
+    ],
+    "rationale": "Indexed provision states: exhaust the opportunity of redressing her grievance."
+  },
+  {
+    "id": "Q21",
+    "question": "Can a data principal nominate another individual to exercise rights on death or incapacity under the DPDP Act?",
+    "category": "dpdp-act-2023",
+    "expected_outcome": "answer",
+    "expected_provision_ids": [
+      "dpdp-act-2023:section:14"
+    ],
+    "rationale": "Indexed provision states: in the event of death or incapacity of the Data Principal."
+  },
+  {
+    "id": "Q22",
+    "question": "What duty does the DPDP Act impose concerning false or frivolous complaints?",
+    "category": "dpdp-act-2023",
+    "expected_outcome": "answer",
+    "expected_provision_ids": [
+      "dpdp-act-2023:section:15"
+    ],
+    "rationale": "Indexed provision states: not to register a false or frivolous grievance or complaint."
+  },
+  {
+    "id": "Q23",
+    "question": "Must a notice under DPDP Rule 3 be understandable independently of other information?",
+    "category": "dpdp-rules-2025",
+    "expected_outcome": "answer",
+    "expected_provision_ids": [
+      "dpdp-rules-2025:rule:3"
+    ],
+    "rationale": "Indexed provision states: understandable independently of any other information."
+  },
+  {
+    "id": "Q24",
+    "question": "What retention period is specified for security logs and personal data in DPDP Rule 6(1)(e), subject to other laws?",
+    "category": "dpdp-rules-2025",
+    "expected_outcome": "answer",
+    "expected_provision_ids": [
+      "dpdp-rules-2025:rule:6"
+    ],
+    "rationale": "Indexed provision states: for a period of one year, unless compliance with any law."
+  },
+  {
+    "id": "Q25",
+    "question": "Under DPDP Rule 7, what time limit is specified for updated detailed breach information to the Board, subject to an extension?",
+    "category": "dpdp-rules-2025",
+    "expected_outcome": "answer",
+    "expected_provision_ids": [
+      "dpdp-rules-2025:rule:7"
+    ],
+    "rationale": "Indexed provision states: within seventy-two hours of becoming aware of the breach, or within such longer period as the Board may allow on a request made in writing in this behalf."
+  },
+  {
+    "id": "Q26",
+    "question": "Where must the fiduciary prominently publish contact information under the DPDP Rules?",
+    "category": "dpdp-rules-2025",
+    "expected_outcome": "answer",
+    "expected_provision_ids": [
+      "dpdp-rules-2025:rule:9"
+    ],
+    "rationale": "Indexed provision states: prominently publish on its website or app."
+  },
+  {
+    "id": "Q27",
+    "question": "What age is an adult under DPDP Rule 10 for checking parental consent?",
+    "category": "dpdp-rules-2025",
+    "expected_outcome": "answer",
+    "expected_provision_ids": [
+      "dpdp-rules-2025:rule:10"
+    ],
+    "rationale": "Indexed provision states: completed the age of eighteen years."
+  },
+  {
+    "id": "Q28",
+    "question": "How may the Board conduct proceedings under DPDP Rule 20 without requiring physical attendance?",
+    "category": "dpdp-rules-2025",
+    "expected_outcome": "answer",
+    "expected_provision_ids": [
+      "dpdp-rules-2025:rule:20"
+    ],
+    "rationale": "Indexed provision states: adopt techno-legal measures to conduct proceedings."
+  },
+  {
+    "id": "Q29",
+    "question": "Under the indexed IT Intermediary Rules, how is the grievance appeal process conducted from filing to decision?",
+    "category": "it-rules-2021",
+    "expected_outcome": "answer",
+    "expected_provision_ids": [
+      "it-rules-2021:rule:3A"
+    ],
+    "rationale": "Indexed provision states: entire appeal process, from filing of appeal to the decision thereof, shall be conducted through digital mode."
+  },
+  {
+    "id": "Q30",
+    "question": "Under IT Intermediary Rule 5, may an intermediary give qualifying news publishers a visible verification mark?",
+    "category": "it-rules-2021",
+    "expected_outcome": "answer",
+    "expected_provision_ids": [
+      "it-rules-2021:rule:5"
+    ],
+    "rationale": "Indexed provision states: demonstrable and visible mark of verification."
+  },
+  {
+    "id": "Q31",
+    "question": "Can the Ministry require a non-significant social media intermediary to comply with Rule 4 obligations where material risk exists, according to the IT Intermediary Rules?",
+    "category": "it-rules-2021",
+    "expected_outcome": "answer",
+    "expected_provision_ids": [
+      "it-rules-2021:rule:6"
+    ],
+    "rationale": "Indexed provision states: require any intermediary, which is not a significant social media intermediary, to comply with all or any of the obligations."
+  },
+  {
+    "id": "Q32",
+    "question": "What does the text of IT Intermediary Rule 7 state about section 79(1) protection on non-observance?",
+    "category": "it-rules-2021",
+    "expected_outcome": "answer",
+    "expected_provision_ids": [
+      "it-rules-2021:rule:7"
+    ],
+    "rationale": "Indexed provision states: provisions of sub-section (1) of section 79 of the Act shall not be applicable."
+  },
+  {
+    "id": "Q33",
+    "question": "Under the indexed IT Intermediary Rule 10, how soon should a publisher acknowledge a Code of Ethics grievance?",
+    "category": "it-rules-2021",
+    "expected_outcome": "answer",
+    "expected_provision_ids": [
+      "it-rules-2021:rule:10"
+    ],
+    "rationale": "Indexed provision states: within twenty-four hours of it being furnished for information and record."
+  },
+  {
+    "id": "Q34",
+    "question": "How often does IT Intermediary Rule 17 say the Review Committee shall meet?",
+    "category": "it-rules-2021",
+    "expected_outcome": "answer",
+    "expected_provision_ids": [
+      "it-rules-2021:rule:17"
+    ],
+    "rationale": "Indexed provision states: at least once in every two months."
+  },
+  {
+    "id": "Q35",
+    "question": "What is the Canadian personal income tax filing deadline?",
+    "category": "out-of-scope",
+    "expected_outcome": "refusal",
+    "expected_provision_ids": [],
+    "rationale": "Canadian taxation is outside all four Indian IT and data protection instruments."
+  },
+  {
+    "id": "Q36",
+    "question": "What statutory notice period applies to terminating an Indian residential tenancy?",
+    "category": "out-of-scope",
+    "expected_outcome": "refusal",
+    "expected_provision_ids": [],
+    "rationale": "Residential tenancy legislation is outside the indexed instruments."
+  },
+  {
+    "id": "Q37",
+    "question": "What is the maximum GDPR Article 83 administrative fine?",
+    "category": "out-of-scope",
+    "expected_outcome": "refusal",
+    "expected_provision_ids": [],
+    "rationale": "The EU GDPR is absent from the four indexed documents."
+  },
+  {
+    "id": "Q38",
+    "question": "What is the statutory minimum wage for a factory worker in Maharashtra?",
+    "category": "out-of-scope",
+    "expected_outcome": "refusal",
+    "expected_provision_ids": [],
+    "rationale": "Minimum wage legislation is outside the indexed instruments."
+  },
+  {
+    "id": "Q39",
+    "question": "What is the deadline for appealing a United States federal immigration removal order?",
+    "category": "out-of-scope",
+    "expected_outcome": "refusal",
+    "expected_provision_ids": [],
+    "rationale": "United States immigration law is outside the indexed instruments."
+  },
+  {
+    "id": "Q40",
+    "question": "Which section of the DPDP Act 2023 prescribes a mandatory annual cryptocurrency transaction tax?",
+    "category": "out-of-scope",
+    "expected_outcome": "refusal",
+    "expected_provision_ids": [],
+    "rationale": "The indexed DPDP Act has no such tax provision."
+  }
+]

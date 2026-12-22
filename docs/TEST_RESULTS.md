@@ -168,3 +168,16 @@ Python 3.14.3, Node 24.11.0, npm 11.6.1. The temporary audit launcher capped Tex
 | git diff --cached --check | Passed before implementation commit 0e592a8. |
 
 Python 3.14.3, Node 24.11.0, npm 11.6.1. Existing environment reused. No live LLM requests, dependency installation, corpus reprocessing or re-embedding. Smoke mutations were confined to the temporary backup. Startup retains the existing FTS projection refresh behavior.
+
+## Day 3 Phase 2 verification (2026-12-22)
+
+| Command or check | Observed result |
+| --- | --- |
+| From backend, .venv/Scripts/python.exe -m pytest -q | 68 passed in 10.36 s, one full run. Includes print-source completeness, citation/pin preservation, empty matter isolation, and evaluation structure and authoritative evidence checks. |
+| From frontend, npm run build | Typecheck (tsc --noEmit) passed once; Vite 8.4.4 production build passed once (174 ms). |
+| node --check $env:TEMP/lexai-day3-phase2-smoke.mjs; node $env:TEMP/lexai-day3-phase2-smoke.mjs | Syntax check and one bounded Edge CDP smoke passed. Vite production preview and FastAPI used an isolated SQLite backup and blocked TextModel generation. Verified saved questions/answers, exact cited excerpts, full pinned provision, official PDF page link, print invocation, print-only visibility, PDF generation and isolated empty matter. |
+| Inline Python SQLite dataset validation | 40 unique cases, 34 canonical answer identifiers and exact rationale excerpts matched authoritative text; six refusals have no expected citations. |
+| backend/.venv/Scripts/python.exe -m pytest -q backend/tests/test_evaluation_dataset.py | Targeted dataset test passed after rationale refinement. Two intermediate refinement scripts failed assertions due to mismatched case IDs/text; no writes occurred on those attempts. Final refinement keyed by canonical identifiers passed. |
+| Read-only SQLite PRAGMAs and counts | integrity_check ok; foreign_key_check empty; foreign_keys 1. Documents 4, sections 229, chunks 1471, threads 6, answers 6, citations 3. Original database preserved. |
+
+No live LLM calls or network corpus requests. Existing dependencies and indexes reused. Browser print invocation was intercepted to verify the native call and CDP generated the PDF without an interactive print dialog.

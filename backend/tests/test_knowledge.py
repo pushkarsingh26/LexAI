@@ -334,3 +334,27 @@ def test_threads_history_isolation_and_pins(research_client):
     assert client.put(f"/threads/{a}/pins/malformed").status_code == 422
     assert client.put(f"/threads/{a}/pins/sample-act:section:999").status_code == 404
     assert client.post("/research", json={"question": "Section 66C", "thread_id": 999999}).status_code == 404
+
+
+def test_printable_note_api_data(research_client):
+    client = research_client
+    model = MockModel(model_output())
+    client.app.state.text_model.close()
+    client.app.state.text_model = model
+    matter = client.post("/threads", json={"title": "Printable matter"}).json()
+    empty = client.post("/threads", json={"title": "Empty matter"}).json()
+    answer = client.post("/research", json={"question": "Explain section 66C", "thread_id": matter["id"]}).json()
+    refusal = client.post("/research", json={"question": "Canadian tax filing deadline", "thread_id": matter["id"]}).json()
+    assert client.put(f"/threads/{matter['id']}/pins/{SECOND_ID}").status_code == 200
+    saved = client.get(f"/threads/{matter['id']}").json()
+    assert saved["title"] == matter["title"]
+    assert [entry["answer"] for entry in saved["history"]] == [answer["answer"], refusal["answer"]]
+    assert saved["history"][0]["question"] == "Explain section 66C"
+    assert saved["history"][0]["citations"] == answer["citations"]
+    assert saved["history"][1]["status"] == "unsupported"
+    assert saved["history"][1]["citations"] == []
+    assert [pin["id"] for pin in saved["pins"]] == [SECOND_ID]
+    pin = client.get(f"/sections/{SECOND_ID}").json()
+    assert pin["text"] == TEXT and pin["provenance"]["source_url"] == "https://example.gov.in/act.pdf"
+    assert client.get(f"/threads/{empty['id']}").json() == {**empty, "history": [], "pins": []}
+    assert len(model.calls) == 1

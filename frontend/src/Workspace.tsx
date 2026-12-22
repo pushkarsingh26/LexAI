@@ -1,7 +1,8 @@
 import { useEffect, useState, type FormEvent } from 'react'
+import { PrintableNote, type Note } from './PrintableNote'
 import { Research, type Result } from './Research'
 import { Library, ProvisionReader } from './Library'
-import { button, input, request, type Thread, type Provision } from './api'
+import { button, input, request, type Thread, type Provision, type FullProvision } from './api'
 
 type Detail = Thread & { history: Result[]; pins: Provision[] }
 
@@ -79,8 +80,22 @@ export function Workspace({ base }: { base: string }) {
     const data = await request<Detail>(base, '/threads/' + threadId)
     setDetail(old => old?.id === threadId ? { ...old, pins: data.pins } : old)
   }
+  const [note, setNote] = useState<Note | null>(null)
+  async function exportNote() {
+    if (!current) return
+    setBusy(true)
+    setError('')
+    try {
+      const saved = await request<Detail>(base, '/threads/' + current.id)
+      const pins = await Promise.all(saved.pins.map(pin =>
+        request<FullProvision>(base, '/sections/' + encodeURIComponent(pin.id))))
+      setNote({ ...saved, pins, generated: new Date().toLocaleString() })
+    } catch { setError('Unable to prepare complete research note.') }
+    finally { setBusy(false) }
+  }
   const current = detail?.id === selected ? detail : null
   return <div className="space-y-6">
+    {note && <PrintableNote note={note} />}
     <nav aria-label="Workspace" className="flex flex-wrap gap-2">
       <button className={button} aria-pressed={page === 'research'} onClick={() => setPage('research')}>Research threads</button>
       <button className={button} aria-pressed={page === 'library'} onClick={() => setPage('library')}>Legal library</button>
@@ -98,6 +113,7 @@ export function Workspace({ base }: { base: string }) {
         <input id="new-thread" name="title" className={input} placeholder="New matter name" required maxLength={100} />
         <button className={button} disabled={busy}>Create thread</button>
       </form>
+      {current && <button className={button} disabled={busy} onClick={() => void exportNote()}>Print / Save as PDF</button>}
       {current && <form onSubmit={rename} className="flex flex-wrap gap-2">
         <label htmlFor="rename-thread" className="sr-only">Rename thread</label>
         <input id="rename-thread" className={input} value={name} onChange={event => setName(event.target.value)} required maxLength={100} />
