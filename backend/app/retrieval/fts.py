@@ -69,7 +69,8 @@ def retrieve_fts(
     exact = []
     if references:
         statement = select(Section).join(Document).where(
-            Document.verification_status == "verified",
+            (Document.verification_status == "verified") |
+            ((Document.verification_status == "unverified") & (Document.legal_status == "user-uploaded")),
             tuple_(Section.provision_type, Section.provision_number).in_(references),
         )
         if scopes:
@@ -105,7 +106,8 @@ def retrieve_fts(
         if section is None:
             continue
         document = session.get(Document, section.document_id)
-        if document is None or document.verification_status != "verified":
+        if document is None or (document.verification_status != "verified" and not (
+            document.verification_status == "unverified" and document.legal_status == "user-uploaded")):
             continue
         chunk = _choose_chunk(session, section, _match_expression(answer_terms) or match, max_chars)
         if chunk is None:

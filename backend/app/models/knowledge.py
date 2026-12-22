@@ -1,7 +1,7 @@
 from datetime import datetime
 
 from sqlalchemy import (
-    JSON, CheckConstraint, ForeignKey, ForeignKeyConstraint, Text, UniqueConstraint, func,
+    JSON, LargeBinary, CheckConstraint, ForeignKey, ForeignKeyConstraint, Text, UniqueConstraint, func,
 )
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -100,3 +100,19 @@ class Citation(Created, Base):
     page_start: Mapped[int | None]
     page_end: Mapped[int | None]
     excerpt: Mapped[str | None] = mapped_column(Text)
+
+
+class UploadedSource(Base):
+    __tablename__ = "uploaded_sources"
+
+    document_id: Mapped[str] = mapped_column(ForeignKey("documents.id"), primary_key=True)
+    filename: Mapped[str]
+    media_type: Mapped[str]
+    content: Mapped[bytes] = mapped_column(LargeBinary)
+
+
+class UploadedEmbedding(Base):
+    __tablename__ = "uploaded_embeddings"
+
+    chunk_id: Mapped[str] = mapped_column(ForeignKey("chunks.id"), primary_key=True)
+    vector: Mapped[bytes] = mapped_column(LargeBinary)

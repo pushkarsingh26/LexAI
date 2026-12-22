@@ -74,3 +74,51 @@ Latest actual production evaluation supplied for this baseline: 28/34
 The result file data/evaluation/result-c3f051c0da374c589aa40812a336b693.json
 was preserved; no evaluation was rerun. Uploads remain deferred by the
 current installer-only scope. No version tag or Day 5 work.
+
+## Day 4 Phase 2B — authenticated upload API
+
+Backend-only implementation. POST /documents/upload accepts raw PDF or HTML
+bytes with a Bearer session token, the required filename query parameter,
+matching application/pdf or text/html Content-Type, and optional document_type
+(act by default, or rules). Returns 201 with document ID, provision/chunk
+counts and unverified status. Invalid files return 422, oversize files 413,
+duplicate SHA-256 contents 409, and unavailable embedding service 503.
+Authenticated GET /documents/{document_id}/source serves an attachment;
+untrusted HTML is never served as an executable page.
+
+The upload service reuses the existing extraction, provision parser and
+snapshot insertion helpers. It sanitizes the filename to a bounded basename,
+stores source bytes in SQLite, and records uploader, content hash, media type,
+original filename, page provenance and immutable upload-derived provision IDs.
+Limits are 5 MiB, 200 PDF pages, 500,000 extracted characters and 1,000
+chunks. Uploaded documents are explicitly unverified with legal status
+user-uploaded. They are visible in the authenticated shared library and can
+be retrieved and cited with their actual status and exact stored excerpts.
+The provider instruction distinguishes them from official legislation.
+
+FTS inserts are scoped to the new document. Upload embeddings use existing
+MiniLM with batches of 16; vectors are stored separately in SQLite and merged
+with the official semantic index at research time. Publication of bytes,
+metadata, provisions, chunks, vectors and FTS rows occurs in a single
+transaction. Existing official index bytes are untouched. Duplicate checking
+is repeated inside the serialized write transaction.
+
+Verification from backend:
+- .venv/Scripts/python.exe -m pytest tests/test_upload.py tests/test_legal_parser.py tests/test_semantic.py tests/test_fts.py tests/test_knowledge.py tests/test_hybrid.py tests/test_phase4.py -q
+  passed 67 tests in 11.21 s after correcting a collection syntax error.
+- .venv/Scripts/python.exe -m pytest tests/test_upload.py -q
+  passed 1 test in 2.20 s after changing the test to import the official
+  corpus into a new isolated database.
+- Fixture uploads verified PDF page provenance, HTML text extraction without
+  script text, safe attachment download, authorization, extension/type/size
+  validation, duplicate rejection, library search, semantic/keyword research
+  retrieval, exact citation validation, all 229 verified provisions preserved,
+  database integrity and foreign-key checks, rollback after a forced FTS
+  insertion failure and identical official index SHA-256.
+
+The existing parser supports textual PDFs and numbered legal HTML headings;
+OCR and arbitrary layouts are outside this implementation. Uploads are shared
+with authenticated library users. Original-source links require authentication
+and a stable API origin; frontend upload controls, authenticated download
+interaction and unverified labels in the UI remain future work. No frontend or
+installer modifications, index rebuild, provider evaluation, push or tag.

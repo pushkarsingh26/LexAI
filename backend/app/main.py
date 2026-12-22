@@ -10,6 +10,7 @@ from app.api.health import router
 from app.api.auth import router as auth_router
 from app.api.evaluation import router as evaluation_router
 from app.services.auth import current_user
+from app.api.upload import router as upload_router
 from app.api.knowledge import router as knowledge_router
 from app.api.research import router as research_router
 from app.api.threads import router as threads_router
@@ -56,6 +57,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     application.include_router(router)
     application.include_router(auth_router)
     application.include_router(evaluation_router)
+    application.include_router(upload_router)
     application.include_router(knowledge_router, dependencies=[Depends(current_user)])
     application.include_router(research_router)
     application.include_router(threads_router)

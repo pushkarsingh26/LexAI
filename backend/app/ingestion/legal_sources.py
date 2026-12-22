@@ -101,6 +101,7 @@ def pdf_lines(
 def extract_pdf(
     data: bytes, *, english_pages: tuple[int, int] | None = None,
     note_size: float | None = None, table_pages: range = range(0),
+    max_pages: int | None = None,
 ) -> Extracted:
     if not data.startswith(b"%PDF-"):
         raise ExtractionError("missing PDF signature")
@@ -108,6 +109,8 @@ def extract_pdf(
         with pymupdf.open(stream=data, filetype="pdf") as pdf:
             if pdf.needs_pass or pdf.is_repaired or not len(pdf):
                 raise ExtractionError("PDF is encrypted, structurally damaged or empty")
+            if max_pages is not None and len(pdf) > max_pages:
+                raise ExtractionError(f"PDF exceeds the {max_pages}-page upload limit")
             first, last = english_pages or (1, len(pdf))
             if not 1 <= first <= last <= len(pdf):
                 raise ExtractionError("English page range is outside the physical PDF")

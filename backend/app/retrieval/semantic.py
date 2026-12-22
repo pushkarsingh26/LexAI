@@ -201,6 +201,17 @@ class SemanticSearch:
         metadata, vectors = load_index(self.index_path)
         if fingerprint(identities(corpus_rows(session))) != metadata["corpus_fingerprint"]:
             raise SemanticUnavailable("Semantic index is stale; rebuild before searching")
+        uploaded = session.execute(text("""
+            SELECT e.chunk_id, c.section_id, e.vector
+            FROM uploaded_embeddings e JOIN chunks c ON c.id=e.chunk_id
+            ORDER BY e.chunk_id
+        """)).all()
+        if uploaded:
+            extra = np.stack([np.frombuffer(row.vector, dtype=np.float32) for row in uploaded])
+            vectors = np.concatenate((vectors, normalize(extra)))
+            metadata["chunks"] += [
+                {"chunk_id": row.chunk_id, "section_id": row.section_id} for row in uploaded
+            ]
         query = normalize(self.encoder.encode([question]))[0]
         scores = vectors @ query
         order = np.argsort(-scores, kind="stable")

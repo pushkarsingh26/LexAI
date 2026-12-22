@@ -22,7 +22,7 @@ Otherwise return {"status":"answered","evidence_ids":["exact supplied evidence_i
 Select only the minimum relevant passages needed to answer the question, in answer order.
 Every selected passage will be quoted exactly by the backend. Do not generate quotations,
 claims, URLs or explanatory prose. Never select irrelevant or merely related passages.
-Describe what the source edition says. Do not infer current enforceability, commencement, or
+Describe what the source edition says. User-uploaded sources are unverified and must never be treated as official legislation. Do not infer current enforceability, commencement, or
 the effect of an omitted provision. If asked for legal advice or a conclusion absent from the
 provided source text, refuse. Use no surrounding prose or code fences.
 """.strip()
@@ -65,7 +65,8 @@ def validate(session: Session, raw: str, evidence: dict[str, Evidence],
         if section is None or chunk is None or chunk.section_id != section.id:
             raise UnverifiedAnswer("Citation does not resolve to its authoritative provision")
         document = session.get(Document, section.document_id)
-        if (document is None or document.verification_status != "verified"
+        if (document is None or (document.verification_status != "verified" and not (
+            document.verification_status == "unverified" and document.legal_status == "user-uploaded"))
             or excerpt not in chunk.text or excerpt not in section.text
             or chunk.text != section.text[chunk.text_start:chunk.text_end]
             or item.text not in chunk.text):
