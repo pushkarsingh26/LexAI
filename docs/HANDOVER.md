@@ -266,3 +266,28 @@ ground truth are unchanged.
 Phase 1B.3 complete offline. Fresh targeted/full live evaluation and any
 subsequent accuracy assessment require the next authorized phase. The actual
 Day 5 live accuracy remains unverified.
+
+## Day 5 Phase 1C — human manual testing startup (2026-12-22)
+
+Application baseline 4e0832d. Started existing `start.ps1` with the existing
+Python virtual environment and Node installation. The backend and frontend
+remain running on loopback at http://127.0.0.1:8000 and
+http://127.0.0.1:5173 respectively. API `/health` returned status and database
+`ok`; frontend HTTP returned 200. Chrome is open at the LexAI sign-in page
+and displays Backend connected.
+
+Configured provider order: Gemini (`gemini-4-hydrogen`), then NVIDIA
+(`nvidia/nemotron-3.5-lightning-30b-a3b`). The application's provider resolver
+accepted both configurations with credentials present. No credentials were
+printed and no model calls were made, so live provider response remains
+unverified. Database checks found 4 documents, 229 provisions, 1,471 chunks,
+matching FTS counts, foreign keys enabled and zero violations. The semantic
+index loaded as 1,471 x 384 vectors with a matching database fingerprint;
+local model and tokenizer files are present. Six research threads, six answers
+and three citations remain. There are zero registered users. Manual sign-in
+requires the operator to create the first account using the existing command
+in LOCAL_SETTINGS.md; no account or research data was reset.
+
+Startup is healthy; authenticated manual testing is pending initial account
+setup. No application edits, automated browser testing, research submissions,
+or 40-question evaluation were performed.

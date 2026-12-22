@@ -333,3 +333,17 @@ No dependencies added.
 Tests use offline mock providers and isolated usage logs. The original
 configured database was checked read-only; no migration or index regeneration
 was invoked. No live evaluation or live accuracy claim.
+
+## Day 5 Phase 1C — startup verification (2026-12-22)
+
+- `Start-Process powershell ... -File start.ps1` launched the existing servers.
+- `Invoke-RestMethod http://127.0.0.1:8000/health -TimeoutSec 8`: status ok, database ok.
+- `Invoke-WebRequest http://127.0.0.1:5173 -UseBasicParsing -TimeoutSec 8`: HTTP 200.
+- Inline venv Python using Settings, configured_providers, Database, load_index,
+  corpus_rows, identities and fingerprint: two eligible providers, 4 documents,
+  229 sections and 1,471 chunks (matching FTS counts), foreign keys 1 and zero
+  violations, semantic vector shape (1471, 384) and matching corpus fingerprint.
+- `Get-NetTCPConnection -State Listen -LocalPort 8000,5173`: both loopback listeners active.
+- Chrome opened to frontend URL, showing sign-in and Backend connected.
+- Zero users; six threads, six answers, three citations. No model requests,
+  browser test automation, research submissions or evaluation run.
