@@ -306,3 +306,30 @@ the chosen expected provision was outside the retrieval limit. The supported
 multi-source regression using consent-withdrawal ease passed with both
 instruments cited. All six unchanged benchmark refusals prevented provider
 calls. No live evaluation or dependency/corpus/embedding changes.
+
+## Day 5 Phase 1B.3 — failure diagnostics and final offline checks
+
+Baseline 04d35fd. Reused Python 3.14.3, Node 24.11.0, npm 11.6.1.
+No dependencies added.
+
+| Actual command/check | Result |
+|---|---|
+| From backend, .venv/Scripts/python.exe -m pytest tests/test_failure_diagnostics.py tests/test_knowledge.py tests/test_phase4.py -q | 35 passed in 4.44 s during implementation |
+| From backend, .venv/Scripts/python.exe -m pytest tests/test_failure_diagnostics.py -q | 13 passed in 1.88 s, including simulated Q31/Q34 |
+| From backend, .venv/Scripts/python.exe -m pytest tests/test_failure_diagnostics.py tests/test_phase4.py tests/test_false_refusals.py -q | 44 passed in 3.94 s; all six refusal cases prevented provider calls |
+| From backend, .venv/Scripts/python.exe -m pytest -q | First integration 120 passed in 15.01 s; final 122 passed in 14.45 s |
+| From frontend, npm run typecheck; npm run build | Passed; Vite build 200 ms |
+| Inline Python SQLAlchemy integrity_check, foreign_keys and foreign_key_check against configured original database | integrity ok; foreign_keys=1; zero foreign-key violations; 4 documents, 229 sections, 1471 chunks, matching FTS counts 229/1471 |
+| Inline Python PyMuPDF page counts and SHA-256 across source registry | All 19 original PDFs matched registered hashes, byte sizes and page counts |
+| Inline Python processed provision text comparison, load_index, corpus fingerprint and MiniLM file hashes | All 229 texts matched; vector shape (1471, 384); fingerprint 99c395c23392e08e5fa0e8dfb07aad543904ea6aabbc00a73cbb5c6d7ad66187; model and tokenizer hashes matched |
+| Get-FileHash of processed corpus, semantic index, preserved evaluation artifact and ground truth before/after verification | All hashes unchanged (below) |
+| git diff --check | Passed |
+
+- provisions.jsonl: e7df60ef4bedb644a7d939645bc7a177a9e1fde3a9b1f56481e2c4059e73e1cc
+- semantic.npz: 3c9e6a9e4c859f1b6ae3a46e78983f62fe165824f92fa14bc2df4c9fbe0dfbe0
+- preserved evaluation: e725e6fceebf0670b3e5716534c5f17b38001859de2ff9796a3d3ec3b3057b4b
+- questions.json: 070a22cbff078a07a7d358507d4fa76484bd6f206b512010d1df563c89963d97
+
+Tests use offline mock providers and isolated usage logs. The original
+configured database was checked read-only; no migration or index regeneration
+was invoked. No live evaluation or live accuracy claim.

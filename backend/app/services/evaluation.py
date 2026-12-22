@@ -58,10 +58,12 @@ def evaluate(database, settings: Settings, model: TextModel, directory: Path = D
             row.update(status=response.status, actual_ids=[c.provision_id for c in response.citations],
                        provider=response.provider, model=response.model,
                        citations=[c.model_dump() for c in response.citations])
-        except ProviderUnavailable:
-            row["status"] = "provider_failure"
-        except UnverifiedAnswer:
-            row["status"] = "verification_failure"
+        except ProviderUnavailable as error:
+            row.update(status="provider_failure", reason_code=error.reason_code.value,
+                       provider=error.provider, model=error.model)
+        except UnverifiedAnswer as error:
+            row.update(status="verification_failure", reason_code=error.reason_code.value,
+                       provider=error.provider, model=error.model)
         except Exception as error:
             logger.error("Evaluation %s failed: %s", case["id"], type(error).__name__)
             row["status"] = "internal_failure"

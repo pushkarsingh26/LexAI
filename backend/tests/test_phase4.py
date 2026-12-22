@@ -95,6 +95,7 @@ def test_evaluation_persists_failure_and_resumes(tmp_path, monkeypatch):
     result = evaluation.evaluate(db, Settings(), object(), tmp_path)
     path = tmp_path/f"result-{result['id']}.json"
     assert result["rows"][0]["status"] == "provider_failure"
+    assert result["rows"][0]["reason_code"] == "providers_exhausted"
     assert result["metrics"]["citation_accuracy"] == 0
     assert result["metrics"]["retrieval_accuracy"] == 1/34
     evaluation.evaluate(db, Settings(), object(), tmp_path, resume=path)

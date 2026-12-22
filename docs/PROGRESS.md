@@ -133,3 +133,19 @@ The preserved evaluation and ground truth remain unchanged. No application code
 changes or live evaluation. Next authorized implementation should address
 subsection selection, citation sufficiency, definition/cross-reference handling,
 and failure diagnostics using the source audit.
+
+## Day 5 Phase 1B.3 — diagnostic and offline acceptance
+
+- Added sanitized provider and verification reason codes to the existing
+  usage log, with distinct rate-limit, provider failure, invalid evidence
+  selection and insufficient evidence outcomes. Existing bounded retry and
+  fallback behavior preserved.
+- The Q31 and Q34 failure-handling paths were exercised with mocked responses;
+  original failure causes remain unknown. Phase 1B.1 and Phase 1B.2 corrections
+  remain covered by offline regression tests.
+- Backend 122 passed; frontend typecheck and build passed; original SQLite,
+  all 19 PDF originals, processed provisions, cached model and semantic index
+  verification passed. Six of six benchmark refusal safeguards passed without
+  provider calls.
+- No live evaluation, application data or index regeneration. The preserved
+  40-case evaluation and ground truth remain unchanged.

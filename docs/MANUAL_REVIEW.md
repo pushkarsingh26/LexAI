@@ -542,3 +542,28 @@ No accepted citation or answer text recorded.
 - Prioritize provisions establishing powers and capture bounded verification diagnostics (Q31).
 - Record provider availability/failure reasons separately from legal answerability (Q34).
 - Preserve editorial footnote provenance and independent physical page verification. Add targeted offline regression cases in the next authorized implementation phase.
+
+## Phase 1B offline correction follow-up
+
+The historical verdicts and counts above remain the audit of the preserved
+Day 4 artifact. Subsequent offline corrections do not change those judgments.
+
+- Q15/Q19/Q29: focused original and paraphrased checks verified direct
+  operative evidence selection, retention conditions and separation of appeal
+  procedures with an offline mock provider.
+- Q27/Q32: focused definition and cross-reference checks passed, including
+  explicit multi-instrument comparisons and unsupported/ambiguous cases.
+- Q31: the historical artifact does not contain the rejected answer or
+  verification reason. A deliberately simulated unknown-evidence-ID response
+  now produces a sanitized reason on both bounded attempts. This establishes
+  diagnostic behavior and does not establish the cause of the original failure.
+- Q34: a simulated provider HTTP 503 produces a terminal provider-failure
+  record with a controlled reason while retaining retrieval of Rule 17.
+  Historical provider error details remain unavailable.
+- All six unchanged benchmark refusal safeguards passed without contacting a
+  provider in the offline regression suite.
+
+The final offline checks passed 122 backend tests and the frontend typecheck
+and build. Original source, database and embedding integrity checks passed.
+No new live accuracy measurement was made; the preserved 40-case evaluation
+artifact and this 20-case source audit retain their historical results.

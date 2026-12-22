@@ -238,3 +238,31 @@ chunk offsets, provenance and metadata verification remain in place.
 Cross-reference and multi-source sufficiency checks are conservative lexical
 and structural checks; the provider may still fail or refuse in live use.
 Failure diagnostics and Q31/Q34 follow-up remain outside this scope.
+
+## Day 5 Phase 1B.3 — diagnostics and offline acceptance
+
+Implemented sanitized, controlled reason codes in the existing JSON-lines usage
+log and usage API. Provider attempts distinguish success, rate limiting,
+cooldown, authentication failure, HTTP errors, unusable requests and empty
+responses. Terminal provider failure records a reason, configured provider and
+model when known, plus elapsed latency. Research records local evidence
+insufficiency separately from provider refusal; invalid selection and
+authoritative citation failures have individual reason codes. The log does
+not include question text, raw model output, evidence IDs, credentials or
+exception messages. Future evaluation failure rows retain their prior status
+and add sanitized reason/provider/model metadata. Configured model names are
+used for diagnostic records even when provider response model fields differ.
+
+The existing one-repair and provider fallback/cooldown behavior is preserved.
+Q31 and Q34 were exercised with deliberately simulated failures; the original
+historical causes remain unknown. Phase 1B.1/1B.2 evidence selection and
+refusal regressions continue to pass. Offline verification: 122 backend tests,
+frontend typecheck and production build, original SQLite integrity and
+foreign-key checks, 19 official PDF hashes and page counts, 229 provision
+texts and the 1,471-by-384 semantic index and model hashes. All six benchmark
+refusal cases passed without provider calls. The original evaluation and
+ground truth are unchanged.
+
+Phase 1B.3 complete offline. Fresh targeted/full live evaluation and any
+subsequent accuracy assessment require the next authorized phase. The actual
+Day 5 live accuracy remains unverified.

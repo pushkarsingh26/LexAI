@@ -229,7 +229,7 @@ def test_refusal_provider_error_and_empty_question(research_client):
     assert research_client.post("/research", json={"question": "   "}).status_code == 422
 
 
-def test_gemini_rate_limit_uses_only_configured_free_fallback():
+def test_gemini_rate_limit_uses_only_configured_free_fallback(tmp_path):
     hosts = []
 
     def respond(request):
@@ -244,7 +244,7 @@ def test_gemini_rate_limit_uses_only_configured_free_fallback():
         ]})
 
     configured = Settings(
-        _env_file=None, GEMINI_API_KEY="test-google", OPENROUTER_API_KEY="test-router",
+        database_path=tmp_path / "fallback.sqlite3", _env_file=None, GEMINI_API_KEY="test-google", OPENROUTER_API_KEY="test-router",
         llm_provider="gemini", llm_model="", llm_base_url="",
         llm_fallback_providers="groq,openrouter", openrouter_model="openrouter/free",
         groq_model="test", GROQ_API_KEY="test-groq", llm_free_quota_providers="",
@@ -264,7 +264,7 @@ def test_explicit_gemini_dotenv_source_overrides_process_key(tmp_path, monkeypat
     assert settings.gemini_api_key.get_secret_value() == "fixture-file"
 
 
-def test_authentication_failure_is_not_retried_by_the_same_client():
+def test_authentication_failure_is_not_retried_by_the_same_client(tmp_path):
     hosts = []
 
     def respond(request):
@@ -274,7 +274,7 @@ def test_authentication_failure_is_not_retried_by_the_same_client():
         return httpx2.Response(200, json={"choices": [{"message": {"content": model_output()}}]})
 
     settings = Settings(
-        _env_file=None, GEMINI_API_KEY="test-gemini", NVIDIA_API_KEY="test-nvidia",
+        database_path=tmp_path / "auth-provider.sqlite3", _env_file=None, GEMINI_API_KEY="test-gemini", NVIDIA_API_KEY="test-nvidia",
         llm_provider="gemini", llm_model="gemini-4-hydrogen", llm_base_url="",
         llm_fallback_providers="nvidia", llm_free_quota_providers="nvidia", nvidia_model="test-nvidia",
     )
