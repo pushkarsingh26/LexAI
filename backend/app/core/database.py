@@ -29,7 +29,7 @@ class Database:
 
     def initialize_schema(self) -> dict:
         # Import the mappings before creating tables.
-        from app.models import knowledge  # noqa: F401
+        from app.models import auth, knowledge  # noqa: F401
         from app.retrieval.index import rebuild_fts
 
         with self.engine.begin() as connection:
@@ -40,6 +40,8 @@ class Database:
                 connection.exec_driver_sql("ALTER TABLE citations ADD COLUMN excerpt TEXT")
             if not any(column["name"] == "details" for column in inspect(connection).get_columns("answers")):
                 connection.exec_driver_sql("ALTER TABLE answers ADD COLUMN details JSON")
+            if not any(column["name"] == "user_id" for column in inspect(connection).get_columns("research_threads")):
+                connection.exec_driver_sql("ALTER TABLE research_threads ADD COLUMN user_id INTEGER REFERENCES users(id)")
             return rebuild_fts(connection)
 
 

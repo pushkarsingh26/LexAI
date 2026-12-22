@@ -2,11 +2,14 @@ import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Depends
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.concurrency import run_in_threadpool
 
 from app.api.health import router
+from app.api.auth import router as auth_router
+from app.api.evaluation import router as evaluation_router
+from app.services.auth import current_user
 from app.api.knowledge import router as knowledge_router
 from app.api.research import router as research_router
 from app.api.threads import router as threads_router
@@ -47,11 +50,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         CORSMiddleware,
         allow_origins=settings.cors_origins,
         allow_methods=["GET", "POST", "PATCH", "PUT", "DELETE"],
-        allow_headers=["Content-Type"],
+        allow_headers=["Content-Type", "Authorization"],
     )
     register_error_handlers(application)
     application.include_router(router)
-    application.include_router(knowledge_router)
+    application.include_router(auth_router)
+    application.include_router(evaluation_router)
+    application.include_router(knowledge_router, dependencies=[Depends(current_user)])
     application.include_router(research_router)
     application.include_router(threads_router)
     return application

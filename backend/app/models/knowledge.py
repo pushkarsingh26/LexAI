@@ -64,6 +64,7 @@ class ResearchThread(Created, Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     title: Mapped[str]
+    user_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
 
 
 class Answer(Created, Base):

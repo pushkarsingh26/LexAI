@@ -12,6 +12,7 @@ class Settings(BaseSettings):
         env_prefix="LEXAI_", env_file=PROJECT_ROOT / ".env", extra="ignore"
     )
 
+    session_seconds: int = Field(default=28800, ge=60, le=604800)
     database_path: Path = Path("data/lexai.sqlite3")
     cors_origins: list[str] = ["http://localhost:5173", "http://127.0.0.1:5173"]
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"] = "INFO"

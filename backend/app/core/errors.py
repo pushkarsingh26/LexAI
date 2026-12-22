@@ -38,5 +38,5 @@ def register_error_handlers(app: FastAPI) -> None:
 
     @app.exception_handler(Exception)
     async def handle_unexpected_error(_request: Request, error: Exception) -> JSONResponse:
-        logger.error("Unhandled request exception", exc_info=error)
+        logger.error("Unhandled request exception: %s", type(error).__name__)
         return error_response(500, "internal_server_error", "Internal server error")

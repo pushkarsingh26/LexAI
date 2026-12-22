@@ -33,3 +33,9 @@ Day 2 acceptance passed on 2026-12-18. See [Day 2 report](DAY_2_REPORT.md). Day 
 The library exposes provision summaries and FTS5 search alongside existing exact provision reads. Research accepts an optional existing thread ID and persists verified citations in the existing tables. A nullable JSON answer details column retains status, refusal suggestions and response metadata for new entries. A foreign-keyed composite-primary-key pin table stores unique provisions within each matter. React adds a workspace thread selector, history, pinned provisions and library navigation using the existing API base and styles.
 
 Day 3 Phase 1 passed on 2026-12-22. See [handover](HANDOVER.md) for the next authorized phase starting point.
+
+## Day 4 Phase 1 architecture
+
+Evaluation runs the same retriever and answer validator as research without creating private threads. It reports exact expected citation-set accuracy and independent retrieval coverage, with persisted per-question outcomes and progress. The authenticated frontend adds evaluation and usage navigation.
+
+SQLite now has users and expiring hashed-token sessions, plus a nullable owner foreign key on existing research threads. The initial account setup safely assigns unowned legacy history and pins. The existing library and private research routes require authentication. Provider configuration and initial-account setup are documented in [Local settings](LOCAL_SETTINGS.md).

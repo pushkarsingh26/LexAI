@@ -64,3 +64,10 @@
 - Reuse authoritative provision IDs and FTS5 ranking independently of the research answerability gate. Display part/chapter metadata when present.
 - Preserve the original question-only research API. Explicit thread IDs append new verified answers to the selected matter. Legacy history is reconstructed from stored answers and citation metadata.
 - Add answer details as nullable JSON and a composite-primary-key provision pin table. SQL conflict handling makes duplicate pin requests idempotent. Matter-scoped queries keep separate histories and pin lists.
+
+## Day 4 Phase 1
+
+- Use the existing production retrieval, provider fallback and citation validator for evaluation, with persistence of research answers disabled. Save each evaluated case atomically to a local result file. The fixed 34-answer and six-refusal denominators include failures.
+- Allow scoped, unambiguous statutory questions with partial substantive concept overlap to reach the provider. Preserve strict canonical-identifier checks, unsupported named-location qualifiers and unscoped concept coverage. The provider still must refuse unsupported questions and its exact quotations must pass authoritative validation.
+- Use local operator account creation, salted scrypt password hashing and opaque expiring bearer sessions with only token hashes stored in SQLite. The first account claims legacy unowned threads atomically; subsequent accounts receive no legacy data.
+- Keep evaluation and provider usage operational views authenticated. Provider requests use bounded timeouts and fallback; rate limits trigger a 30-second cooldown per provider in a running backend process. Record only provider metadata, latency, status and actually supplied token counts in the local usage log.

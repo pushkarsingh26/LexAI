@@ -9,8 +9,13 @@ export type Provision = {
 export type FullProvision = Provision & { text: string; provenance: { source_url: string; document_title: string; document_version: string } }
 export type Thread = { id: number; title: string }
 
+export function authHeaders(): Record<string, string> {
+  const token = sessionStorage.getItem("lexai-token")
+  return token ? { Authorization: "Bearer " + token } : {}
+}
+
 export async function request<T>(base: string, path: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(base + path, { signal: AbortSignal.timeout(10000), ...init })
+  const response = await fetch(base + path, { signal: AbortSignal.timeout(10000), ...init, headers: { ...authHeaders(), ...init?.headers } })
   const data = await response.json()
   if (!response.ok) throw new Error(data.error?.message || 'Request failed')
   return data as T

@@ -181,3 +181,21 @@ Python 3.14.3, Node 24.11.0, npm 11.6.1. Existing environment reused. No live LL
 | Read-only SQLite PRAGMAs and counts | integrity_check ok; foreign_key_check empty; foreign_keys 1. Documents 4, sections 229, chunks 1471, threads 6, answers 6, citations 3. Original database preserved. |
 
 No live LLM calls or network corpus requests. Existing dependencies and indexes reused. Browser print invocation was intercepted to verify the native call and CDP generated the PDF without an interactive print dialog.
+
+## Day 4 Phase 1 verification (2026-12-22)
+
+| Command or check | Observed result |
+| --- | --- |
+| From backend, .venv/Scripts/python.exe evaluate_local.py (baseline, one run) | 40/40 complete; 5/34 citation accuracy; 34/34 retrieval; 35 refusals, 6/6 correct, 29 false; zero terminal provider failures or verification failures; mean 1,436 ms. Gemini HTTP 503 once. |
+| Offline gate check against all 40 bundled questions | Revised gate opens 33/34 answerable cases, refuses all six refusal cases; Q32 remains unsupported. |
+| From backend, .venv/Scripts/python.exe evaluate_local.py (one full rerun) | 40/40 complete; 14/34 citations (41.18%); 34/34 retrieval; 10 refusals, 6/6 correct, 4 false; 16 verification failures; 0 terminal provider failures; mean 9,327 ms. Gemini 7 HTTP 503, 7 HTTP 429 and 2 unusable-response warnings. |
+| From backend, .venv/Scripts/python.exe -m pytest -q (initial regression run) | 68 passed, 2 failed in 11.68 s. Scoped gate admitted a wrong canonical-ID topic and unsupported location qualifier. Corrected and targeted tests passed. |
+| From backend, .venv/Scripts/python.exe -m pytest -q tests/test_fts.py | 20 passed in 2.00 s. |
+| From backend, .venv/Scripts/python.exe -m pytest -q tests/test_phase4.py tests/test_knowledge.py tests/test_fts.py | 43 passed in 5.02 s. |
+| From backend, .venv/Scripts/python.exe -m pytest -q (final after corrections and new tests) | 72 passed in 11.00 s. |
+| npm --prefix frontend run typecheck; npm --prefix frontend run build | Passed; build's existing script also invokes typechecking. Vite production build 217 ms. |
+| node $env:TEMP/lexai-day4-smoke.mjs | One bounded headless Edge smoke passed login, research workspace, saved evaluation results, independent retrieval/citation metrics, usage view and logout. FastAPI used SQLite backup and live provider generation blocked. |
+| Actual SQLite schema migration and PRAGMAs | Before/after 4 documents, 229 sections, 1,471 chunks, 6 threads, 6 answers, 3 citations. Integrity ok; foreign_key_check empty; foreign_keys 1. |
+| git diff --check | Passed, with Windows line-ending notices only. |
+
+No corpus downloads, re-embedding, dependency installs, or third live evaluation. Both result JSON files remain in data/evaluation and are Git-ignored. New persistent usage logging and rate-limit cooldown were implemented while the rerun was already executing; the rerun used the earlier provider client. Final gate corrections were confirmed offline on all 40 cases. Raw invalid generation output was not retained. The 80% generated-answer accuracy target was not met.

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Workspace } from './Workspace'
+import { AccountWorkspace } from './AccountWorkspace'
 
 const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000')
   .replace(/\/+$/, '')
@@ -73,7 +73,7 @@ export function App() {
           Cited legal research
         </h1>
         <p className="mb-8 mt-2 text-lg text-[#285c50]">Indian IT and data protection law</p>
-        <Workspace base={apiBaseUrl} />
+        <AccountWorkspace base={apiBaseUrl} />
       </main>
     </div>
   )

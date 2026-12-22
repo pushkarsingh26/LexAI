@@ -1,10 +1,15 @@
 import logging
+import json
+from datetime import datetime, timezone
+from time import monotonic, perf_counter
+from collections import deque
+from threading import Lock
 from dataclasses import dataclass, field
 from urllib.parse import quote, urlsplit
 
 import httpx2
 
-from app.core.config import Settings
+from app.core.config import PROJECT_ROOT, Settings
 
 DEFAULT_GEMINI = "gemini-4-hydrogen"
 FREE_GEMINI_MODELS = {DEFAULT_GEMINI, "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"}
@@ -72,6 +77,17 @@ def configured_providers(settings: Settings) -> list[Provider]:
 class TextModel:
     def __init__(self, settings: Settings, client: httpx2.Client | None = None) -> None:
         self.providers = configured_providers(settings)
+        self.usage = deque(maxlen=500)
+        self.usage_path = (PROJECT_ROOT / settings.database_path).with_suffix(".usage.log")
+        if self.usage_path.exists():
+            with self.usage_path.open(encoding="utf-8") as stream:
+                for line in stream:
+                    try:
+                        self.usage.append(json.loads(line))
+                    except ValueError:
+                        continue
+        self.usage_lock = Lock()
+        self.cooldown: dict[str, float] = {}
         self.authentication_failed: set[str] = set()
         self.client = client if client is not None else httpx2.Client(
             timeout=httpx2.Timeout(settings.llm_timeout_seconds, connect=5),
@@ -81,13 +97,30 @@ class TextModel:
     def close(self) -> None:
         self.client.close()
 
+    def record(self, provider: Provider, status: str, start: float, tokens: int | None = None) -> None:
+        row = {"timestamp": datetime.now(timezone.utc).isoformat(), "provider": provider.name,
+               "model": provider.model, "status": status, "latency_ms": round((perf_counter()-start)*1000),
+               "tokens": tokens}
+        with self.usage_lock:
+            self.usage.append(row)
+            try:
+                with self.usage_path.open("a", encoding="utf-8") as stream:
+                    stream.write(json.dumps(row) + "\n")
+            except OSError:
+                logger.warning("Usage log could not be persisted")
+        logger.info("Provider usage %s", row)
+
     def generate(self, instructions: str, evidence: str) -> Generation:
         for provider in self.providers:
-            if provider.name in self.authentication_failed:
+            if provider.name in self.authentication_failed or self.cooldown.get(provider.name, 0) > monotonic():
                 continue
+            start = perf_counter()
             try:
                 response = self._request(provider, instructions, evidence)
                 if not response.is_success:
+                    self.record(provider, f"HTTP {response.status_code}", start)
+                    if response.status_code == 429:
+                        self.cooldown[provider.name] = monotonic() + 30
                     logger.warning("Text provider %s returned HTTP %s", provider.name, response.status_code)
                     if response.status_code in {401, 403}:
                         self.authentication_failed.add(provider.name)
@@ -105,9 +138,14 @@ class TextModel:
                     content = payload["choices"][0]["message"]["content"]
                     model = payload.get("model", provider.model)
                 if isinstance(content, str) and content.strip():
+                    usage = payload.get("usageMetadata", {}) if provider.name == "gemini" else payload.get("usage", {})
+                    tokens = usage.get("totalTokenCount" if provider.name == "gemini" else "total_tokens")
+                    self.record(provider, "success", start, tokens if isinstance(tokens, int) else None)
                     return Generation(content, provider.name, model)
+                self.record(provider, "empty_response", start)
                 logger.warning("Text provider %s returned no answer text", provider.name)
             except (httpx2.TransportError, KeyError, IndexError, TypeError, ValueError):
+                self.record(provider, "request_error", start)
                 logger.warning("Text provider %s could not provide a usable response", provider.name)
                 continue
         raise ProviderUnavailable("No configured text provider could complete the request")

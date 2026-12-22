@@ -1,5 +1,11 @@
 # Changelog
 
+## Day 4 Phase 1 (2026-12-22)
+
+- Added persisted evaluation runs, per-case results, and independent retrieval and citation metrics.
+- Added local authentication, expiring sessions and isolated research ownership with legacy migration.
+- Added authenticated provider usage, sanitized usage logging and operator settings documentation.
+
 ## 0.3.0 (2026-12-22)
 
 - Added matter-specific A4 printable research notes with native browser printing, saved citations and refusals, and pinned authoritative text.

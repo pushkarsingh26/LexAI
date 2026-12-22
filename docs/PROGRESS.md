@@ -93,3 +93,10 @@ Next phase is hybrid retrieval. The research API continues using FTS5.
 - Added the 40-case text-grounded dataset at data/evaluation/questions.json with 34 answer cases and 6 refusals.
 - Verified 68 backend tests, frontend typecheck/build, bounded Edge print smoke, SQLite integrity and foreign-key enforcement. See DAY_3_REPORT.md and TEST_RESULTS.md.
 - Day 3 milestone complete. Day 4 evaluation is deferred.
+
+## Day 4 Phase 1 — 2026-12-22
+
+- Implemented evaluation runner, dashboard, local authentication and scoped research ownership, model settings and sanitized persistent usage logging.
+- The baseline live evaluation scored 5/34 citations (14.71%). General evidence-gate and scope changes improved the sole full rerun to 14/34 (41.18%); retrieval 34/34 and correct refusals 6/6 on both. Rerun had four false refusals and 16 verification failures; 80% target remains unmet.
+- Final backend regression suite 72 passed, frontend typecheck/build passed, Edge smoke passed, and SQLite integrity and foreign-key enforcement passed. Existing corpus and private research row counts were preserved.
+- Phase 1 status PARTIAL. See HANDOVER.md and LOCAL_SETTINGS.md. No Phase 2 work or v0.4.0 tag.

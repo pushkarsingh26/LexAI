@@ -1,5 +1,7 @@
 import { useState, type FormEvent } from 'react'
 
+import { authHeaders } from "./api"
+
 type ProvisionReference = {
   provision_id: string
   document_title: string
@@ -56,7 +58,7 @@ export function Research({ apiBaseUrl, threadId, history, onSaved, pins, onPin }
     try {
       const response = await fetch(`${apiBaseUrl}/research`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { ...authHeaders(), 'Content-Type': 'application/json' },
         body: JSON.stringify({ question: question.trim(), thread_id: threadId }),
         signal: AbortSignal.timeout(180000),
       })
@@ -80,7 +82,7 @@ export function Research({ apiBaseUrl, threadId, history, onSaved, pins, onPin }
     setProvisionError('')
     try {
       const response = await fetch(`${apiBaseUrl}/sections/${encodeURIComponent(source.provision_id)}`, {
-        signal: AbortSignal.timeout(10000),
+        headers: authHeaders(), signal: AbortSignal.timeout(10000),
       })
       if (!response.ok) throw new Error()
       const payload = await response.json()

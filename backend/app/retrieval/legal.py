@@ -13,8 +13,8 @@ REFERENCES = re.compile(r"\b(section|rule)\s+(\d{1,3}[a-z]{0,2})\b", re.I)
 SCOPES = {
     "it-act-2000": r"\b(?:information technology act|it act|ita 2000)\b",
     "dpdp-act-2023": r"\b(?:digital personal data protection act|dpdp act)\b",
-    "dpdp-rules-2025": r"\b(?:digital personal data protection rules|dpdp rules)\b",
-    "it-rules-2021": r"\b(?:intermediary guidelines|it rules|digital media ethics code)\b",
+    "dpdp-rules-2025": r"\b(?:digital personal data protection rules|dpdp rules?)\b",
+    "it-rules-2021": r"\b(?:intermediary guidelines|it intermediary rules?|it rules?|digital media ethics code)\b",
 }
 STOP = set(
     "what when where who how why which is are was were do does can could should would shall may "

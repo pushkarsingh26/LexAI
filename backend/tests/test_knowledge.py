@@ -12,6 +12,7 @@ from app.ingestion import store_corpus
 from app.main import create_app
 from app.models.knowledge import Answer, Chunk, Citation, ResearchThread
 from app.services import knowledge
+from app.services.auth import create_account
 from app.services.llm import Generation, ProviderUnavailable, TextModel
 
 SOURCE_ID = "sample-act"
@@ -111,6 +112,10 @@ def test_api_exact_lookup_and_source_metadata(tmp_path, corpus):
     path = tmp_path / "api.sqlite3"
     with TestClient(create_app(Settings(database_path=path))) as client:
         store_corpus.import_corpus(client.app.state.database, *corpus)
+        with client.app.state.database.sessions() as session:
+            create_account(session, "tester", "test-password-123")
+        token = client.post("/auth/login", json={"username": "tester", "password": "test-password-123"}).json()["token"]
+        client.headers["Authorization"] = "Bearer " + token
         docs = client.get("/documents")
         assert docs.status_code == 200
         assert docs.json()[0]["source_metadata"]["version"] == "Source edition"
@@ -131,6 +136,10 @@ def test_api_exact_lookup_and_source_metadata(tmp_path, corpus):
 def research_client(tmp_path, corpus):
     with TestClient(create_app(Settings(database_path=tmp_path / "research.sqlite3"))) as client:
         store_corpus.import_corpus(client.app.state.database, *corpus)
+        with client.app.state.database.sessions() as session:
+            create_account(session, "tester", "test-password-123")
+        token = client.post("/auth/login", json={"username": "tester", "password": "test-password-123"}).json()["token"]
+        client.headers["Authorization"] = "Bearer " + token
         yield client
 
 

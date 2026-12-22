@@ -62,6 +62,7 @@ def retrieve_fts(
     if bare:
         references = {(kind, bare[1].upper()) for kind in ("section", "rule")}
         concepts = ""
+    concepts = re.sub(r"\b(?:19|20)\d{2}\b", "", concepts)
     query = keywords(concepts)
     answer_terms = _answer_terms(concepts)
     match = _match_expression(query)
@@ -123,19 +124,26 @@ def retrieve_fts(
             break
     if not evidence:
         return [], False
+    # Preserve the strict gate for direct canonical-ID lookups and unsupported
+    # proper-name qualifiers (a named jurisdiction or place can change the question).
+    proper_names = set(re.findall(r"\b(?:in|on|at|from)\s+([A-Z][a-z]{2,})\b", concepts))
+    if proper_names and not proper_names.issubset(set(re.findall(r"\b[A-Z][a-z]{2,}\b", " ".join(item.heading + " " + item.text for item in evidence)))):
+        return evidence, False
     if references:
         visible = {(item.provision_type, item.provision_number) for item in evidence}
         if bare:
             return evidence, len(exact) == 1 and bool(visible & exact_counts.keys())
         matched = [item for item in evidence if (item.provision_type, item.provision_number) in references]
         return evidence, all(exact_counts[ref] == 1 and ref in visible for ref in references) and (
-            not answer_terms or answer_terms <= set().union(*(keywords(item.heading + " " + item.text) for item in matched))
+            not answer_terms or (answer_terms <= set().union(*(keywords(item.heading + " " + item.text) for item in matched))
+                if any(key in question for key in SCOPES) else bool(answer_terms & set().union(*(keywords(item.heading + " " + item.text) for item in matched))))
         )
 
     # Require literal concept coverage in the actual excerpt sent to the provider.
     # All normalized concepts must appear together in a retrieved passage.
     supported = bool(answer_terms) and any(
-        answer_terms <= keywords(item.heading + " " + item.text) for item in evidence
+        (len(answer_terms & keywords(item.heading + " " + item.text)) >= min(2, len(answer_terms))
+         if scopes else answer_terms <= keywords(item.heading + " " + item.text)) for item in evidence
     )
     return evidence, supported
 

@@ -84,15 +84,19 @@ def validate(session: Session, raw: str, evidence: dict[str, Evidence]) -> tuple
     return output, verified
 
 
-def run_research(session: Session, settings: Settings, model: TextModel, question: str, thread_id: int | None = None) -> ResearchResponse:
-    if thread_id is not None and session.get(ResearchThread, thread_id) is None:
-        raise HTTPException(404, "Research thread not found")
+def run_research(session: Session, settings: Settings, model: TextModel, question: str, thread_id: int | None = None, *, persist: bool = True, retrieved_ids: list[str] | None = None, user_id: int | None = None) -> ResearchResponse:
+    if thread_id is not None:
+        thread = session.get(ResearchThread, thread_id)
+        if thread is None or thread.user_id != user_id:
+            raise HTTPException(404, "Research thread not found")
     start = perf_counter()
     items, supported = retrieve(
         session, question, settings.retrieval_limit, settings.retrieval_chars_per_provision,
     )
     session.rollback()  # Release the read transaction before waiting on a provider.
     by_id = {item.section_id: item for item in items}
+    if retrieved_ids is not None:
+        retrieved_ids.extend(by_id)
     status, answer, citations = "unsupported", REFUSAL, []
     generation = None
     if supported:
@@ -117,9 +121,15 @@ def run_research(session: Session, settings: Settings, model: TextModel, questio
             answer = output.answer
 
     session.rollback()  # Release validation reads before persisting.
+    if not persist:
+        return ResearchResponse(
+            status=status, answer=answer, citations=citations, suggestions=[], answer_id=0, thread_id=0,
+            latency_ms=round((perf_counter() - start) * 1000),
+            provider=generation.provider if generation else None, model=generation.model if generation else None,
+        )
     with session.begin():
         if thread_id is None:
-            thread = ResearchThread(title=question[:100])
+            thread = ResearchThread(title=question[:100], user_id=user_id)
             session.add(thread)
             session.flush()
             thread_id = thread.id
