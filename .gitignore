@@ -21,3 +21,9 @@ dist/
 /data/evaluation/result-*.json
 /data/evaluation/result-*.tmp
 release/
+voice_recordings/
+*.mp4
+*.m4a
+*.wav
+*.zip
+LexAI Data/

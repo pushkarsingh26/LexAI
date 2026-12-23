@@ -1,59 +1,44 @@
 # Changelog
 
-## 1.0.0 (2026-12-22)
+All notable changes to LexAI are documented here. Dates and results reflect actual recorded milestones.
 
-- Completed Day 5 testing, evaluation, documentation, and release packaging.
-- Prioritized directly responsive statutory subsections, eligibility/exception retention, and separation of distinct legal regimes (`Q15`, `Q19`, `Q29`).
-- Resolved statutory definition lookup and cross-instrument reference binding without introducing false positives (`Q27`, `Q32`).
-- Added sanitized provider and verification failure reason codes (`reason_code`, `event`, `http_status`) to usage logging, `/usage` API, and evaluation failure rows.
-- Completed agent-assisted live Edge browser verification across all 15 functional areas (23/23 checks passed, zero console/page errors, 390 px mobile responsive across all views).
-- Completed final 40-question live evaluation (`result-67fb5edc5aec43a9a36263649e76ded4.json`): **31/34 (91.18%) citation accuracy** (up from 82.35% in v0.4.0), **34/34 (100%) retrieval coverage**, **6/6 (100%) correct refusals**, **0 provider failures**, **1 false refusal**, **1 verification failure**, and **864 ms mean latency**.
-- Completed fresh 20-case agent-assisted legal source audit against the four hash-verified official PDFs: **19 PASS, 0 PARTIAL, 1 FAIL** (`Q31`), **0 citation path errors**.
-- Verified 122 backend tests, frontend typecheck/production build, SQLite/corpus/embedding integrity, zero leaked secrets, and clean isolated extraction of `release/LexAI-v1.0.0.zip`.
-- Added `docs/DAY_5_REPORT.md` and `docs/DEMO_HANDOVER.md`.
+## 1.0.0 (2026-12-22; reviewer submission packaged 2026-12-23)
+
+- **Packaging-only updates (2026-12-23):** No changes to application source code, UI, architecture, dependencies, corpus data, or evaluation ground truth. Rewrote `README.md` for standalone reviewer installation and usage, added concise reviewer-facing `docs/EVALUATION.md`, moved internal development logs and historical records to a private archive, and rebuilt the clean allowlisted `LexAI-v1.0.0.zip` excluding `.git`, internal instructions, development diaries, and local runtime files. Included the final `v1.0.0` evaluation JSON under `data/evaluation/` so the Evaluation dashboard displays verified results immediately on first launch.
+- **Evidence selection & cross-reference fixes:** Prioritized directly responsive statutory subsections, eligibility/exception retention, and separation of distinct legal regimes (`Q15`, `Q19`, `Q29`). Resolved statutory definition lookup and cross-instrument reference binding without introducing false positives (`Q27`, `Q32`).
+- **Sanitized diagnostics:** Added controlled provider and verification failure reason codes (`reason_code`, `event`, `http_status`) to usage logging, `GET /usage`, and evaluation failure rows without logging prompts, responses, or secrets.
+- **Final 40-question live evaluation (`evaluation/result-67fb5edc5aec43a9a36263649e76ded4.json`):** **31/34 (91.18%) exact citation-set accuracy** (up from 82.35% in `v0.4.0`), **34/34 (100%) retrieval coverage**, **6/6 (100%) correct refusals**, **0 terminal provider failures**, **1 false refusal** (`Q05`), **1 verification failure** (`Q31`), and **864 ms mean latency**.
+- **20-case agent-assisted official PDF audit:** 19 PASS, 0 PARTIAL, 1 FAIL (`Q31`), and 0 citation path errors across 18 checked citations (`pdf_token_cov=1.0000`).
+- **Browser & regression verification:** Passed 23/23 agent-assisted live Microsoft Edge checks across all 15 functional areas (zero console/page errors, `390 px` mobile responsive), 122 backend pytest tests, strict TypeScript typecheck, Vite production build, SQLite/corpus/embedding integrity checks, and zero-secret scans.
 
 ## 0.4.0 (2026-12-22)
 
-- Completed authenticated PDF/HTML uploads, searchable unverified sources and protected source downloads.
-- Added evidence-ID selection, cache-aware installation and shared launcher.
-- Passed Day 4 acceptance with 73 backend tests, frontend build, isolated browser integration and corpus integrity.
-- Preserved the recorded 40-case evaluation at 82.35% citation accuracy; six failed cases remain.
-
-## Day 4 Phase 1 (2026-12-22)
-
-- Added persisted evaluation runs, per-case results, and independent retrieval and citation metrics.
-- Added local authentication, expiring sessions and isolated research ownership with legacy migration.
-- Added authenticated provider usage, sanitized usage logging and operator settings documentation.
+- Added authenticated PDF and HTML document uploads (max 5 MiB, transactional parsing and embedding storage), **Unverified source** labels, searchable integration in the legal library, duplicate rejection (HTTP 409), invalid/unparseable rejection (HTTP 422), and protected attachment downloads.
+- Added evidence-ID-only LLM output selection with authoritative SQLite excerpt assembly.
+- Added cache-aware cross-platform installation scripts (`install.ps1`, `install.sh`, `scripts/setup_lexai.py`) and shared launcher (`start.ps1`, `start.sh`).
+- Added persisted 40-question evaluation runs, Evaluation dashboard, local `scrypt` authentication with expiring hashed Bearer sessions, legacy thread migration, and sanitized usage logging (`GET /usage` + `.usage.log`).
+- Passed Day 4 acceptance with 73 backend tests, frontend build, isolated Edge browser integration, corpus integrity checks, and a recorded 40-case live baseline at **28/34 (82.35%) citation accuracy** (6 failed cases: `Q19`, `Q27`, `Q29`, `Q31`, `Q32`, `Q34`; 957 ms mean latency).
 
 ## 0.3.0 (2026-12-22)
 
-- Added matter-specific A4 printable research notes with native browser printing, saved citations and refusals, and pinned authoritative text.
-- Added 40 text-grounded evaluation cases covering four indexed legal documents and out-of-scope refusals.
-- Verified 68 backend tests, frontend typecheck/build, bounded Edge print smoke and SQLite integrity.
-
-## Day 3 Phase 1 (2026-12-22)
-
-- Added a searchable legal library with expandable chapter and provision navigation and official PDF references.
-- Added named research threads with restored verified history, refusals and thread-specific pins.
-- Verified backward-compatible SQLite migration, 66 backend tests, frontend build and bounded Edge smoke.
+- Added searchable Legal Library with expandable document/chapter/provision navigation, FTS5 search, authoritative provision reader, and official PDF links.
+- Added named research threads with persisted history, refusals, citations, and thread-specific provision pinning.
+- Added matter-specific A4 printable research notes (**Print / Save as PDF**) using native browser printing.
+- Added the 40-question text-grounded evaluation dataset (`data/evaluation/questions.json`: 34 answerable + 6 refusal cases).
+- Verified backward-compatible SQLite migration, 68 backend tests, frontend typecheck/build, and bounded Edge print smoke checks.
 
 ## 0.2.0 (2026-12-18)
 
-- Added SQLite FTS5 projections and BM25 keyword retrieval with exact provision matching, ambiguity handling, and a reproducible lexical comparison.
-- Added offline CPU MiniLM semantic retrieval with an idempotent normalized vector index and corpus compatibility checks.
-- Activated provision-level hybrid retrieval and exact identifier precedence.
-- Enforced strict extractive citation validation against authoritative provision text and metadata.
-- Improved evidence sufficiency and added separately displayed verified refusal suggestions.
-- Completed the bounded integration audit and documented remaining ranking and evaluation limitations.
+- Added SQLite FTS5 projections and weighted BM25 keyword retrieval with exact provision-ID precedence and ambiguity handling.
+- Added offline CPU `all-MiniLM-L6-v2` ONNX semantic retrieval with an idempotent L2-normalized vector index (`data/processed/semantic.npz`) and corpus compatibility fingerprinting.
+- Activated provision-level hybrid retrieval using Reciprocal Rank Fusion (`k=60`) with FTS5 fallback.
+- Enforced strict extractive citation validation against authoritative SQLite text and metadata, plus evidence sufficiency checks and separately labeled refusal suggestions.
+- Completed integration audit (64 backend tests, 13/14 strict hybrid ranking smoke cases, frontend typecheck/build, live Edge smoke check).
 
 ## 0.1.0 (2026-12-17)
 
-- Collected and verified four core legal documents and 15 related Gazette, amendment, and historical sources.
-- Added a checksum-pinned corpus registry, a repeatable downloader, and verification tests.
-- Added deterministic PDF and HTML parsing with legal provision boundaries, physical citations, structured schedules, and corpus validation.
-- Added transactional SQLite corpus ingestion, exact provision lookups, and document and citation models.
-- Added cited research with bounded statutory retrieval, provider fallback, exact quote verification, and a research form that opens the original provisions.
-- Verified Gemini 4 Hydrogen against the live legal corpus and retained the verified NVIDIA fallback. Added explicit Gemini credential-source selection and suppressed repeated authentication failures within a backend process.
-- Added the FastAPI foundation with SQLite readiness, foreign-key enforcement, structured logs, and restricted development CORS.
-- Added the React landing page with live health checks and loading, unavailable, and connected states.
-- Added pinned dependencies, five passing backend test cases, Windows setup instructions, and phase handoff documentation.
+- Collected and SHA-256-verified 4 core official PDFs and 15 supporting/historical Gazette and amendment PDFs registered in `data/sources.json`.
+- Built deterministic PDF/HTML section parsing with legal provision boundaries, physical page citations, component offsets, and structured schedules (229 provisions, 1,471 chunks).
+- Added transactional SQLite corpus ingestion, document/section APIs, and thread/answer/citation schema with foreign-key enforcement.
+- Added cited research with bounded retrieval, Gemini primary + NVIDIA fallback provider adapters (plus optional Groq and OpenRouter), literal quote verification, and clickable official provision viewer.
+- Built FastAPI foundation, React/Vite/TypeScript frontend, live `/health` status indicator, pinned dependencies, and initial test suite.
