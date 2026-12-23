@@ -18,7 +18,15 @@ dist/
 !/data/raw/.gitkeep
 /data/processed/*
 !/data/processed/.gitkeep
+!/data/processed/provisions.jsonl
+!/data/processed/semantic.npz
+!/data/processed/parsing_report.json
+!/data/processed/source_notes.json
+!/data/processed/minilm/
+/data/processed/minilm/*
+!/data/processed/minilm/manifest.json
 /data/evaluation/result-*.json
+!/data/evaluation/result-67fb5edc5aec43a9a36263649e76ded4.json
 /data/evaluation/result-*.tmp
 release/
 voice_recordings/

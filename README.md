@@ -60,7 +60,7 @@ Official PDF/HTML sources
 - **Linux / macOS:** Shell scripts (`install.sh`, `start.sh`) are included for convenience but have **not** been executed or timed on Linux or macOS.
 
 ### Network & storage notes
-- **Internet access during installation:** Required on a fresh machine to install Python/npm packages and download the pinned MiniLM ONNX model (`~86.7 MiB` for `model.onnx` and `tokenizer.json`). Structured parsed corpus data (`data/processed/provisions.jsonl`, `semantic.npz`, `source_notes.json`, `parsing_report.json`) and the source registry (`data/sources.json`) are included in the release ZIP; the 19 raw official PDFs (`~18.2 MiB`) are **not** bundled in the ZIP and can be downloaded from their registered official URLs via `scripts/download_corpus.py`.
+- **Internet access during installation:** Required on a fresh machine to install Python/npm packages and download the pinned MiniLM ONNX model (`~86.7 MiB` for `model.onnx` and `tokenizer.json`). Structured parsed corpus data (`data/processed/provisions.jsonl`, `semantic.npz`, `source_notes.json`, `parsing_report.json`), `data/processed/minilm/manifest.json`, the source registry (`data/sources.json`), and the saved final evaluation (`data/evaluation/result-67fb5edc5aec43a9a36263649e76ded4.json`) are included in the repository and its **Code > Download ZIP** archive; the 19 raw official PDFs (`~18.2 MiB`) and MiniLM weights/tokenizer are **not** bundled and are fetched from their official URLs (`scripts/download_corpus.py` / `install.ps1`).
 - **Internet access during live research:** Required to call your configured hosted LLM provider (local retrieval, embeddings, library browsing, evaluation inspection, and local insufficient-evidence refusals work offline).
 - **API credentials:** Required only for live LLM answer generation and live evaluation runs. No API keys are included in this release.
 - **Disk usage (approximate, measured locally):** Release ZIP ~2.5 MiB; installed `backend/.venv` ~312 MiB; `frontend/node_modules` ~95 MiB; `data/processed/` (incl. MiniLM model) ~91 MiB; `data/lexai.sqlite3` ~8 MiB.
@@ -71,8 +71,8 @@ Official PDF/HTML sources
 
 Target setup time from a fresh extracted archive with Python, Node.js, and internet access is under 15 minutes (actual measured timings are listed below).
 
-### 1. Extract the release archive
-Extract `LexAI-v1.0.0.zip` to a local folder (for example `C:\LexAI\LexAI-v1.0.0`) and open a terminal inside the extracted root folder (the folder containing `install.ps1`, `start.ps1`, `backend/`, and `frontend/`).
+### 1. Download or extract the repository
+Download the repository from GitHub (**Code > Download ZIP** at `https://github.com/pushkarsingh26/LexAI`) and extract it to a local folder (for example `C:\LexAI\LexAI-main`), or clone it with `git clone https://github.com/pushkarsingh26/LexAI.git`. Open a terminal inside the root folder (the folder containing `install.ps1`, `start.ps1`, `backend/`, and `frontend/`).
 
 ### 2. Install dependencies, database, corpus, and embeddings
 
@@ -228,7 +228,7 @@ LexAI registers **19 official PDFs** (`19,116,836` bytes total when downloaded) 
 | IT (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021 | MeitY consolidation updated as on 2026-02-10 (incl. 2026-02-26 corrigendum) | `a4c1a468dab5ffa29280a8d37a10a2a0d4d2644394ce5254db5b9eb714422c9d` | [MeitY PDF](https://www.meity.gov.in/static/uploads/2026/03/0b576f2071694b52e4cd6bb1b6dfab1e.pdf) |
 
 - **Official vs. uploaded sources:** Core indexed editions are marked `verified` with official source URLs and SHA-256 hashes. Reviewer-uploaded PDF/HTML files are marked **Unverified source** (`user-uploaded`).
-- **Acquiring & verifying raw PDFs locally:** Raw PDFs are omitted from the release ZIP pending explicit redistribution review under Copyright Act s. 52(1)(q) (see [docs/CORPUS.md](docs/CORPUS.md)). To download and hash-verify all 19 registered PDFs and re-parse them locally:
+- **Acquiring & verifying raw PDFs locally:** Raw PDFs are omitted from the repository and ZIP archive pending explicit redistribution review under Copyright Act s. 52(1)(q) (see [docs/CORPUS.md](docs/CORPUS.md)). To download and hash-verify all 19 registered PDFs and re-parse them locally:
   ```powershell
   .\backend\.venv\Scripts\python.exe scripts/download_corpus.py
   .\backend\.venv\Scripts\python.exe scripts/download_corpus.py --check
